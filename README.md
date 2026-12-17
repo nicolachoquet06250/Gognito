@@ -30,11 +30,12 @@ externe prouvée** contre le binaire réel : jose (JWKS), openid-client
 MFA TOTP) dans [`tests/conformance/`](tests/conformance/README.md) —
 qui a révélé et fait corriger les suffixes d'ID de pool non
 alphanumériques incompatibles SRP/Amplify. Docker multi-arch et tests
-conteneur scriptés ([guide](docs/guide-docker.md), à valider en CI,
-Docker absent de la VM de dev), jobs CI prêts à copier dans `ci/`,
+conteneur ([guide](docs/guide-docker.md)) validés en CI le
+2026-12-17 par le tag `v1.0.0` : workflows Release et Docker verts,
+image publique `ghcr.io/nicolachoquet06250/gognito:1.0.0`,
 [guide d'acceptation ArduinoBlock](docs/guide-acceptation-arduinoblock.md).
-Restent ouverts, honnêtement : validation Docker/CI par Nicolas,
-acceptation dans l'application ArduinoBlock, relecture des libellés.
+Restent ouverts, honnêtement : acceptation dans l'application
+ArduinoBlock, relecture des libellés, e2e CI du script de provisioning.
 
 **Phase 4 — Extensions** (0.5.0) : Hosted UI locale (`/login`,
 `/signup`, `/forgotPassword`) et OAuth2/OIDC par pool (discovery,
