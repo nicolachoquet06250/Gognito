@@ -1,6 +1,6 @@
 # ADR-0008 — Image Docker scratch, compose d'exemple, port 9229
 
-- **Statut** : Proposé (dockerisable : décidé par Nicolas)
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

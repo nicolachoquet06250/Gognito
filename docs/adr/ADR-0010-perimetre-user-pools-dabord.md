@@ -1,6 +1,6 @@
 # ADR-0010 — User Pools d'abord ; Identity Pools et Hosted UI en phase 4
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

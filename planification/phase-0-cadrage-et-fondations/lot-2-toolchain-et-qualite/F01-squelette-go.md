@@ -12,10 +12,10 @@ Poser le module Go et l'arborescence en couches protocole → domaine → stocka
 
 ## Tâches
 
-- [ ] P0-L2-F01-T1 (Critique) — Initialiser le module Go, cmd/ du binaire, packages protocole/domaine/stockage/ihm
-- [ ] P0-L2-F01-T2 (Critique) — Serveur HTTP minimal : GET /healthz et POST / répondant l'erreur d'opération inconnue
-- [ ] P0-L2-F01-T3 (Critique) — Horloge et générateur aléatoire injectables dans le domaine (tests d'expiration)
-- [ ] P0-L2-F01-T4 (Critique) — go vet + premier test unitaire verts en local
+- [x] P0-L2-F01-T1 (Critique) — Initialiser le module Go, cmd/ du binaire, packages protocole/domaine/stockage/ihm
+- [x] P0-L2-F01-T2 (Critique) — Serveur HTTP minimal : GET /healthz et POST / répondant l'erreur d'opération inconnue
+- [x] P0-L2-F01-T3 (Critique) — Horloge et générateur aléatoire injectables dans le domaine (tests d'expiration)
+- [x] P0-L2-F01-T4 (Critique) — go vet + premier test unitaire verts en local
 
 ## Critère de fin
 

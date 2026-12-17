@@ -9,8 +9,10 @@ complète et humainement compréhensible.
 
 ## État du projet
 
-Phase **specs, architecture, planification et maquette** — pas encore de
-code produit.
+**Phase 0 — Cadrage et fondations** en cours : squelette Go du binaire
+unique, IHM Vue 3 embarquée via `go:embed` et servie sur `/ui/`,
+`GET /healthz`, erreur d'opération inconnue au format AWS. Les
+opérations Cognito arrivent en phase 1 (MVP drop-in).
 
 - [`docs/`](docs/README.md) — 14 spécifications fonctionnelles
   (SPEC-00 à SPEC-13) et 13 décisions d'architecture (ADR-0001 à
@@ -33,3 +35,18 @@ Docker unique — sans compte AWS, sans réseau, sans mode dev factice.
 Ce n'est **pas** un service d'authentification de production : ne pas
 exposer, ne pas utiliser en production (voir
 [SPEC-10](docs/specs/SPEC-10-securite-limites-non-objectifs.md)).
+
+## Commandes
+
+```bash
+bash scripts/build.sh   # front Vue 3 + binaire Go -> bin/gognito
+./bin/gognito           # http://localhost:9229/ui/ (port : -port ou GOGNITO_PORT)
+bash scripts/dev.sh     # Go + Vite en rechargement à chaud (proxy /healthz, /_ui)
+bash scripts/test.sh    # go vet + tests Go, typecheck front, liens docs
+bash scripts/docker.sh  # image Docker multi-étapes (scratch)
+python3 scripts/kanban.py demarrer|terminer|rouvrir <ID de tâche>
+```
+
+Exemple compose avec Mailpit : `compose.exemple.yml`.
+Conventions de travail : [AGENTS.md](AGENTS.md) — une branche et une PR
+par phase, merge réservé à Nicolas, kanban à jour à chaque tâche.

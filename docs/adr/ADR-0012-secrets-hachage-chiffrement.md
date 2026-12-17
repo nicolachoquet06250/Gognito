@@ -1,6 +1,6 @@
 # ADR-0012 — Argon2id, secrets hachés ou chiffrés au repos
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

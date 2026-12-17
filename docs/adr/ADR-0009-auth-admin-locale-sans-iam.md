@@ -1,6 +1,6 @@
 # ADR-0009 — Appels admin SigV4 acceptés, non vérifiés par défaut
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

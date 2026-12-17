@@ -13,9 +13,9 @@ Prouver la chaîne Vue 3 + Vite → dist → go:embed → /ui/ sans Node à l'ex
 ## Tâches
 
 - [ ] P0-L2-F02-T1 (Critique) — Initialiser web/ : Vue 3 + TypeScript + Vite, Vue Router, page d'accueil IHM minimale
-- [ ] P0-L2-F02-T2 (Critique) — Brancher go:embed sur web/dist, service /ui/ avec fallback SPA et cache des assets hashés
-- [ ] P0-L2-F02-T3 (Critique) — Proxy Vite dev vers le binaire Go pour le rechargement à chaud
-- [ ] P0-L2-F02-T4 (Critique) — Vérifier qu'un binaire construit seul sert l'IHM sans Node ni fichier externe
+- [x] P0-L2-F02-T2 (Critique) — Brancher go:embed sur web/dist, service /ui/ avec fallback SPA et cache des assets hashés
+- [x] P0-L2-F02-T3 (Critique) — Proxy Vite dev vers le binaire Go pour le rechargement à chaud
+- [x] P0-L2-F02-T4 (Critique) — Vérifier qu'un binaire construit seul sert l'IHM sans Node ni fichier externe
 
 ## Critère de fin
 

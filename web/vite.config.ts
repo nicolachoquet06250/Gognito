@@ -1,10 +1,16 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-// Maquette : base relative pour pouvoir ouvrir dist/index.html tel quel.
-// Dans le produit final, le binaire Go servira ces assets sur /ui/
-// via go:embed (ADR-0013).
+// Le binaire Go sert l'IHM sur /ui/ via go:embed (ADR-0013) :
+// base /ui/ pour les assets. En dev, Vite proxifie l'API vers Go.
 export default defineConfig({
   plugins: [vue()],
-  base: './',
+  base: '/ui/',
+  server: {
+    proxy: {
+      '/healthz': 'http://localhost:9229',
+      '/_ui': 'http://localhost:9229',
+      '/_dev': 'http://localhost:9229',
+    },
+  },
 })

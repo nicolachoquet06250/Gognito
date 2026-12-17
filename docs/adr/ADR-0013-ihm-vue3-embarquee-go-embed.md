@@ -1,7 +1,6 @@
 # ADR-0013 — IHM Vue 3 embarquée dans le binaire via go:embed
 
-- **Statut** : Décidé par Nicolas pour Vue 3 intégré au binaire final
-  (2026-12-17) ; Proposé pour les modalités ci-dessous
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

@@ -1,25 +1,25 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 0/311 tâches terminées · 0 en cours · 0/83 fonctionnalités terminées**
+**Global : 25/311 tâches terminées · 0 en cours · 4/83 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
 ## Phase 0 — Cadrage et fondations
 
-0/28 tâches terminées · 0 en cours · 0/7 fonctionnalités terminées
+25/28 tâches terminées · 0 en cours · 4/7 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
-    P0-L1-F01[P0-L1-F01 · Critique · Validation des décisions ouvertes · 4 tâches]
-    P0-L1-F02[P0-L1-F02 · Critique · Dépôt Git et conventions de travail · 4 tâches]
-    P0-L2-F01[P0-L2-F01 · Critique · Squelette Go du binaire unique · 4 tâches]
+  doing[En cours]
     P0-L2-F02[P0-L2-F02 · Critique · Squelette Vue 3 embarqué via go:embed · 4 tâches]
     P0-L1-F03[P0-L1-F03 · Haute · Maquette de l'IHM Vue 3 · 5 tâches]
     P0-L2-F03[P0-L2-F03 · Haute · CI build, tests et image Docker · 4 tâches]
-    P0-L2-F04[P0-L2-F04 · Moyenne · Scripts de développement · 3 tâches]
-  doing[En cours]
   done[Terminé]
+    P0-L1-F01[P0-L1-F01 · Critique · Validation des décisions ouvertes · 4 tâches]
+    P0-L1-F02[P0-L1-F02 · Critique · Dépôt Git et conventions de travail · 4 tâches]
+    P0-L2-F01[P0-L2-F01 · Critique · Squelette Go du binaire unique · 4 tâches]
+    P0-L2-F04[P0-L2-F04 · Moyenne · Scripts de développement · 3 tâches]
 ```
 
 ## Phase 1 — MVP drop-in
@@ -148,4 +148,28 @@ _Aucune._
 
 ## Tâches — Terminé
 
-_Aucune._
+- [P0-L1-F01-T1](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Trancher le nom du projet (Gognito ou autre) et le périmètre User Pools d'abord
+- [P0-L1-F01-T2](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Valider port 9229, seed YAML et endpoint dev /_dev/codes (activé ou non par défaut)
+- [P0-L1-F01-T3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Choisir licence et visibilité du dépôt (public/privé)
+- [P0-L1-F01-T4](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Passer les ADR proposés en Décidé ou les ajuster, en traçant chaque changement
+- [P0-L1-F02-T1](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) (Critique) — Créer le dépôt Git (nom validé en P0-L1-F01) et y poser docs/ et planification/
+- [P0-L1-F02-T2](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) (Critique) — Écrire AGENTS.md : specs/ADR/kanban mis à jour dans le même changement que le code, une branche et une PR par phase, merge réservé à Nicolas
+- [P0-L1-F02-T3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) (Critique) — Écrire le README racine (but, local uniquement, démarrage rapide visé) et .gitignore (Go, Node, SQLite, .env)
+- [P0-L1-F02-T4](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) (Critique) — Définir le versionnement (fichier VERSION) et le format des messages de commit avec ID de tâche
+- [P0-L2-F01-T1](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) (Critique) — Initialiser le module Go, cmd/ du binaire, packages protocole/domaine/stockage/ihm
+- [P0-L2-F01-T2](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) (Critique) — Serveur HTTP minimal : GET /healthz et POST / répondant l'erreur d'opération inconnue
+- [P0-L2-F01-T3](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) (Critique) — Horloge et générateur aléatoire injectables dans le domaine (tests d'expiration)
+- [P0-L2-F01-T4](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) (Critique) — go vet + premier test unitaire verts en local
+- [P0-L2-F02-T2](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) (Critique) — Brancher go:embed sur web/dist, service /ui/ avec fallback SPA et cache des assets hashés
+- [P0-L2-F02-T3](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) (Critique) — Proxy Vite dev vers le binaire Go pour le rechargement à chaud
+- [P0-L2-F02-T4](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) (Critique) — Vérifier qu'un binaire construit seul sert l'IHM sans Node ni fichier externe
+- [P0-L1-F03-T1](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) (Haute) — Maquetter vue d'ensemble, pools, applications, utilisateurs, groupes (libellés humains + terme AWS)
+- [P0-L1-F03-T2](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) (Haute) — Maquetter codes locaux, testeur de connexion avec décodage JWT, seed et réglages
+- [P0-L1-F03-T3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) (Haute) — Définir le design system : thèmes clair/sombre/système, sidebar, états vides guidants, confirmations destructives
+- [P0-L1-F03-T4](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) (Haute) — Faire valider la maquette par Nicolas et archiver les captures de référence
+- [P0-L2-F03-T1](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) (Haute) — Workflow CI : go test, typecheck + build front, lint des deux côtés
+- [P0-L2-F03-T2](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) (Haute) — Build Docker multi-étapes dans la CI (front puis Go puis scratch)
+- [P0-L2-F03-T3](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) (Haute) — Vérification des liens internes docs/planification dans la CI
+- [P0-L2-F04-T1](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F04-scripts-dev.md) (Moyenne) — Makefile ou scripts/ : dev (Go + Vite), test, build, docker, kanban
+- [P0-L2-F04-T2](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F04-scripts-dev.md) (Moyenne) — Script de démarrage compose local avec seed d'exemple et Mailpit
+- [P0-L2-F04-T3](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F04-scripts-dev.md) (Moyenne) — Documentation des commandes dans le README racine
