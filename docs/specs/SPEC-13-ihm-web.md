@@ -100,7 +100,7 @@ flowchart TB
 
 - **Phase 1 (socle)** : vue d'ensemble, pools/clients/groupes en
   lecture, utilisateurs en lecture + actions simples, codes locaux,
-  testeur de connexion. De quoi piloter le MVP ArduinoBlock sans logs.
+  testeur de connexion. De quoi piloter le MVP sans logs.
 - **Phase 2 (complète)** : CRUD complet aligné sur SPEC-07, seed
   exportable, réglages.
 
@@ -110,6 +110,6 @@ flowchart TB
   seedé, ses groupes et ses utilisateurs sont visibles et compréhensibles
   sans documentation.
 - Récupérer un code de confirmation dans l'IHM et terminer une
-  inscription ArduinoBlock de bout en bout.
+  inscription de bout en bout.
 - Tester une connexion avec TOTP dans le testeur et lire les claims du
   jeton, dont `cognito:groups`.
