@@ -1,0 +1,61 @@
+# Clone de Cognito en Go — documentation
+
+> **Nom de travail : Gognito** (à valider par Nicolas).
+> Clone d'Amazon Cognito codé en Go, avec les mêmes fonctionnalités,
+> **pour le développement local uniquement**, dockerisable.
+> Projet annoncé par Nicolas le 2026-12-17. Phase actuelle : **specs et
+> architecture uniquement, aucun code**.
+
+## Principe directeur
+
+Le produit est un **émulateur local fidèle** de Cognito User Pools : une
+application qui parle au vrai Cognito (SDK AWS, ou appels HTTP bruts comme
+le client Nuxt d'ArduinoBlock Studio) doit pouvoir pointer son endpoint
+vers ce service local **sans changer son code**, et observer les mêmes
+réponses, les mêmes erreurs, les mêmes jetons JWT vérifiables via JWKS,
+les mêmes challenges MFA.
+
+Ce n'est **pas** un service d'authentification de production : pas
+d'exposition Internet, pas de haute disponibilité, pas de conformité. Les
+garde-fous correspondants sont spécifiés dans
+[SPEC-10](specs/SPEC-10-securite-limites-non-objectifs.md).
+
+## Organisation de la documentation
+
+- [`specs/`](specs/README.md) — spécifications fonctionnelles
+  (SPEC-00 à SPEC-13), avec identifiants d'exigences stables (`EX-…`).
+- [`adr/`](adr/README.md) — décisions d'architecture (ADR-0001 à
+  ADR-0013), chacune avec au moins un diagramme Mermaid.
+
+## Statuts
+
+- **Décidé par Nicolas** : langage Go, développement local uniquement,
+  dockerisable, objectif « mêmes fonctionnalités que Cognito », et une
+  **IHM web Vue 3 intégrée au binaire final**, moderne et épurée mais
+  complète et humainement compréhensible (SPEC-13, ADR-0013).
+- **Proposé, à valider** : tout le reste (nom, découpage en phases,
+  stockage SQLite, seed YAML, port 9229, périmètre User Pools d'abord).
+  Les ADR concernés portent le statut *Proposé*.
+
+## Phases proposées (résumé)
+
+| Phase | Contenu | Critère de sortie |
+|---|---|---|
+| 1 — MVP drop-in | Les 14 opérations utilisées par ArduinoBlock Studio + JWKS + seed + Docker + socle IHM Vue 3 | ArduinoBlock Studio SaaS fonctionne en local contre le clone, sans mode dev factice |
+| 2 — Administration complète | Admin* , groupes, clients, pools (CRUD complet), `USER_SRP_AUTH`, `NEW_PASSWORD_REQUIRED`, IHM complète | Un script AWS CLI / SDK provisionne et administre tout localement, l'IHM aussi |
+| 3 — Fidélité étendue | Attributs, appareils, politiques, import utilisateurs, tags, domaines (simulation locale) | Matrice de couverture SPEC-11 sans trou sur User Pools « cœur » |
+| 4 — Extensions | Hosted UI / OAuth2-OIDC local, fédération simulée, triggers en webhooks, Identity Pools | À décider après la phase 2 |
+
+Le détail et la matrice opération par opération sont dans
+[SPEC-11](specs/SPEC-11-couverture-api-phases.md).
+
+## Questions ouvertes pour Nicolas
+
+1. Le nom **Gognito** te convient, ou autre chose ?
+2. Périmètre : User Pools d'abord (Identity Pools en phase 4), d'accord ?
+3. Port par défaut 9229 (convention cognito-local) ou autre ?
+4. Seed déclaratif YAML au démarrage : oui, ou provisioning uniquement par
+   l'API Admin ?
+5. Codes de confirmation : logs + Mailpit, ou aussi un endpoint dev
+   `/_dev/codes` lisible par les tests automatisés ?
+6. Licence et visibilité du futur dépôt (public / privé) ?

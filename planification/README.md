@@ -1,0 +1,66 @@
+# Planification — clone de Cognito en Go
+
+> Nom de travail **Gognito** (à valider). Clone de Cognito en Go, local
+> uniquement, dockerisable, IHM Vue 3 intégrée au binaire.
+> Specs : [`../docs/specs/`](../docs/specs/README.md) ·
+> ADR : [`../docs/adr/`](../docs/adr/README.md)
+
+## Synthèse
+
+**5 phases · 24 lots · 83 fonctionnalités · 311 tâches**
+
+| Phase | Lots | Fonctionnalités | Tâches | Objectif |
+|---|---|---|---|---|
+| [0 — Cadrage et fondations](phase-0-cadrage-et-fondations/README.md) | 2 | 7 | 28 | Valider les décisions ouvertes et poser le dépôt, la maquette IHM et la toolchain avant tout code produit. |
+| [1 — MVP drop-in](phase-1-mvp-drop-in/README.md) | 7 | 28 | 123 | Les 14 opérations ArduinoBlock + JWKS + seed YAML + Docker + socle IHM : ArduinoBlock Studio SaaS tourne en local contre le clone, sans mode dev factice. |
+| [2 — Administration complète](phase-2-administration-complete/README.md) | 6 | 19 | 67 | Admin* complet, SRP, NEW_PASSWORD_REQUIRED et IHM complète : provisionner et administrer tout localement, par script comme par IHM. |
+| [3 — Fidélité étendue](phase-3-fidelite-etendue/README.md) | 4 | 14 | 48 | Attributs, appareils, import, tags et robustesse : plus de trou sur le User Pools cœur. |
+| [4 — Extensions](phase-4-extensions/README.md) | 5 | 15 | 45 | À décider après la phase 2 : Hosted UI/OIDC, fédération simulée, triggers webhooks, Identity Pools, passwordless et WebAuthn. |
+
+Priorités des fonctionnalités : Critique 29 · Haute 21 · Moyenne 23 · Basse 10.
+Priorités des tâches : Critique 126 · Haute 82 · Moyenne 74 · Basse 29.
+
+Le **MVP** est la phase 1 (après le cadrage de la phase 0) : les
+14 opérations utilisées par ArduinoBlock Studio, JWKS, seed YAML,
+Docker et socle IHM — critère de sortie : ArduinoBlock Studio SaaS
+fonctionne en local contre le clone, sans mode dev factice.
+La phase 4 est **à décider** après la phase 2.
+
+## Organisation
+
+- Un répertoire par phase, un sous-répertoire par lot, un fichier par
+  fonctionnalité (`F<nn>-<slug>.md`).
+- IDs stables : fonctionnalité `P<phase>-L<lot>-F<nn>`, tâche
+  `P<phase>-L<lot>-F<nn>-T<n>`.
+- Chaque fonctionnalité porte sa priorité (Critique > Haute > Moyenne >
+  Basse, relative à sa phase), son rang global d'implémentation, ses
+  références specs/ADR, ses tâches en cases à cocher et son critère de fin.
+
+## Ordre d'implémentation implicite
+
+**Phase, puis priorité, puis lot, puis numéro de fonctionnalité.**
+La liste complète ordonnée est générée dans
+[`ORDRE-IMPLEMENTATION.md`](ORDRE-IMPLEMENTATION.md) ; le suivi visuel
+est dans [`KANBAN.md`](KANBAN.md).
+
+## Règles de suivi
+
+- Cases à cocher : `- [ ]` à faire, `- [~]` en cours, `- [x]` terminée.
+- Démarrer, terminer ou rouvrir une tâche se fait par le script, qui
+  régénère kanban et ordre d'implémentation :
+
+  ```bash
+  python3 scripts/kanban.py demarrer P1-L1-F01-T1
+  python3 scripts/kanban.py terminer P1-L1-F01-T1
+  python3 scripts/kanban.py rouvrir  P1-L1-F01-T1
+  python3 scripts/kanban.py            # régénère seulement
+  ```
+
+- Une tâche n'est « terminée » que tests verts à l'appui ; une
+  fonctionnalité n'est terminée que toutes ses tâches cochées et son
+  critère de fin vérifié.
+- Specs, ADR et matrice de couverture
+  ([SPEC-11](../docs/specs/SPEC-11-couverture-api-phases.md)) sont mis à
+  jour dans le même changement que le code qui modifie la couverture.
+- Une branche et une PR par phase ; le merge est réservé à Nicolas, et
+  la phase suivante ne démarre qu'après sa validation.
