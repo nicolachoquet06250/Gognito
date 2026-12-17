@@ -4,7 +4,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
-## [Non publié]
+## [1.0.1] — 2026-12-17
 
 ### Modifié
 - Découplage complet d'ArduinoBlock Studio : Gognito est un projet
