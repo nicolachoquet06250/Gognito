@@ -17,12 +17,12 @@ données de test dans un pool réel), soit de tricher avec un mode dev
 factice (faux jetons, codes fixes) qui ne prouve rien sur le parcours
 réel : signature JWT, JWKS, challenges MFA, erreurs exactes, groupes.
 
-Cas d'usage de référence : **ArduinoBlock Studio SaaS** (Nuxt 4), dont le
-client Cognito maison (`server/utils/cognito.ts`, appels HTTP bruts sans
-SDK) utilise 14 opérations et vérifie les JWT via le JWKS du pool. Le
-clone doit faire fonctionner cette application en local **sans son mode
-dev factice et sans modifier son code**, uniquement en changeant
-l'endpoint.
+Cas d'usage : **n'importe quelle application cliente de Cognito** —
+SDK AWS, Amplify, ou client HTTP maison — doit fonctionner en local
+contre le clone **sans mode dev factice et sans modifier son code**,
+uniquement en changeant l'endpoint. Gognito est un utilitaire
+autonome : il reproduit les fonctionnalités d'Amazon Cognito, sans
+lien avec une application particulière.
 
 ## 3. Utilisateurs cibles
 
@@ -75,7 +75,8 @@ l'endpoint.
 Différenciation visée : **fidélité d'abord** (TOTP réel, erreurs exactes,
 révocation réelle, groupes dans les jetons), **seed déclaratif** pour
 docker compose, **binaire Go unique** sans runtime, et conformité prouvée
-par des tests contre un client réel (ArduinoBlock Studio) et les SDK AWS.
+par des tests contre des clients réels (SDK AWS, Amplify, jose,
+openid-client).
 
 ## 6. Exigences
 
@@ -87,6 +88,6 @@ par des tests contre un client réel (ArduinoBlock Studio) et les SDK AWS.
 - **EX-00-3** — Le comportement de référence est celui du vrai Cognito ;
   tout écart délibéré (codes dans les logs, seed, reset) est confiné à
   des surfaces locales documentées et désactivables.
-- **EX-00-4** — La phase 1 est terminée quand ArduinoBlock Studio SaaS
-  passe son parcours inscription → confirmation → connexion → TOTP →
-  dashboard → admin contre le clone en local, sans mode dev factice.
+- **EX-00-4** — La phase 1 est terminée quand le parcours inscription
+  → confirmation → connexion → TOTP → jetons vérifiés via JWKS passe
+  contre le clone en local, prouvé par les tests de conformité.
