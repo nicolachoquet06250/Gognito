@@ -12,12 +12,12 @@ Inscription fidèle : statut UNCONFIRMED, attributs, doublons et secret client v
 
 ## Tâches
 
-- [ ] P1-L3-F01-T1 (Critique) — SignUp : création UNCONFIRMED, sub stable, UserAttributes, CodeDeliveryDetails
-- [ ] P1-L3-F01-T2 (Critique) — Politique de mot de passe du pool appliquée : InvalidPasswordException
-- [ ] P1-L3-F01-T3 (Critique) — Doublon : UsernameExistsException ; normalisation de casse documentée et testée
-- [ ] P1-L3-F01-T4 (Critique) — SecretHash HMAC vérifié en temps constant quand le client a un secret
-- [ ] P1-L3-F01-T5 (Critique) — Attributs requis du schéma vérifiés à l'inscription
-- [ ] P1-L3-F01-T6 (Critique) — Tests des cas nominaux et des trois erreurs
+- [x] P1-L3-F01-T1 (Critique) — SignUp : création UNCONFIRMED, sub stable, UserAttributes, CodeDeliveryDetails
+- [x] P1-L3-F01-T2 (Critique) — Politique de mot de passe du pool appliquée : InvalidPasswordException
+- [x] P1-L3-F01-T3 (Critique) — Doublon : UsernameExistsException ; normalisation de casse documentée et testée
+- [x] P1-L3-F01-T4 (Critique) — SecretHash HMAC vérifié en temps constant quand le client a un secret
+- [x] P1-L3-F01-T5 (Critique) — Attributs requis du schéma vérifiés à l'inscription
+- [x] P1-L3-F01-T6 (Critique) — Tests des cas nominaux et des trois erreurs
 
 ## Critère de fin
 

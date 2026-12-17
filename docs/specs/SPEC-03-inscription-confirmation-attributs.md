@@ -1,6 +1,6 @@
 # SPEC-03 — Inscription, confirmation, attributs
 
-- **Statut** : Proposition — à valider par Nicolas
+- **Statut** : Phase 1 implémentée (attributs avancés en phase 3)
 - **Phases** : 1 (inscription/confirmation), 3 (attributs avancés)
 
 ## 1. Parcours de référence

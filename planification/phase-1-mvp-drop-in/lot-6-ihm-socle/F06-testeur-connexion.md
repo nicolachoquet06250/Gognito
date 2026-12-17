@@ -12,10 +12,10 @@ Simuler un login et lire les jetons, claims expliqués.
 
 ## Tâches
 
-- [ ] P1-L6-F06-T1 (Haute) — Choix pool/client, identifiant/mot de passe, réponse réelle affichée
-- [ ] P1-L6-F06-T2 (Haute) — Challenge MFA complétable dans le testeur
-- [ ] P1-L6-F06-T3 (Haute) — Décodage id/access tokens : claims expliqués, cognito:groups mis en évidence, lien JWKS
-- [ ] P1-L6-F06-T4 (Haute) — Erreurs traduites en phrases actionnables, __type AWS visible en détail
+- [x] P1-L6-F06-T1 (Haute) — Choix pool/client, identifiant/mot de passe, réponse réelle affichée
+- [x] P1-L6-F06-T2 (Haute) — Challenge MFA complétable dans le testeur
+- [x] P1-L6-F06-T3 (Haute) — Décodage id/access tokens : claims expliqués, cognito:groups mis en évidence, lien JWKS
+- [x] P1-L6-F06-T4 (Haute) — Erreurs traduites en phrases actionnables, __type AWS visible en détail
 
 ## Critère de fin
 

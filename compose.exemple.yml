@@ -1,12 +1,26 @@
-# Exemple local : Gognito + Mailpit (codes de confirmation, phase 1).
+# Exemple local : Gognito seedé + Mailpit (codes de confirmation/reset).
 # Usage : docker compose -f compose.exemple.yml up --build
+# IHM : http://localhost:9229/ui/ — API : http://localhost:9229
 services:
   gognito:
     build: .
     ports:
       - "9229:9229"
+    environment:
+      COGNITO_LOCAL_SEED: /seed/cognito-seed.yaml
+      COGNITO_LOCAL_DB: /data/gognito.db
+      COGNITO_LOCAL_CODE_DELIVERY: log,smtp
+      COGNITO_LOCAL_SMTP_ADDR: mailpit:1025
+      # COGNITO_LOCAL_DEV_CODES: "on"  # tests automatisés uniquement
+    volumes:
+      - ./cognito-seed.exemple.yaml:/seed/cognito-seed.yaml:ro
+      - gognito-data:/data
+    depends_on:
+      - mailpit
   mailpit:
     image: axllent/mailpit:latest
     ports:
       - "8025:8025" # interface web Mailpit
       - "1025:1025" # SMTP
+volumes:
+  gognito-data: {}

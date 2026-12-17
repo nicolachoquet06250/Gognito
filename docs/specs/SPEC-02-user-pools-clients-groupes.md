@@ -1,6 +1,6 @@
 # SPEC-02 — User pools, clients d'application, groupes
 
-- **Statut** : Proposition — à valider par Nicolas
+- **Statut** : Phase 1 : lecture/seed ; CRUD admin en phase 2
 - **Phases** : 1 (lecture/seed) puis 2 (CRUD complet)
 
 ## 1. Modèle

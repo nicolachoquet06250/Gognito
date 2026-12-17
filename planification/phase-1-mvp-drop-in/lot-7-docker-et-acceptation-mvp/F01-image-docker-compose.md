@@ -12,8 +12,8 @@ Un conteneur, un compose, et ça tourne.
 
 ## Tâches
 
-- [ ] P1-L7-F01-T1 (Critique) — Dockerfile multi-étapes : build front, build Go, image scratch non-root, HEALTHCHECK /healthz
-- [ ] P1-L7-F01-T2 (Critique) — Compose d'exemple : clone + Mailpit + seed en lecture seule + volume optionnel
+- [x] P1-L7-F01-T1 (Critique) — Dockerfile multi-étapes : build front, build Go, image scratch non-root, HEALTHCHECK /healthz
+- [x] P1-L7-F01-T2 (Critique) — Compose d'exemple : clone + Mailpit + seed en lecture seule + volume optionnel
 - [ ] P1-L7-F01-T3 (Critique) — Multi-architecture amd64/arm64 si publication, sinon build local documenté
 - [ ] P1-L7-F01-T4 (Critique) — Tests Docker : démarrage seedé, persistance volume, mode éphémère, arrêt propre
 - [ ] P1-L7-F01-T5 (Critique) — Taille d'image mesurée et gardée sous un budget fixé en CI

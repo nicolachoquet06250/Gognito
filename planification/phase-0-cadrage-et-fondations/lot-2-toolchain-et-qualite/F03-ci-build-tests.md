@@ -15,7 +15,7 @@ Automatiser build Go + front, tests et image dès le squelette.
 - [x] P0-L2-F03-T1 (Haute) — Workflow CI : go test, typecheck + build front, lint des deux côtés
 - [x] P0-L2-F03-T2 (Haute) — Build Docker multi-étapes dans la CI (front puis Go puis scratch)
 - [x] P0-L2-F03-T3 (Haute) — Vérification des liens internes docs/planification dans la CI
-- [ ] P0-L2-F03-T4 (Haute) — Badge et statut CI visibles, échec bloquant sur la PR de phase
+- [x] P0-L2-F03-T4 (Haute) — Badge et statut CI visibles, échec bloquant sur la PR de phase
 
 ## Critère de fin
 

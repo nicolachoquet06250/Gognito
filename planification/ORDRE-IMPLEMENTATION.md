@@ -10,36 +10,36 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 3 | [P0-L2-F01 — Squelette Go du binaire unique](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) | Critique | P0 / L2 | 4/4 | Terminé |
 | 4 | [P0-L2-F02 — Squelette Vue 3 embarqué via go:embed](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) | Critique | P0 / L2 | 3/4 | En cours |
 | 5 | [P0-L1-F03 — Maquette de l'IHM Vue 3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) | Haute | P0 / L1 | 4/5 | En cours |
-| 6 | [P0-L2-F03 — CI build, tests et image Docker](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) | Haute | P0 / L2 | 3/4 | En cours |
+| 6 | [P0-L2-F03 — CI build, tests et image Docker](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) | Haute | P0 / L2 | 4/4 | Terminé |
 | 7 | [P0-L2-F04 — Scripts de développement](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F04-scripts-dev.md) | Moyenne | P0 / L2 | 3/3 | Terminé |
-| 8 | [P1-L1-F01 — Configuration, logs structurés, healthz](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F01-configuration-logs-healthz.md) | Critique | P1 / L1 | 0/4 | À faire |
-| 9 | [P1-L1-F02 — Routeur AWS JSON 1.1 et erreurs AWS](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F02-routeur-aws-json.md) | Critique | P1 / L1 | 0/6 | À faire |
-| 10 | [P1-L1-F03 — Stockage SQLite et migrations](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F03-stockage-sqlite.md) | Critique | P1 / L1 | 0/4 | À faire |
-| 11 | [P1-L1-F04 — Modèle de domaine pools/clients/utilisateurs/groupes](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F04-modele-domaine.md) | Critique | P1 / L1 | 0/4 | À faire |
-| 12 | [P1-L2-F01 — Seed déclaratif YAML idempotent](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) | Critique | P1 / L2 | 0/6 | À faire |
-| 13 | [P1-L2-F02 — Codes de confirmation et de réinitialisation](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F02-codes-confirmation-reset.md) | Critique | P1 / L2 | 0/4 | À faire |
-| 14 | [P1-L3-F01 — SignUp, politique de mot de passe, SecretHash](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F01-signup-secret-hash.md) | Critique | P1 / L3 | 0/6 | À faire |
-| 15 | [P1-L3-F02 — ConfirmSignUp et ResendConfirmationCode](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F02-confirm-resend.md) | Critique | P1 / L3 | 0/4 | À faire |
-| 16 | [P1-L3-F04 — ForgotPassword, ConfirmForgotPassword, ChangePassword](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F04-forgot-change-password.md) | Critique | P1 / L3 | 0/5 | À faire |
-| 17 | [P1-L4-F01 — InitiateAuth USER_PASSWORD_AUTH](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F01-initiate-auth-password.md) | Critique | P1 / L4 | 0/5 | À faire |
-| 18 | [P1-L4-F02 — JWT RS256, claims Cognito et JWKS](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) | Critique | P1 / L4 | 0/6 | À faire |
-| 19 | [P1-L4-F03 — Refresh tokens, REFRESH_TOKEN_AUTH, révocation](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F03-refresh-revocation.md) | Critique | P1 / L4 | 0/5 | À faire |
-| 20 | [P1-L4-F04 — Sessions de challenge opaques](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F04-sessions-challenge.md) | Critique | P1 / L4 | 0/4 | À faire |
-| 21 | [P1-L5-F01 — AssociateSoftwareToken et VerifySoftwareToken](phase-1-mvp-drop-in/lot-5-mfa-totp/F01-associate-verify-totp.md) | Critique | P1 / L5 | 0/4 | À faire |
-| 22 | [P1-L5-F03 — Challenges SOFTWARE_TOKEN_MFA et MFA_SETUP](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) | Critique | P1 / L5 | 0/4 | À faire |
-| 23 | [P1-L6-F01 — API interne /_ui/api et garde-fous](phase-1-mvp-drop-in/lot-6-ihm-socle/F01-api-interne-ihm.md) | Critique | P1 / L6 | 0/4 | À faire |
-| 24 | [P1-L7-F01 — Image Docker scratch et compose d'exemple](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) | Critique | P1 / L7 | 0/5 | À faire |
-| 25 | [P1-L7-F02 — Tests de conformité du MVP](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) | Critique | P1 / L7 | 0/4 | À faire |
+| 8 | [P1-L1-F01 — Configuration, logs structurés, healthz](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F01-configuration-logs-healthz.md) | Critique | P1 / L1 | 4/4 | Terminé |
+| 9 | [P1-L1-F02 — Routeur AWS JSON 1.1 et erreurs AWS](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F02-routeur-aws-json.md) | Critique | P1 / L1 | 6/6 | Terminé |
+| 10 | [P1-L1-F03 — Stockage SQLite et migrations](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F03-stockage-sqlite.md) | Critique | P1 / L1 | 4/4 | Terminé |
+| 11 | [P1-L1-F04 — Modèle de domaine pools/clients/utilisateurs/groupes](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F04-modele-domaine.md) | Critique | P1 / L1 | 4/4 | Terminé |
+| 12 | [P1-L2-F01 — Seed déclaratif YAML idempotent](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) | Critique | P1 / L2 | 6/6 | Terminé |
+| 13 | [P1-L2-F02 — Codes de confirmation et de réinitialisation](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F02-codes-confirmation-reset.md) | Critique | P1 / L2 | 4/4 | Terminé |
+| 14 | [P1-L3-F01 — SignUp, politique de mot de passe, SecretHash](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F01-signup-secret-hash.md) | Critique | P1 / L3 | 6/6 | Terminé |
+| 15 | [P1-L3-F02 — ConfirmSignUp et ResendConfirmationCode](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F02-confirm-resend.md) | Critique | P1 / L3 | 4/4 | Terminé |
+| 16 | [P1-L3-F04 — ForgotPassword, ConfirmForgotPassword, ChangePassword](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F04-forgot-change-password.md) | Critique | P1 / L3 | 5/5 | Terminé |
+| 17 | [P1-L4-F01 — InitiateAuth USER_PASSWORD_AUTH](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F01-initiate-auth-password.md) | Critique | P1 / L4 | 5/5 | Terminé |
+| 18 | [P1-L4-F02 — JWT RS256, claims Cognito et JWKS](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) | Critique | P1 / L4 | 5/6 | En cours |
+| 19 | [P1-L4-F03 — Refresh tokens, REFRESH_TOKEN_AUTH, révocation](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F03-refresh-revocation.md) | Critique | P1 / L4 | 5/5 | Terminé |
+| 20 | [P1-L4-F04 — Sessions de challenge opaques](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F04-sessions-challenge.md) | Critique | P1 / L4 | 4/4 | Terminé |
+| 21 | [P1-L5-F01 — AssociateSoftwareToken et VerifySoftwareToken](phase-1-mvp-drop-in/lot-5-mfa-totp/F01-associate-verify-totp.md) | Critique | P1 / L5 | 4/4 | Terminé |
+| 22 | [P1-L5-F03 — Challenges SOFTWARE_TOKEN_MFA et MFA_SETUP](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) | Critique | P1 / L5 | 4/4 | Terminé |
+| 23 | [P1-L6-F01 — API interne /_ui/api et garde-fous](phase-1-mvp-drop-in/lot-6-ihm-socle/F01-api-interne-ihm.md) | Critique | P1 / L6 | 4/4 | Terminé |
+| 24 | [P1-L7-F01 — Image Docker scratch et compose d'exemple](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) | Critique | P1 / L7 | 2/5 | En cours |
+| 25 | [P1-L7-F02 — Tests de conformité du MVP](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) | Critique | P1 / L7 | 3/4 | En cours |
 | 26 | [P1-L7-F03 — Acceptation ArduinoBlock Studio sans mode dev](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F03-acceptation-arduinoblock.md) | Critique | P1 / L7 | 0/4 | À faire |
-| 27 | [P1-L2-F03 — Livraison locale : logs, Mailpit, /_dev/codes](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F03-livraison-locale-codes.md) | Haute | P1 / L2 | 0/5 | À faire |
-| 28 | [P1-L3-F03 — GetUser et DeleteUser](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F03-getuser-deleteuser.md) | Haute | P1 / L3 | 0/4 | À faire |
-| 29 | [P1-L5-F02 — SetUserMFAPreference et état MFA dans GetUser](phase-1-mvp-drop-in/lot-5-mfa-totp/F02-preferences-mfa.md) | Haute | P1 / L5 | 0/4 | À faire |
-| 30 | [P1-L6-F02 — Shell IHM et design system](phase-1-mvp-drop-in/lot-6-ihm-socle/F02-shell-design-system.md) | Haute | P1 / L6 | 0/5 | À faire |
-| 31 | [P1-L6-F03 — Vue d'ensemble et configuration à copier](phase-1-mvp-drop-in/lot-6-ihm-socle/F03-vue-ensemble.md) | Haute | P1 / L6 | 0/3 | À faire |
-| 32 | [P1-L6-F04 — Consultation pools, applications, groupes, utilisateurs](phase-1-mvp-drop-in/lot-6-ihm-socle/F04-consultation-pools-utilisateurs.md) | Haute | P1 / L6 | 0/4 | À faire |
-| 33 | [P1-L6-F05 — Codes et messages locaux dans l'IHM](phase-1-mvp-drop-in/lot-6-ihm-socle/F05-codes-locaux-ihm.md) | Haute | P1 / L6 | 0/3 | À faire |
-| 34 | [P1-L6-F06 — Testeur de connexion et décodage JWT](phase-1-mvp-drop-in/lot-6-ihm-socle/F06-testeur-connexion.md) | Haute | P1 / L6 | 0/4 | À faire |
-| 35 | [P1-L7-F04 — Documentation de démarrage rapide et limites](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F04-doc-demarrage-rapide.md) | Moyenne | P1 / L7 | 0/3 | À faire |
+| 27 | [P1-L2-F03 — Livraison locale : logs, Mailpit, /_dev/codes](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F03-livraison-locale-codes.md) | Haute | P1 / L2 | 5/5 | Terminé |
+| 28 | [P1-L3-F03 — GetUser et DeleteUser](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F03-getuser-deleteuser.md) | Haute | P1 / L3 | 4/4 | Terminé |
+| 29 | [P1-L5-F02 — SetUserMFAPreference et état MFA dans GetUser](phase-1-mvp-drop-in/lot-5-mfa-totp/F02-preferences-mfa.md) | Haute | P1 / L5 | 4/4 | Terminé |
+| 30 | [P1-L6-F02 — Shell IHM et design system](phase-1-mvp-drop-in/lot-6-ihm-socle/F02-shell-design-system.md) | Haute | P1 / L6 | 4/5 | En cours |
+| 31 | [P1-L6-F03 — Vue d'ensemble et configuration à copier](phase-1-mvp-drop-in/lot-6-ihm-socle/F03-vue-ensemble.md) | Haute | P1 / L6 | 3/3 | Terminé |
+| 32 | [P1-L6-F04 — Consultation pools, applications, groupes, utilisateurs](phase-1-mvp-drop-in/lot-6-ihm-socle/F04-consultation-pools-utilisateurs.md) | Haute | P1 / L6 | 3/4 | En cours |
+| 33 | [P1-L6-F05 — Codes et messages locaux dans l'IHM](phase-1-mvp-drop-in/lot-6-ihm-socle/F05-codes-locaux-ihm.md) | Haute | P1 / L6 | 2/3 | En cours |
+| 34 | [P1-L6-F06 — Testeur de connexion et décodage JWT](phase-1-mvp-drop-in/lot-6-ihm-socle/F06-testeur-connexion.md) | Haute | P1 / L6 | 4/4 | Terminé |
+| 35 | [P1-L7-F04 — Documentation de démarrage rapide et limites](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F04-doc-demarrage-rapide.md) | Moyenne | P1 / L7 | 3/3 | Terminé |
 | 36 | [P2-L1-F01 — CRUD des user pools](phase-2-administration-complete/lot-1-pools-et-clients-crud/F01-crud-user-pools.md) | Critique | P2 / L1 | 0/4 | À faire |
 | 37 | [P2-L1-F02 — CRUD des clients d'application](phase-2-administration-complete/lot-1-pools-et-clients-crud/F02-crud-clients.md) | Critique | P2 / L1 | 0/4 | À faire |
 | 38 | [P2-L2-F02 — Membres des groupes et claim cognito:groups](phase-2-administration-complete/lot-2-groupes/F02-membres-groupes.md) | Critique | P2 / L2 | 0/3 | À faire |

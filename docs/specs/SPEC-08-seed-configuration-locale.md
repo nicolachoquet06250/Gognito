@@ -1,6 +1,6 @@
 # SPEC-08 — Seed déclaratif et configuration locale
 
-- **Statut** : Proposition — à valider par Nicolas
+- **Statut** : Phase 1 implémentée
 - **Phase** : 1
 
 ## 1. Objectif

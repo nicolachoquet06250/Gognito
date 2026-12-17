@@ -1,52 +1,114 @@
-# Clone de Cognito en Go
+# Gognito — clone de Cognito en Go
 
-Clone d'Amazon Cognito codé en **Go**, avec les mêmes fonctionnalités,
-pour le **développement local uniquement**, dockerisable, avec une
-**IHM web Vue 3 intégrée au binaire final** — moderne et épurée, mais
-complète et humainement compréhensible.
-
-> Nom du projet : **Gognito**.
-
-## État du projet
-
-**Phase 0 — Cadrage et fondations** en cours : squelette Go du binaire
-unique, IHM Vue 3 embarquée via `go:embed` et servie sur `/ui/`,
-`GET /healthz`, erreur d'opération inconnue au format AWS. Les
-opérations Cognito arrivent en phase 1 (MVP drop-in).
-
-- [`docs/`](docs/README.md) — 14 spécifications fonctionnelles
-  (SPEC-00 à SPEC-13) et 13 décisions d'architecture (ADR-0001 à
-  ADR-0013), chacune avec diagramme Mermaid.
-- [`planification/`](planification/README.md) — 5 phases, 24 lots,
-  83 fonctionnalités, 311 tâches ; [kanban](planification/KANBAN.md) et
-  [ordre d'implémentation](planification/ORDRE-IMPLEMENTATION.md)
-  générés par [`scripts/kanban.py`](scripts/kanban.py).
-- [`web/`](web/README.md) — maquette navigable de l'IHM en Vue 3 +
-  TypeScript + Vite (données d'exemple, thèmes clair/sombre).
-
-## Objectif
-
-Tester une application qui dépend de Cognito (cas de référence :
-ArduinoBlock Studio SaaS) contre un émulateur local fidèle : même
-protocole AWS JSON 1.1, mêmes erreurs, vrais JWT RS256 vérifiables via
-JWKS, TOTP réel, groupes dans les jetons, seed déclaratif YAML, image
-Docker unique — sans compte AWS, sans réseau, sans mode dev factice.
+Clone d'Amazon Cognito codé en **Go**, pour le **développement local
+uniquement**, dockerisable, avec une **IHM web Vue 3 intégrée au binaire
+final** — moderne et épurée, mais complète et humainement compréhensible.
 
 Ce n'est **pas** un service d'authentification de production : ne pas
 exposer, ne pas utiliser en production (voir
 [SPEC-10](docs/specs/SPEC-10-securite-limites-non-objectifs.md)).
 
+## État du projet
+
+**Phase 1 — MVP drop-in** : les 14 opérations utilisées par ArduinoBlock
+Studio (`SignUp`, `ConfirmSignUp`, `ResendConfirmationCode`,
+`InitiateAuth` mot de passe + refresh, `RespondToAuthChallenge` TOTP,
+`ForgotPassword`, `ConfirmForgotPassword`, `AssociateSoftwareToken`,
+`VerifySoftwareToken`, `SetUserMFAPreference`, `ChangePassword`,
+`DeleteUser`, `GlobalSignOut`, `GetUser`, plus `RevokeToken`) au format
+AWS JSON 1.1 avec erreurs AWS fidèles, JWT RS256 par pool vérifiables via
+JWKS, TOTP réel, seed YAML idempotent, codes locaux, IHM branchée sur les
+vraies données. Administration complète et SRP : phase 2.
+
+## Démarrage rapide
+
+Avec Docker (recommandé) :
+
+```bash
+docker compose -f compose.exemple.yml up --build
+# API Cognito : http://localhost:9229
+# IHM         : http://localhost:9229/ui/
+# Mailpit     : http://localhost:8025
+```
+
+Sans Docker :
+
+```bash
+bash scripts/build.sh
+COGNITO_LOCAL_SEED=cognito-seed.exemple.yaml ./bin/gognito
+```
+
+Comptes du seed d'exemple (mots de passe de test, jamais de vrais
+identifiants) : `nicolas@exemple.fr` / `Owner!2026` (groupe
+`super-admin`, TOTP pré-enrôlé, secret
+`JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP`), `marie@exemple.fr` / `Maker!2026`,
+`support@exemple.fr`, `finance@exemple.fr`.
+
+## Brancher votre application
+
+Changez uniquement l'endpoint ; le code Cognito reste le même :
+
+```env
+COGNITO_ENDPOINT=http://localhost:9229
+COGNITO_USER_POOL_ID=eu-west-3_ArduinoBlock
+COGNITO_CLIENT_ID=gognito-arduino-block-web
+COGNITO_CLIENT_SECRET=secret-local-arduino-block
+# Émetteur/JWKS local : http://localhost:9229/eu-west-3_ArduinoBlock/.well-known/jwks.json
+```
+
+## Configuration (`COGNITO_LOCAL_*`)
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `PORT` / `HOST` | `9229` / `127.0.0.1` | écoute (Docker : `0.0.0.0`) |
+| `DB` | `gognito.db` | fichier SQLite, ou `:memory:` éphémère |
+| `SEED` | — | fichier seed YAML appliqué au démarrage |
+| `CODE_DELIVERY` | `log` | `log`, `log,smtp` (Mailpit) |
+| `SMTP_ADDR` / `SMTP_FROM` | `localhost:1025` | livraison SMTP locale |
+| `ENDPOINT` | `http://<host>:<port>` | base publique pour `iss` et JWKS |
+| `UI` | `on` | `off` désactive IHM et API interne |
+| `UI_TOKEN` | — | jeton optionnel pour `/_ui/api/*` |
+| `DEV_CODES` | `off` | `GET /_dev/codes` pour les tests automatisés |
+| `DEV_RESET` | `off` | `POST /_dev/reset` (vide + réapplique le seed) |
+| `CORS_ORIGIN` | `*` | comme le vrai `cognito-idp` |
+| `LOG_LEVEL` | `info` | logs JSON sur stdout, sans secret ni jeton |
+| `KEY` | fichier `<db>.key` (0600) | clé AES-256 base64/hex des secrets au repos |
+
+Les codes de confirmation/reset sont toujours dans les logs et dans
+l'IHM « Codes locaux » ; en option par email local (Mailpit) et via
+`/_dev/codes` si activé explicitement.
+
+## Limites assumées (phase 1)
+
+- **Local uniquement** : pas d'exposition Internet, comptes de test.
+- Signature SigV4 des appels admin acceptée mais **non vérifiée**
+  (ADR-0009) ; l'administration complète arrive en phase 2.
+- Les JWT déjà émis restent valides jusqu'à expiration, même après
+  `GlobalSignOut` — comme le vrai Cognito. Seuls les refresh tokens
+  sont révoqués.
+- Pas de SRP, pas de Hosted UI/OIDC, pas d'Identity Pools (phases 2-4).
+- Le secret d'un client d'application est chiffré au repos (pas haché) :
+  la vérification du `SecretHash` exige le clair côté serveur, comme
+  chez AWS (ADR-0012).
+
+## Documentation et planification
+
+- [`docs/`](docs/README.md) — 14 specs fonctionnelles (SPEC-00 à
+  SPEC-13) et 13 ADR avec diagrammes Mermaid.
+- [`planification/`](planification/README.md) — 5 phases, 24 lots,
+  83 fonctionnalités, 311 tâches ; [kanban](planification/KANBAN.md).
+- [`web/`](web/README.md) — IHM Vue 3 + TypeScript + Vite, embarquée
+  dans le binaire via `go:embed`.
+
 ## Commandes
 
 ```bash
 bash scripts/build.sh   # front Vue 3 + binaire Go -> bin/gognito
-./bin/gognito           # http://localhost:9229/ui/ (port : -port ou GOGNITO_PORT)
-bash scripts/dev.sh     # Go + Vite en rechargement à chaud (proxy /healthz, /_ui)
+bash scripts/dev.sh     # Go + Vite en rechargement à chaud
 bash scripts/test.sh    # go vet + tests Go, typecheck front, liens docs
 bash scripts/docker.sh  # image Docker multi-étapes (scratch)
 python3 scripts/kanban.py demarrer|terminer|rouvrir <ID de tâche>
 ```
 
-Exemple compose avec Mailpit : `compose.exemple.yml`.
-Conventions de travail : [AGENTS.md](AGENTS.md) — une branche et une PR
-par phase, merge réservé à Nicolas, kanban à jour à chaque tâche.
+Conventions : [AGENTS.md](AGENTS.md) — une branche et une PR par phase,
+merge réservé à Nicolas, kanban à jour à chaque tâche. Licence MIT.

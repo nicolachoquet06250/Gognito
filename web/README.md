@@ -1,22 +1,26 @@
-# Maquette IHM — Vue 3
+# IHM Gognito — Vue 3
 
-Maquette navigable de la console locale (SPEC-13), codée en **Vue 3 +
-TypeScript + Vite**, avec données d'exemple et aucun appel réseau.
+Console locale (SPEC-13) en **Vue 3 + TypeScript + Vite**, branchée sur
+l'API interne `/_ui/api/*` du binaire Go (données réelles, ADR-0013).
+Le design reprend la maquette validée en phase 0.
 
 Écrans : vue d'ensemble, groupes d'utilisateurs et applications,
-utilisateurs (recherche, filtres, fiche, création), groupes, codes
-locaux, testeur de connexion (mot de passe → challenge TOTP → jetons
-décodés), seed, réglages locaux. Thèmes clair et sombre, responsive.
+utilisateurs (recherche, filtres, fiche), groupes, codes locaux
+(rafraîchissement automatique), testeur de connexion réel (mot de passe
+→ challenge TOTP → jetons décodés), seed, réglages locaux. Thèmes
+clair/sombre (préférence système respectée), responsive, états
+chargement/erreur/vide.
 
 ## Lancer
 
 ```bash
-npm install
-npm run dev      # développement, rechargement à chaud
-npm run build    # produit dist/, embarquable tel quel par go:embed
-npm run preview  # prévisualiser le build
+# Produit : le binaire Go sert l'IHM sur /ui/ via go:embed
+bash ../scripts/build.sh && ../bin/gognito
+
+# Développement front : Vite + proxy vers le binaire Go (9229)
+bash ../scripts/dev.sh
 ```
 
-Dans le produit final, le binaire Go servira ces assets sur `/ui/` via
-`go:embed` et l'IHM consommera l'API interne `/_ui/api/*` (ADR-0013).
-Ici, `src/data.ts` tient lieu de données d'exemple.
+`src/data.ts` ne contient que les types de l'API interne et l'exemple de
+seed affiché dans l'écran Seed. Création de pools/utilisateurs via l'IHM :
+phase 2 (API Admin) ; en phase 1, le seed déclare l'état.

@@ -12,10 +12,10 @@ Prouver le drop-in : protocole, SDK et client brut.
 
 ## Tâches
 
-- [ ] P1-L7-F02-T1 (Critique) — Tests d'intégration HTTP des 14 opérations P1, formes de réponses et d'erreurs
+- [x] P1-L7-F02-T1 (Critique) — Tests d'intégration HTTP des 14 opérations P1, formes de réponses et d'erreurs
 - [ ] P1-L7-F02-T2 (Critique) — Test SDK AWS Go v2 contre le clone (endpoint seul changé)
-- [ ] P1-L7-F02-T3 (Critique) — Test client HTTP brut reproduisant les appels ArduinoBlock, vérification JWKS incluse
-- [ ] P1-L7-F02-T4 (Critique) — Matrice SPEC-11 : chaque opération P1 couverte par au moins un test
+- [x] P1-L7-F02-T3 (Critique) — Test client HTTP brut reproduisant les appels ArduinoBlock, vérification JWKS incluse
+- [x] P1-L7-F02-T4 (Critique) — Matrice SPEC-11 : chaque opération P1 couverte par au moins un test
 
 ## Critère de fin
 

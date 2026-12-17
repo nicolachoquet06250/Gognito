@@ -12,10 +12,10 @@ Enrôlement TOTP réel, compatible applications d'authentification.
 
 ## Tâches
 
-- [ ] P1-L5-F01-T1 (Critique) — Secret base32 RFC 6238 (SHA-1, 30 s, 6 chiffres, fenêtre ±1), inactif avant vérification
-- [ ] P1-L5-F01-T2 (Critique) — VerifySoftwareToken : Status SUCCESS, code faux → erreur fidèle
-- [ ] P1-L5-F01-T3 (Critique) — Secret TOTP chiffré AES-256-GCM au repos, jamais journalisé ni réaffiché
-- [ ] P1-L5-F01-T4 (Critique) — Tests avec générateur TOTP déterministe et horloge injectable
+- [x] P1-L5-F01-T1 (Critique) — Secret base32 RFC 6238 (SHA-1, 30 s, 6 chiffres, fenêtre ±1), inactif avant vérification
+- [x] P1-L5-F01-T2 (Critique) — VerifySoftwareToken : Status SUCCESS, code faux → erreur fidèle
+- [x] P1-L5-F01-T3 (Critique) — Secret TOTP chiffré AES-256-GCM au repos, jamais journalisé ni réaffiché
+- [x] P1-L5-F01-T4 (Critique) — Tests avec générateur TOTP déterministe et horloge injectable
 
 ## Critère de fin
 

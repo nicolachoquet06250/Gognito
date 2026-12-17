@@ -12,10 +12,10 @@ Confirmation par code et renvoi, avec les erreurs exactes du vrai service.
 
 ## Tâches
 
-- [ ] P1-L3-F02-T1 (Critique) — ConfirmSignUp : code correct → CONFIRMED, faux → CodeMismatch, expiré → ExpiredCode
-- [ ] P1-L3-F02-T2 (Critique) — Utilisateur déjà confirmé : comportement AWS figé par test
-- [ ] P1-L3-F02-T3 (Critique) — ResendConfirmationCode : nouveau code, ancien invalidé, débit limité
-- [ ] P1-L3-F02-T4 (Critique) — Tests du parcours inscription → code local → confirmation
+- [x] P1-L3-F02-T1 (Critique) — ConfirmSignUp : code correct → CONFIRMED, faux → CodeMismatch, expiré → ExpiredCode
+- [x] P1-L3-F02-T2 (Critique) — Utilisateur déjà confirmé : comportement AWS figé par test
+- [x] P1-L3-F02-T3 (Critique) — ResendConfirmationCode : nouveau code, ancien invalidé, débit limité
+- [x] P1-L3-F02-T4 (Critique) — Tests du parcours inscription → code local → confirmation
 
 ## Critère de fin
 

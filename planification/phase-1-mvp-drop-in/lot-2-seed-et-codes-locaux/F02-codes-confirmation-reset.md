@@ -12,10 +12,10 @@ De vrais codes : aléatoires, expirants, limités en tentatives, hachés au repo
 
 ## Tâches
 
-- [ ] P1-L2-F02-T1 (Critique) — Génération 6 chiffres, stockage haché, expiration configurable par type de code
-- [ ] P1-L2-F02-T2 (Critique) — Limite de tentatives et invalidation du code précédent au renvoi
-- [ ] P1-L2-F02-T3 (Critique) — Vérification : CodeMismatchException, ExpiredCodeException, code consommé au succès
-- [ ] P1-L2-F02-T4 (Critique) — Tests avec horloge injectable : expiration, tentatives, renvoi
+- [x] P1-L2-F02-T1 (Critique) — Génération 6 chiffres, stockage haché, expiration configurable par type de code
+- [x] P1-L2-F02-T2 (Critique) — Limite de tentatives et invalidation du code précédent au renvoi
+- [x] P1-L2-F02-T3 (Critique) — Vérification : CodeMismatchException, ExpiredCodeException, code consommé au succès
+- [x] P1-L2-F02-T4 (Critique) — Tests avec horloge injectable : expiration, tentatives, renvoi
 
 ## Critère de fin
 

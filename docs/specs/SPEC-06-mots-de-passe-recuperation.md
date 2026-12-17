@@ -1,6 +1,6 @@
 # SPEC-06 — Mots de passe : politique, changement, récupération
 
-- **Statut** : Proposition — à valider par Nicolas
+- **Statut** : Phase 1 implémentée (temporaire admin en phase 2)
 - **Phase** : 1
 
 ## 1. Exigences

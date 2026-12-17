@@ -39,6 +39,7 @@ décideur final.
   test vert), jamais un modèle seul.
 - Le connecteur GitHub ne transporte que du texte : les binaires
   (captures PNG) sont poussés par Nicolas ; donner leur arborescence.
-- `.github/workflows/` ne peut pas être poussé par le connecteur
-  (permission `workflows` absente) : le modèle vit dans `ci/ci.yml`,
-  Nicolas le copie dans `.github/workflows/ci.yml`.
+- CI active dans `.github/workflows/ci.yml` (posée par Nicolas le
+  2026-12-17, commit `da60f18`). Le connecteur ne peut pas pousser
+  `.github/workflows/` (permission absente) : exclure ce chemin des
+  snapshot pushes et demander à Nicolas toute modification de CI.

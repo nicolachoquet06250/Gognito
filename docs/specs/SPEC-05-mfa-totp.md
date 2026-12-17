@@ -1,6 +1,6 @@
 # SPEC-05 — MFA : TOTP, préférences, challenges
 
-- **Statut** : Proposition — à valider par Nicolas
+- **Statut** : Phase 1 implémentée
 - **Phase** : 1 (c'est un différenciateur : cognito-local ne fait que du SMS)
 
 ## 1. Parcours d'enrôlement

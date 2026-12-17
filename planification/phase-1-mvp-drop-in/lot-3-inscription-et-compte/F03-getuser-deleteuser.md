@@ -12,10 +12,10 @@ Lire son compte avec le jeton d'accès, le supprimer proprement.
 
 ## Tâches
 
-- [ ] P1-L3-F03-T1 (Haute) — Validation du jeton d'accès : signature, expiration, token_use=access, pool
-- [ ] P1-L3-F03-T2 (Haute) — GetUser : attributs, statut, UserMFASettingList et PreferredMfaSetting
-- [ ] P1-L3-F03-T3 (Haute) — DeleteUser : suppression du compte et révocation des refresh tokens
-- [ ] P1-L3-F03-T4 (Haute) — Tests : jeton invalide/expiré → NotAuthorizedException
+- [x] P1-L3-F03-T1 (Haute) — Validation du jeton d'accès : signature, expiration, token_use=access, pool
+- [x] P1-L3-F03-T2 (Haute) — GetUser : attributs, statut, UserMFASettingList et PreferredMfaSetting
+- [x] P1-L3-F03-T3 (Haute) — DeleteUser : suppression du compte et révocation des refresh tokens
+- [x] P1-L3-F03-T4 (Haute) — Tests : jeton invalide/expiré → NotAuthorizedException
 
 ## Critère de fin
 

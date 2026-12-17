@@ -12,10 +12,10 @@ Le cœur métier isolé du HTTP et de la base, testable seul.
 
 ## Tâches
 
-- [ ] P1-L1-F04-T1 (Critique) — Entités pool (politique mot de passe, MFA, schéma d'attributs), client (secret, flux, durées), utilisateur (statut, attributs), groupe (précédence)
-- [ ] P1-L1-F04-T2 (Critique) — Isolation stricte entre pools : mêmes emails indépendants d'un pool à l'autre
-- [ ] P1-L1-F04-T3 (Critique) — Identifiants au format Cognito : pool <région>_<suffixe>, clientId, sub UUID
-- [ ] P1-L1-F04-T4 (Critique) — Tests unitaires du domaine sans HTTP ni base
+- [x] P1-L1-F04-T1 (Critique) — Entités pool (politique mot de passe, MFA, schéma d'attributs), client (secret, flux, durées), utilisateur (statut, attributs), groupe (précédence)
+- [x] P1-L1-F04-T2 (Critique) — Isolation stricte entre pools : mêmes emails indépendants d'un pool à l'autre
+- [x] P1-L1-F04-T3 (Critique) — Identifiants au format Cognito : pool <région>_<suffixe>, clientId, sub UUID
+- [x] P1-L1-F04-T4 (Critique) — Tests unitaires du domaine sans HTTP ni base
 
 ## Critère de fin
 
