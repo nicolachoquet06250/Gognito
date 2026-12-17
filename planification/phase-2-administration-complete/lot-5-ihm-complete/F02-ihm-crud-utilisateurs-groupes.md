@@ -15,7 +15,7 @@ Toutes les actions utilisateur et groupe de SPEC-13, confirmées et expliquées.
 - [x] P2-L5-F02-T1 (Haute) — Création d'utilisateur temporaire/permanent, fiche attributs éditables, groupes, MFA
 - [x] P2-L5-F02-T2 (Haute) — Actions : confirmer, activer/désactiver, réinitialiser, déconnecter partout, supprimer
 - [x] P2-L5-F02-T3 (Haute) — Groupes : création, précédence, membres depuis le groupe ou la fiche utilisateur
-- [ ] P2-L5-F02-T4 (Haute) — Tests d'IHM des actions destructives et de leurs confirmations
+- [x] P2-L5-F02-T4 (Haute) — Tests d'IHM des actions destructives et de leurs confirmations
 - [x] P2-L5-F02-T5 (Haute) — Export CSV des utilisateurs filtrés depuis l'IHM
 
 ## Critère de fin

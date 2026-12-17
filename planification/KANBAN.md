@@ -1,42 +1,37 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 289/311 tâches terminées · 1 en cours · 67/83 fonctionnalités terminées**
+**Global : 302/311 tâches terminées · 0 en cours · 79/83 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
 ## Phase 0 — Cadrage et fondations
 
-26/28 tâches terminées · 0 en cours · 5/7 fonctionnalités terminées
+28/28 tâches terminées · 0 en cours · 7/7 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
   doing[En cours]
-    P0-L2-F02[P0-L2-F02 · Critique · Squelette Vue 3 embarqué via go:embed · 4 tâches]
-    P0-L1-F03[P0-L1-F03 · Haute · Maquette de l'IHM Vue 3 · 5 tâches]
   done[Terminé]
     P0-L1-F01[P0-L1-F01 · Critique · Validation des décisions ouvertes · 4 tâches]
     P0-L1-F02[P0-L1-F02 · Critique · Dépôt Git et conventions de travail · 4 tâches]
     P0-L2-F01[P0-L2-F01 · Critique · Squelette Go du binaire unique · 4 tâches]
+    P0-L2-F02[P0-L2-F02 · Critique · Squelette Vue 3 embarqué via go:embed · 4 tâches]
+    P0-L1-F03[P0-L1-F03 · Haute · Maquette de l'IHM Vue 3 · 5 tâches]
     P0-L2-F03[P0-L2-F03 · Haute · CI build, tests et image Docker · 4 tâches]
     P0-L2-F04[P0-L2-F04 · Moyenne · Scripts de développement · 3 tâches]
 ```
 
 ## Phase 1 — MVP drop-in
 
-111/123 tâches terminées · 0 en cours · 21/28 fonctionnalités terminées
+116/123 tâches terminées · 0 en cours · 26/28 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
     P1-L7-F03[P1-L7-F03 · Critique · Acceptation ArduinoBlock Studio sans mode dev · 4 tâches]
   doing[En cours]
-    P1-L4-F02[P1-L4-F02 · Critique · JWT RS256, claims Cognito et JWKS · 6 tâches]
     P1-L7-F01[P1-L7-F01 · Critique · Image Docker scratch et compose d'exemple · 5 tâches]
-    P1-L7-F02[P1-L7-F02 · Critique · Tests de conformité du MVP · 4 tâches]
-    P1-L6-F02[P1-L6-F02 · Haute · Shell IHM et design system · 5 tâches]
-    P1-L6-F04[P1-L6-F04 · Haute · Consultation pools, applications, groupes, utilisateurs · 4 tâches]
-    P1-L6-F05[P1-L6-F05 · Haute · Codes et messages locaux dans l'IHM · 3 tâches]
   done[Terminé]
     P1-L1-F01[P1-L1-F01 · Critique · Configuration, logs structurés, healthz · 4 tâches]
     P1-L1-F02[P1-L1-F02 · Critique · Routeur AWS JSON 1.1 et erreurs AWS · 6 tâches]
@@ -48,31 +43,33 @@ kanban
     P1-L3-F02[P1-L3-F02 · Critique · ConfirmSignUp et ResendConfirmationCode · 4 tâches]
     P1-L3-F04[P1-L3-F04 · Critique · ForgotPassword, ConfirmForgotPassword, ChangePassword · 5 tâches]
     P1-L4-F01[P1-L4-F01 · Critique · InitiateAuth USER_PASSWORD_AUTH · 5 tâches]
+    P1-L4-F02[P1-L4-F02 · Critique · JWT RS256, claims Cognito et JWKS · 6 tâches]
     P1-L4-F03[P1-L4-F03 · Critique · Refresh tokens, REFRESH_TOKEN_AUTH, révocation · 5 tâches]
     P1-L4-F04[P1-L4-F04 · Critique · Sessions de challenge opaques · 4 tâches]
     P1-L5-F01[P1-L5-F01 · Critique · AssociateSoftwareToken et VerifySoftwareToken · 4 tâches]
     P1-L5-F03[P1-L5-F03 · Critique · Challenges SOFTWARE_TOKEN_MFA et MFA_SETUP · 4 tâches]
     P1-L6-F01[P1-L6-F01 · Critique · API interne /_ui/api et garde-fous · 4 tâches]
+    P1-L7-F02[P1-L7-F02 · Critique · Tests de conformité du MVP · 4 tâches]
     P1-L2-F03[P1-L2-F03 · Haute · Livraison locale : logs, Mailpit, /_dev/codes · 5 tâches]
     P1-L3-F03[P1-L3-F03 · Haute · GetUser et DeleteUser · 4 tâches]
     P1-L5-F02[P1-L5-F02 · Haute · SetUserMFAPreference et état MFA dans GetUser · 4 tâches]
+    P1-L6-F02[P1-L6-F02 · Haute · Shell IHM et design system · 5 tâches]
     P1-L6-F03[P1-L6-F03 · Haute · Vue d'ensemble et configuration à copier · 3 tâches]
+    P1-L6-F04[P1-L6-F04 · Haute · Consultation pools, applications, groupes, utilisateurs · 4 tâches]
+    P1-L6-F05[P1-L6-F05 · Haute · Codes et messages locaux dans l'IHM · 3 tâches]
     P1-L6-F06[P1-L6-F06 · Haute · Testeur de connexion et décodage JWT · 4 tâches]
     P1-L7-F04[P1-L7-F04 · Moyenne · Documentation de démarrage rapide et limites · 3 tâches]
 ```
 
 ## Phase 2 — Administration complète
 
-61/67 tâches terminées · 0 en cours · 14/19 fonctionnalités terminées
+65/67 tâches terminées · 0 en cours · 17/19 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
-    P2-L6-F02[P2-L6-F02 · Haute · Compatibilité Amplify sur SRP · 2 tâches]
   doing[En cours]
     P2-L6-F01[P2-L6-F01 · Critique · Script AWS CLI de provisioning de bout en bout · 3 tâches]
-    P2-L5-F01[P2-L5-F01 · Haute · IHM : CRUD pools et applications · 4 tâches]
-    P2-L5-F02[P2-L5-F02 · Haute · IHM : CRUD utilisateurs et groupes · 5 tâches]
     P2-L5-F04[P2-L5-F04 · Moyenne · IHM : aide contextuelle et anglais · 3 tâches]
   done[Terminé]
     P2-L1-F01[P2-L1-F01 · Critique · CRUD des user pools · 4 tâches]
@@ -86,6 +83,9 @@ kanban
     P2-L3-F03[P2-L3-F03 · Haute · AdminSetUserPassword et AdminResetUserPassword · 3 tâches]
     P2-L3-F04[P2-L3-F04 · Haute · ListUsers avec filtres et pagination · 4 tâches]
     P2-L4-F02[P2-L4-F02 · Haute · USER_SRP_AUTH et challenge PASSWORD_VERIFIER · 5 tâches]
+    P2-L5-F01[P2-L5-F01 · Haute · IHM : CRUD pools et applications · 4 tâches]
+    P2-L5-F02[P2-L5-F02 · Haute · IHM : CRUD utilisateurs et groupes · 5 tâches]
+    P2-L6-F02[P2-L6-F02 · Haute · Compatibilité Amplify sur SRP · 2 tâches]
     P2-L4-F03[P2-L4-F03 · Moyenne · AdminUserGlobalSignOut et AdminSetUserMFAPreference · 3 tâches]
     P2-L5-F03[P2-L5-F03 · Moyenne · IHM : seed exportable et réglages locaux · 3 tâches]
     P2-L6-F03[P2-L6-F03 · Moyenne · Matrice SPEC-11 et documentation phase 2 · 2 tâches]
@@ -118,15 +118,15 @@ kanban
 
 ## Phase 4 — Extensions
 
-43/45 tâches terminées · 1 en cours · 13/15 fonctionnalités terminées
+45/45 tâches terminées · 0 en cours · 15/15 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
   doing[En cours]
+  done[Terminé]
     P4-L1-F01[P4-L1-F01 · Moyenne · Pages de connexion hébergées · 3 tâches]
     P4-L1-F02[P4-L1-F02 · Moyenne · OAuth2 authorization code, PKCE, userinfo, logout · 4 tâches]
-  done[Terminé]
     P4-L2-F01[P4-L2-F01 · Moyenne · Fournisseur d'identité OIDC simulé · 3 tâches]
     P4-L3-F01[P4-L3-F01 · Moyenne · Webhooks pre-signup, post-confirmation, pre/post-auth · 3 tâches]
     P4-L4-F01[P4-L4-F01 · Moyenne · GetId et GetOpenIdToken · 3 tâches]
@@ -144,7 +144,7 @@ kanban
 
 ## Tâches — En cours
 
-- [P4-L1-F01-T1](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) (Moyenne) — Domaine local du pool et pages login/signup/mot de passe oublié en Vue 3
+_Aucune._
 
 ## Tâches — Terminé
 
@@ -160,6 +160,7 @@ kanban
 - [P0-L2-F01-T2](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) (Critique) — Serveur HTTP minimal : GET /healthz et POST / répondant l'erreur d'opération inconnue
 - [P0-L2-F01-T3](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) (Critique) — Horloge et générateur aléatoire injectables dans le domaine (tests d'expiration)
 - [P0-L2-F01-T4](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) (Critique) — go vet + premier test unitaire verts en local
+- [P0-L2-F02-T1](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) (Critique) — Initialiser web/ : Vue 3 + TypeScript + Vite, Vue Router, page d'accueil IHM minimale
 - [P0-L2-F02-T2](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) (Critique) — Brancher go:embed sur web/dist, service /ui/ avec fallback SPA et cache des assets hashés
 - [P0-L2-F02-T3](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) (Critique) — Proxy Vite dev vers le binaire Go pour le rechargement à chaud
 - [P0-L2-F02-T4](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) (Critique) — Vérifier qu'un binaire construit seul sert l'IHM sans Node ni fichier externe
@@ -167,6 +168,7 @@ kanban
 - [P0-L1-F03-T2](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) (Haute) — Maquetter codes locaux, testeur de connexion avec décodage JWT, seed et réglages
 - [P0-L1-F03-T3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) (Haute) — Définir le design system : thèmes clair/sombre/système, sidebar, états vides guidants, confirmations destructives
 - [P0-L1-F03-T4](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) (Haute) — Faire valider la maquette par Nicolas et archiver les captures de référence
+- [P0-L1-F03-T5](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) (Haute) — Décliner chaque écran en états vide, chargement et erreur
 - [P0-L2-F03-T1](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) (Haute) — Workflow CI : go test, typecheck + build front, lint des deux côtés
 - [P0-L2-F03-T2](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) (Haute) — Build Docker multi-étapes dans la CI (front puis Go puis scratch)
 - [P0-L2-F03-T3](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) (Haute) — Vérification des liens internes docs/planification dans la CI
@@ -226,6 +228,7 @@ kanban
 - [P1-L4-F02-T2](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) (Critique) — Claims id token : sub, aud, iss local, exp, token_use, cognito:username, attributs, cognito:groups
 - [P1-L4-F02-T3](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) (Critique) — Claims access token : client_id, scope, token_use=access, cognito:groups
 - [P1-L4-F02-T4](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) (Critique) — GET /{userPoolId}/.well-known/jwks.json au même chemin relatif que le vrai service
+- [P1-L4-F02-T5](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) (Critique) — Tests de vérification avec une bibliothèque JWT standard (jose côté client de test)
 - [P1-L4-F02-T6](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) (Critique) — kid inconnu ou jeton d'un autre pool rejetés proprement par les opérations à jeton
 - [P1-L4-F03-T1](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F03-refresh-revocation.md) (Critique) — Refresh token opaque haché, lié utilisateur+client, expiration configurable (défaut 30 j)
 - [P1-L4-F03-T2](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F03-refresh-revocation.md) (Critique) — REFRESH_TOKEN_AUTH : nouveaux id/access, refresh non roté par défaut
@@ -251,6 +254,7 @@ kanban
 - [P1-L7-F01-T1](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) (Critique) — Dockerfile multi-étapes : build front, build Go, image scratch non-root, HEALTHCHECK /healthz
 - [P1-L7-F01-T2](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) (Critique) — Compose d'exemple : clone + Mailpit + seed en lecture seule + volume optionnel
 - [P1-L7-F02-T1](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Tests d'intégration HTTP des 14 opérations P1, formes de réponses et d'erreurs
+- [P1-L7-F02-T2](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Test SDK AWS Go v2 contre le clone (endpoint seul changé)
 - [P1-L7-F02-T3](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Test client HTTP brut reproduisant les appels ArduinoBlock, vérification JWKS incluse
 - [P1-L7-F02-T4](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Matrice SPEC-11 : chaque opération P1 couverte par au moins un test
 - [P1-L2-F03-T1](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F03-livraison-locale-codes.md) (Haute) — Codes toujours dans les logs structurés (utilisateur, type, expiration)
@@ -270,14 +274,17 @@ kanban
 - [P1-L6-F02-T2](phase-1-mvp-drop-in/lot-6-ihm-socle/F02-shell-design-system.md) (Haute) — Thèmes clair/sombre/système, responsive mobile, navigation clavier, contrastes vérifiés
 - [P1-L6-F02-T3](phase-1-mvp-drop-in/lot-6-ihm-socle/F02-shell-design-system.md) (Haute) — Composants de base : tableaux, recherche, badges de statut, confirmations, états vides guidants
 - [P1-L6-F02-T4](phase-1-mvp-drop-in/lot-6-ihm-socle/F02-shell-design-system.md) (Haute) — Libellés humains + terme AWS en sous-titre, français par défaut
+- [P1-L6-F02-T5](phase-1-mvp-drop-in/lot-6-ihm-socle/F02-shell-design-system.md) (Haute) — Recherche globale au clavier sur pools, utilisateurs et groupes
 - [P1-L6-F03-T1](phase-1-mvp-drop-in/lot-6-ihm-socle/F03-vue-ensemble.md) (Haute) — État du service, endpoint, compteurs pools/utilisateurs/groupes, derniers codes émis
 - [P1-L6-F03-T2](phase-1-mvp-drop-in/lot-6-ihm-socle/F03-vue-ensemble.md) (Haute) — Variables d'environnement à copier en un clic pour l'application cliente
 - [P1-L6-F03-T3](phase-1-mvp-drop-in/lot-6-ihm-socle/F03-vue-ensemble.md) (Haute) — États vides guidants quand aucun pool n'est seedé
 - [P1-L6-F04-T1](phase-1-mvp-drop-in/lot-6-ihm-socle/F04-consultation-pools-utilisateurs.md) (Haute) — Liste et fiche des groupes d'utilisateurs (politique mot de passe, MFA expliqués)
 - [P1-L6-F04-T2](phase-1-mvp-drop-in/lot-6-ihm-socle/F04-consultation-pools-utilisateurs.md) (Haute) — Applications : flux autorisés libellés humainement, durées de jetons, secret jamais réaffiché
+- [P1-L6-F04-T3](phase-1-mvp-drop-in/lot-6-ihm-socle/F04-consultation-pools-utilisateurs.md) (Haute) — Utilisateurs : recherche, filtres statut/groupe, fiche attributs/groupes/MFA, actions simples confirmées
 - [P1-L6-F04-T4](phase-1-mvp-drop-in/lot-6-ihm-socle/F04-consultation-pools-utilisateurs.md) (Haute) — Groupes : membres et précédence
 - [P1-L6-F05-T1](phase-1-mvp-drop-in/lot-6-ihm-socle/F05-codes-locaux-ihm.md) (Haute) — Liste des codes émis : utilisateur, type, code, expiration, copier en un clic
 - [P1-L6-F05-T2](phase-1-mvp-drop-in/lot-6-ihm-socle/F05-codes-locaux-ihm.md) (Haute) — Rafraîchissement automatique et distinction confirmation/reset/SMS simulé
+- [P1-L6-F05-T3](phase-1-mvp-drop-in/lot-6-ihm-socle/F05-codes-locaux-ihm.md) (Haute) — Lien depuis la fiche utilisateur vers ses codes en attente
 - [P1-L6-F06-T1](phase-1-mvp-drop-in/lot-6-ihm-socle/F06-testeur-connexion.md) (Haute) — Choix pool/client, identifiant/mot de passe, réponse réelle affichée
 - [P1-L6-F06-T2](phase-1-mvp-drop-in/lot-6-ihm-socle/F06-testeur-connexion.md) (Haute) — Challenge MFA complétable dans le testeur
 - [P1-L6-F06-T3](phase-1-mvp-drop-in/lot-6-ihm-socle/F06-testeur-connexion.md) (Haute) — Décodage id/access tokens : claims expliqués, cognito:groups mis en évidence, lien JWKS
@@ -332,10 +339,14 @@ kanban
 - [P2-L5-F01-T1](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) (Haute) — Création de pool guidée : politique de mot de passe et MFA en langage humain
 - [P2-L5-F01-T2](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) (Haute) — Création d'application : secret affiché une fois avec copier, flux en cases libellées humainement, durées de jetons
 - [P2-L5-F01-T3](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) (Haute) — Suppression de pool avec nom à retaper, erreurs traduites en phrases actionnables
+- [P2-L5-F01-T4](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) (Haute) — Tests d'IHM des parcours de création et suppression
 - [P2-L5-F02-T1](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Création d'utilisateur temporaire/permanent, fiche attributs éditables, groupes, MFA
 - [P2-L5-F02-T2](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Actions : confirmer, activer/désactiver, réinitialiser, déconnecter partout, supprimer
 - [P2-L5-F02-T3](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Groupes : création, précédence, membres depuis le groupe ou la fiche utilisateur
+- [P2-L5-F02-T4](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Tests d'IHM des actions destructives et de leurs confirmations
 - [P2-L5-F02-T5](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Export CSV des utilisateurs filtrés depuis l'IHM
+- [P2-L6-F02-T1](phase-2-administration-complete/lot-6-conformite-phase-2/F02-compat-amplify-srp.md) (Haute) — Application de test Amplify : inscription, confirmation, connexion SRP, MFA TOTP
+- [P2-L6-F02-T2](phase-2-administration-complete/lot-6-conformite-phase-2/F02-compat-amplify-srp.md) (Haute) — Écarts éventuels consignés et corrigés ou documentés dans SPEC-11
 - [P2-L4-F03-T1](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) (Moyenne) — AdminUserGlobalSignOut révoque tous les refresh de l'utilisateur
 - [P2-L4-F03-T2](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) (Moyenne) — AdminSetUserMFAPreference active/désactive le TOTP d'un utilisateur
 - [P2-L4-F03-T3](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) (Moyenne) — Effets vérifiés à la connexion suivante et dans GetUser
@@ -394,10 +405,12 @@ kanban
 - [P3-L3-F04-T1](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — AdminDeleteUserAttributes avec effets sur les claims
 - [P3-L3-F04-T2](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — AdminGetDevice, AdminListDevices, AdminForgetDevice, AdminUpdateDeviceStatus
 - [P3-L3-F04-T3](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — Tests de cohérence avec les opérations client équivalentes
+- [P4-L1-F01-T1](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) (Moyenne) — Domaine local du pool et pages login/signup/mot de passe oublié en Vue 3
 - [P4-L1-F01-T2](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) (Moyenne) — Personnalisation minimale : nom, logo, couleurs du pool
 - [P4-L1-F01-T3](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) (Moyenne) — Parcours hébergé complet avec MFA TOTP
 - [P4-L1-F02-T1](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) (Moyenne) — Endpoints /oauth2/authorize, /oauth2/token, /oauth2/userInfo, /logout, découverte OIDC
 - [P4-L1-F02-T2](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) (Moyenne) — Authorization code + PKCE, clients publics et confidentiels, scopes et resource servers
+- [P4-L1-F02-T3](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) (Moyenne) — Tests avec une bibliothèque OIDC cliente standard
 - [P4-L1-F02-T4](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) (Moyenne) — Refresh token OAuth : émission, rotation et révocation testées
 - [P4-L2-F01-T1](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) (Moyenne) — IdP OIDC local avec utilisateurs de test configurables
 - [P4-L2-F01-T2](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) (Moyenne) — Connexion fédérée vers un pool : création/liaison automatique selon règles du pool

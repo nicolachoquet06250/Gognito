@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import type { Pool, AppClient, User, Group, LocalCode, VueEnsemble } from './data'
-
-type View = 'dashboard' | 'pools' | 'users' | 'groups' | 'codes' | 'testeur' | 'avance' | 'extensions' | 'seed' | 'reglages' | 'aide'
+import { VIEWS, type View } from './router'
 type Lang = 'fr' | 'en'
 
 const messages: Record<Lang, Record<string, string>> = {
@@ -51,7 +51,14 @@ const messages: Record<Lang, Record<string, string>> = {
     title_seed: 'Seed', desc_seed: 'L’état déclaré dans votre fichier YAML, appliqué à chaque démarrage.',
     title_reglages: 'Réglages locaux', desc_reglages: 'Uniquement des réglages de développement — rien ici n’existe dans le vrai Cognito.',
     title_aide: 'Aide', desc_aide: 'Les concepts Cognito qui reviennent le plus souvent, expliqués simplement.',
-    loading: 'Chargement des données locales…', api_unreachable: 'API interne injoignable : le binaire Go tourne-t-il ?',
+    loading: 'Chargement des données locales…',
+    search_global: 'Recherche globale', search_global_ph: 'Pool, utilisateur, groupe, écran…',
+    search_no_result: 'Aucun résultat pour cette recherche.', search_hint: 'Ctrl+K',
+    kind_pool: 'Groupe d’utilisateurs', kind_user: 'Utilisateur', kind_group: 'Groupe', kind_view: 'Écran',
+    all_groups: 'Tous les groupes', pending_codes_user: 'Codes en attente ({n})',
+    codes_filtered: 'Codes de {email}', clear_filter: 'Tout afficher',
+    no_codes_user: 'Aucun code en attente pour cet utilisateur.',
+    empty_pools: 'Aucun groupe d’utilisateurs. Créez-en un pour commencer.', api_unreachable: 'API interne injoignable : le binaire Go tourne-t-il ?',
     retry: 'Réessayer', no_pool: 'Aucun groupe d’utilisateurs pour l’instant. Créez-en un pour commencer, ou démarrez avec un seed YAML.',
     active_directory: 'Annuaire actif (user pool)', local_only: 'Développement local uniquement',
     local_only_desc: 'Ne pas exposer, ne pas utiliser en production.',
@@ -241,7 +248,14 @@ const messages: Record<Lang, Record<string, string>> = {
     title_seed: 'Seed', desc_seed: 'The state declared in your YAML file, applied at every startup.',
     title_reglages: 'Local settings', desc_reglages: 'Development-only settings — none of this exists in real Cognito.',
     title_aide: 'Help', desc_aide: 'The Cognito concepts that come up most often, explained simply.',
-    loading: 'Loading local data…', api_unreachable: 'Internal API unreachable: is the Go binary running?',
+    loading: 'Loading local data…',
+    search_global: 'Global search', search_global_ph: 'Pool, user, group, screen…',
+    search_no_result: 'No result for this search.', search_hint: 'Ctrl+K',
+    kind_pool: 'User pool', kind_user: 'User', kind_group: 'Group', kind_view: 'Screen',
+    all_groups: 'All groups', pending_codes_user: 'Pending codes ({n})',
+    codes_filtered: 'Codes for {email}', clear_filter: 'Show all',
+    no_codes_user: 'No pending code for this user.',
+    empty_pools: 'No user pool yet. Create one to get started.', api_unreachable: 'Internal API unreachable: is the Go binary running?',
     retry: 'Retry', no_pool: 'No user pool yet. Create one to get started, or start with a YAML seed.',
     active_directory: 'Active directory (user pool)', local_only: 'Local development only',
     local_only_desc: 'Do not expose, do not use in production.',
@@ -406,7 +420,12 @@ mediaQuery?.addEventListener?.('change', onMedia)
 watch(themeMode, (m) => localStorage.setItem('gognito-theme', m))
 const dark = computed(() => themeMode.value === 'dark' || (themeMode.value === 'system' && systemDark.value))
 
-const view = ref<View>('dashboard')
+const route = useRoute()
+const router = useRouter()
+const view = computed<View>(() =>
+  (VIEWS as readonly string[]).includes(String(route.name)) ? (route.name as View) : 'dashboard',
+)
+function go(v: View) { void router.push({ name: v }) }
 const toast = ref('')
 const chargement = ref(true)
 const erreurApi = ref('')
@@ -419,6 +438,8 @@ const vueEnsemble = ref<VueEnsemble | null>(null)
 const selectedPool = ref<Pool | null>(null)
 const search = ref('')
 const statusFilter = ref('__all__')
+const groupFilter = ref('__all__')
+const codesFilter = ref('')
 const selectedUser = ref<User | null>(null)
 let loadedPoolId = ''
 
@@ -517,11 +538,70 @@ const nav = computed<{ id: View; label: string; sub: string; icon: string }[]>((
   { id: 'aide', label: t('nav_aide'), sub: t('nav_aide_sub'), icon: 'M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z' },
 ])
 
+// --- Recherche globale clavier (Ctrl+K) : pools, utilisateurs, groupes, écrans ---
+const paletteOuverte = ref(false)
+const paletteQuery = ref('')
+const paletteIndex = ref(0)
+const paletteInput = ref<HTMLInputElement | null>(null)
+type ResultatPalette = { kind: string; label: string; sub: string; action: () => void }
+const resultatsPalette = computed<ResultatPalette[]>(() => {
+  const q = paletteQuery.value.trim().toLowerCase()
+  const tout: ResultatPalette[] = [
+    ...pools.value.map((pool) => ({
+      kind: t('kind_pool'), label: pool.name, sub: pool.id,
+      action: () => { selectedPool.value = pool; go('pools') },
+    })),
+    ...users.value.map((u) => ({
+      kind: t('kind_user'), label: u.name || u.email, sub: u.email,
+      action: () => { go('users'); openUser(u) },
+    })),
+    ...groups.value.map((g) => ({
+      kind: t('kind_group'), label: g.name, sub: g.description || '',
+      action: () => go('groups'),
+    })),
+    ...nav.value.map((n) => ({
+      kind: t('kind_view'), label: n.label, sub: n.sub,
+      action: () => go(n.id),
+    })),
+  ]
+  return (q ? tout.filter((r) => (r.label + ' ' + r.sub).toLowerCase().includes(q)) : tout).slice(0, 12)
+})
+function ouvrirPalette() {
+  paletteOuverte.value = true; paletteQuery.value = ''; paletteIndex.value = 0
+  void nextTick(() => paletteInput.value?.focus())
+}
+function choisirPalette(r: ResultatPalette | undefined) {
+  if (!r) return
+  paletteOuverte.value = false
+  r.action()
+}
+function touchePalette(e: KeyboardEvent) {
+  if (e.key === 'ArrowDown') { e.preventDefault(); paletteIndex.value = Math.min(paletteIndex.value + 1, resultatsPalette.value.length - 1) }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); paletteIndex.value = Math.max(paletteIndex.value - 1, 0) }
+  else if (e.key === 'Enter') choisirPalette(resultatsPalette.value[paletteIndex.value])
+  else if (e.key === 'Escape') paletteOuverte.value = false
+}
+function toucheGlobale(e: KeyboardEvent) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ouvrirPalette() }
+}
+onMounted(() => window.addEventListener('keydown', toucheGlobale))
+onUnmounted(() => window.removeEventListener('keydown', toucheGlobale))
+
 const statusOptions = computed(() => [...new Set(users.value.map((u) => u.status))])
+const codesAffiches = computed(() =>
+  codesFilter.value ? codes.value.filter((c) => c.email === codesFilter.value) : codes.value,
+)
+const codesUtilisateur = (email: string) => codes.value.filter((c) => c.email === email && !c.used).length
+function voirCodesUtilisateur(email: string) {
+  codesFilter.value = email
+  selectedUser.value = null
+  go('codes')
+}
 const filteredUsers = computed(() =>
   users.value.filter(
     (u) =>
       (statusFilter.value === '__all__' || u.status === statusFilter.value) &&
+      (groupFilter.value === '__all__' || u.groups.includes(groupFilter.value)) &&
       (u.name + u.email + u.username).toLowerCase().includes(search.value.toLowerCase()),
   ),
 )
@@ -978,7 +1058,7 @@ async function testMfa() {
         <div><strong>Gognito</strong><span>Console locale</span></div>
       </div>
       <nav>
-        <button v-for="item in nav" :key="item.id" :class="{ active: view === item.id }" @click="view = item.id">
+        <button v-for="item in nav" :key="item.id" :class="{ active: view === item.id }" @click="go(item.id)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path :d="item.icon" /></svg>
           <span><b>{{ item.label }}</b><small>{{ item.sub }}</small></span>
           <em v-if="item.id === 'codes' && codes.length">{{ codes.length }}</em>
@@ -1014,6 +1094,7 @@ async function testMfa() {
           <h1>{{ t('title_' + view) }}</h1>
           <p>{{ t('desc_' + view) }}</p>
         </div>
+        <button class="secondary" @click="ouvrirPalette">{{ t('search_global') }} <kbd>{{ t('search_hint') }}</kbd></button>
         <div class="pool-picker">
           <label>{{ t('active_directory') }}</label>
           <select v-model="selectedPool" :disabled="!pools.length">
@@ -1028,7 +1109,7 @@ async function testMfa() {
           <article class="card stat"><span>{{ t('service') }}</span><strong class="ok">{{ t('online') }}</strong><small>{{ vueEnsemble?.endpoint }} · v{{ vueEnsemble?.version }}</small></article>
           <article class="card stat"><span>{{ t('user_pools_stat') }}</span><strong>{{ pools.length }}</strong><small>{{ pools.map((p) => p.name).join(' · ') }}</small></article>
           <article class="card stat"><span>{{ t('users_active') }}</span><strong>{{ selectedPool?.users ?? 0 }}</strong><small>{{ t('to_confirm_n', { n: users.filter((u) => u.rawStatus === 'UNCONFIRMED' || u.status === 'À confirmer').length }) }}</small></article>
-          <article class="card stat"><span>{{ t('pending_codes') }}</span><strong>{{ codes.length }}</strong><small><button class="link" @click="view = 'codes'">{{ t('see_codes') }}</button></small></article>
+          <article class="card stat"><span>{{ t('pending_codes') }}</span><strong>{{ codes.length }}</strong><small><button class="link" @click="codesFilter = ''; go('codes')">{{ t('see_codes') }}</button></small></article>
         </div>
         <div class="grid two">
           <article class="card">
@@ -1040,7 +1121,7 @@ async function testMfa() {
           <article class="card">
             <h2>{{ t('start_title') }}</h2>
             <ol class="steps"><li>{{ t('step1') }}</li><li>{{ t('step2') }}</li><li>{{ t('step3') }}</li></ol>
-            <button class="secondary" @click="view = 'testeur'">{{ t('open_tester') }}</button>
+            <button class="secondary" @click="go('testeur')">{{ t('open_tester') }}</button>
           </article>
         </div>
         <article class="card">
@@ -1055,6 +1136,7 @@ async function testMfa() {
       <!-- Pools + applications -->
       <section v-if="view === 'pools'" class="stack">
         <div class="row end"><button class="primary" @click="openCreatePool">{{ t('new_pool') }}</button></div>
+        <p v-if="!pools.length && !chargement" class="card empty">{{ t('empty_pools') }}</p>
         <div class="grid two">
           <article v-for="pool in pools" :key="pool.id" class="card pool" :class="{ selected: selectedPool?.id === pool.id }">
             <div class="row between"><h2>{{ pool.name }}</h2><span class="pill">{{ pool.region }}</span></div>
@@ -1114,6 +1196,10 @@ async function testMfa() {
               <option value="__all__">{{ t('all_statuses') }}</option>
               <option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</option>
             </select>
+            <select v-model="groupFilter">
+              <option value="__all__">{{ t('all_groups') }}</option>
+              <option v-for="g in groups" :key="g.name" :value="g.name">{{ g.name }}</option>
+            </select>
             <button class="secondary" @click="exportCsv">{{ t('export_csv') }}</button>
             <button class="primary" @click="openCreateUser">{{ t('create_user') }}</button>
           </div>
@@ -1165,17 +1251,19 @@ async function testMfa() {
       <!-- Codes -->
       <section v-if="view === 'codes'" class="stack">
         <article class="card">
+          <p v-if="codesFilter" class="row"><span class="pill">{{ t('codes_filtered', { email: codesFilter }) }}</span>
+            <button class="link" @click="codesFilter = ''">{{ t('clear_filter') }}</button></p>
           <div class="row between"><h2>{{ t('local_box') }}</h2><button class="secondary small" @click="charger">{{ t('refresh') }}</button></div>
           <p class="muted">{{ t('codes_desc') }}</p>
           <div class="table-wrap"><table>
             <thead><tr><th>{{ t('type_col') }}</th><th>{{ t('for_col') }}</th><th>{{ t('code_col') }}</th><th>{{ t('expires_col') }}</th><th></th></tr></thead>
             <tbody>
-              <tr v-for="code in codes" :key="code.id" :class="{ used: code.used }">
+              <tr v-for="code in codesAffiches" :key="code.id" :class="{ used: code.used }">
                 <td>{{ code.kind }}<span v-if="code.used" class="pill soft">{{ t('used') }}</span></td><td>{{ code.email }}</td>
                 <td class="code">{{ code.code }}</td><td>{{ code.expires }}</td>
                 <td><button class="secondary small" :disabled="code.used" @click="copy(code.code, t('code_col'))">{{ t('copy') }}</button></td>
               </tr>
-              <tr v-if="!codes.length"><td colspan="5" class="empty">{{ t('no_codes') }}</td></tr>
+              <tr v-if="!codesAffiches.length"><td colspan="5" class="empty">{{ codesFilter ? t('no_codes_user') : t('no_codes') }}</td></tr>
             </tbody>
           </table></div>
         </article>
@@ -1458,6 +1546,7 @@ async function testMfa() {
           <button class="secondary" @click="askUserAction('reset', 'reset_msg', 'reset_password', false)">{{ t('reset_password') }}</button>
           <button class="secondary" @click="askUserAction('signout', 'signout_msg', 'signout_all', false)">{{ t('signout_all') }}</button>
           <button class="secondary" @click="setPasswordForm = { password: '', permanent: true, error: '', busy: false }">{{ t('set_password') }}</button>
+          <button class="secondary" @click="voirCodesUtilisateur(selectedUser.email)">{{ t('pending_codes_user', { n: codesUtilisateur(selectedUser.email) }) }}</button>
           <button class="danger" @click="askUserAction('delete', 'delete_user_msg', 'delete_user', true)">{{ t('delete_user') }}</button>
         </div>
       </article>
@@ -1651,6 +1740,21 @@ async function testMfa() {
           <button class="ghost" @click="resetState = null">{{ t('cancel') }}</button>
           <button class="danger" :disabled="resetState.busy || resetState.input !== 'RESET'" @click="submitReset">{{ t('reset_button') }}</button>
         </div>
+      </article>
+    </div>
+
+    <!-- Recherche globale Ctrl+K -->
+    <div v-if="paletteOuverte" class="overlay" @click.self="paletteOuverte = false">
+      <article class="modal card palette" role="dialog" :aria-label="t('search_global')">
+        <input ref="paletteInput" v-model="paletteQuery" type="search" :placeholder="t('search_global_ph')"
+          @keydown="touchePalette" @input="paletteIndex = 0" />
+        <ul class="palette-results">
+          <li v-for="(r, i) in resultatsPalette" :key="r.kind + r.label + r.sub"
+            :class="{ active: i === paletteIndex }" @click="choisirPalette(r)" @mouseenter="paletteIndex = i">
+            <span class="pill soft">{{ r.kind }}</span><b>{{ r.label }}</b><span class="muted">{{ r.sub }}</span>
+          </li>
+          <li v-if="!resultatsPalette.length" class="empty">{{ t('search_no_result') }}</li>
+        </ul>
       </article>
     </div>
 

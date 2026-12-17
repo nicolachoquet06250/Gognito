@@ -1,6 +1,6 @@
 # SPEC-11 — Matrice de couverture API par phase
 
-- **Statut** : à jour phase 4 (0.5.0) — opérations P4 implémentées et testées (voir ci-dessous et [guide-extensions.md](../guide-extensions.md))
+- **Statut** : à jour phase 5 (0.6.0) — conformité externe prouvée (jose, openid-client, SDK AWS Go v2, Amplify SRP+MFA : [tests/conformance](../../tests/conformance/README.md)) ; écart corrigé : identifiants générés alphanumériques comme AWS (un `_` dans le suffixe de pool cassait SRP/Amplify)
 
 Légende : **P1** MVP drop-in · **P2** administration complète ·
 **P3** fidélité étendue · **P4** extensions · **—** non-objectif
@@ -66,7 +66,7 @@ elle est mise à jour dans le même changement que le code.
 | JWKS `/{userPoolId}/.well-known/jwks.json` | P1 |
 | Healthcheck `/healthz`, endpoints `/_dev/*` optionnels | P1 |
 | IHM web Vue 3 `/ui/` + API interne `/_ui/api/*` (SPEC-13) | P1 socle, P2 complète |
-| Hosted UI / OAuth2 / OIDC local ✅ 0.5.0 (pages serveur thématisées, PKCE, implicit, client_credentials) | P4 |
+| Hosted UI / OAuth2 / OIDC local ✅ 0.5.0, pages hébergées Vue 3 ✅ 0.6.0 (PKCE, implicit, client_credentials) | P4/P5 |
 | Lambda triggers → webhooks locaux ✅ 0.5.0 (pre/post, custom message, migration, custom challenge) | P4 |
 | Identity Pools (`GetId`, `GetOpenIdToken`, `GetCredentialsForIdentity` factices…) ✅ 0.5.0 | P4 |
 | IdP OIDC simulé intégré + SAML simulé non signé ✅ 0.5.0 | P4 |

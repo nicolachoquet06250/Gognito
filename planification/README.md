@@ -16,6 +16,7 @@
 | [2 — Administration complète](phase-2-administration-complete/README.md) | 6 | 19 | 67 | Admin* complet, SRP, NEW_PASSWORD_REQUIRED et IHM complète : provisionner et administrer tout localement, par script comme par IHM. |
 | [3 — Fidélité étendue](phase-3-fidelite-etendue/README.md) | 4 | 14 | 48 | Attributs, appareils, import, tags et robustesse : plus de trou sur le User Pools cœur. |
 | [4 — Extensions](phase-4-extensions/README.md) | 5 | 15 | 45 | À décider après la phase 2 : Hosted UI/OIDC, fédération simulée, triggers webhooks, Identity Pools, passwordless et WebAuthn. |
+| [5 — Consolidation](phase-5-consolidation/README.md) | 4 | — | — | Fermer les 22 tâches restantes des phases 0-4 (regroupement, aucune tâche nouvelle : totaux inchangés). |
 
 Priorités des fonctionnalités : Critique 29 · Haute 21 · Moyenne 23 · Basse 10.
 Priorités des tâches : Critique 126 · Haute 82 · Moyenne 74 · Basse 29.
@@ -24,7 +25,8 @@ Le **MVP** est la phase 1 (après le cadrage de la phase 0) : les
 14 opérations utilisées par ArduinoBlock Studio, JWKS, seed YAML,
 Docker et socle IHM — critère de sortie : ArduinoBlock Studio SaaS
 fonctionne en local contre le clone, sans mode dev factice.
-La phase 4 est **à décider** après la phase 2.
+La phase 5 (consolidation, 2026-12-17) regroupe les tâches restantes
+sans en créer de nouvelles.
 
 ## Organisation
 

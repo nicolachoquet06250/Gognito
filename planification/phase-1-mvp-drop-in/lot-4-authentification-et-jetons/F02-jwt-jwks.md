@@ -16,7 +16,7 @@ Des jetons vérifiables par les clients existants, groupes compris.
 - [x] P1-L4-F02-T2 (Critique) — Claims id token : sub, aud, iss local, exp, token_use, cognito:username, attributs, cognito:groups
 - [x] P1-L4-F02-T3 (Critique) — Claims access token : client_id, scope, token_use=access, cognito:groups
 - [x] P1-L4-F02-T4 (Critique) — GET /{userPoolId}/.well-known/jwks.json au même chemin relatif que le vrai service
-- [ ] P1-L4-F02-T5 (Critique) — Tests de vérification avec une bibliothèque JWT standard (jose côté client de test)
+- [x] P1-L4-F02-T5 (Critique) — Tests de vérification avec une bibliothèque JWT standard (jose côté client de test)
 - [x] P1-L4-F02-T6 (Critique) — kid inconnu ou jeton d'un autre pool rejetés proprement par les opérations à jeton
 
 ## Critère de fin
