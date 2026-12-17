@@ -187,7 +187,9 @@ func (s *Serveur) rendreHotee(w http.ResponseWriter, pool *domaine.Pool, titre, 
 		}
 		d.LogoURL = pool.HostedUILogoURL
 	}
-	if s.IHM != nil {
+	// Console désactivée : les assets /ui/ ne sont pas servis, le shell
+	// Vue resterait blanc — repli HTML serveur (revue PR #6).
+	if s.Config.UI && s.IHM != nil {
 		if contenu, err := fs.ReadFile(s.IHM, "hosted.html"); err == nil &&
 			strings.Contains(string(contenu), "<!--GOGNITO_HOSTED_DATA-->") {
 			brut, err := json.Marshal(d)

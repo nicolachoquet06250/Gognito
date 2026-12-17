@@ -95,3 +95,30 @@ func TestIdentifiantsAlphanumeriques(t *testing.T) {
 		}
 	}
 }
+
+// Régression revue PR #6 : console désactivée, pages hébergées en HTML
+// serveur (les assets Vue /ui/ ne sont pas servis, shell blanc sinon).
+func TestPagesHebergeesSansConsole(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	cfg := &config.Config{UI: false, CORSOrigin: "*", Endpoint: "http://localhost:9229"}
+	ihm := fstest.MapFS{
+		"index.html":  {Data: []byte("<html>console</html>")},
+		"hosted.html": {Data: []byte(`<html><head><!--GOGNITO_HOSTED_DATA--></head><body><div id="app"></div></body></html>`)},
+	}
+	srv := &Serveur{Service: env.service, Config: cfg,
+		Logger: slog.New(slog.NewTextHandler(io.Discard, nil)), IHM: ihm}
+	serveur := httptest.NewServer(srv.Handler())
+	defer serveur.Close()
+
+	reponse, err := http.Get(serveur.URL + "/login?client_id=client-test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	brut, _ := io.ReadAll(reponse.Body)
+	reponse.Body.Close()
+	corps := string(brut)
+	if reponse.StatusCode != 200 || strings.Contains(corps, "__GOGNITO_HOSTED__") ||
+		!strings.Contains(corps, "<form") {
+		t.Fatalf("repli HTML serveur attendu sans console : %d %s", reponse.StatusCode, corps)
+	}
+}
