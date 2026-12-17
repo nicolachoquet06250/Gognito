@@ -1,6 +1,6 @@
 # SPEC-04 — Authentification, jetons JWT, sessions, révocation
 
-- **Statut** : Proposition — à valider par Nicolas
+- **Statut** : Phase 1 implémentée (SRP/admin en phase 2)
 - **Phases** : 1 (mot de passe, refresh), 2 (SRP, admin auth)
 
 ## 1. Flux

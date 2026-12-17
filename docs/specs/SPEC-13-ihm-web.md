@@ -1,6 +1,6 @@
 # SPEC-13 — IHM web intégrée au binaire
 
-- **Statut** : Décidé par Nicolas pour le principe (2026-12-17) :
+- **Statut** : Phase 1 : socle branché sur données réelles, consultation + testeur
   IHM web codée en **Vue 3**, **intégrée au binaire final**, moderne et
   épurée mais complète et humainement compréhensible.
   Le détail ci-dessous est proposé, à valider.

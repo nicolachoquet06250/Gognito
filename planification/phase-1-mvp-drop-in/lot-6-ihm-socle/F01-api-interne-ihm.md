@@ -12,10 +12,10 @@ L'IHM consomme les mêmes services du domaine que le protocole AWS.
 
 ## Tâches
 
-- [ ] P1-L6-F01-T1 (Critique) — Endpoints /_ui/api/* : vue d'ensemble, pools, clients, groupes, utilisateurs, codes, testeur
-- [ ] P1-L6-F01-T2 (Critique) — Aucun secret réaffiché après création ; jetons seulement via le testeur à la demande
-- [ ] P1-L6-F01-T3 (Critique) — COGNITO_LOCAL_UI=off désactive IHM et API interne ; jeton d'accès optionnel par environnement
-- [ ] P1-L6-F01-T4 (Critique) — Tests d'API interne : lecture, actions simples, désactivation
+- [x] P1-L6-F01-T1 (Critique) — Endpoints /_ui/api/* : vue d'ensemble, pools, clients, groupes, utilisateurs, codes, testeur
+- [x] P1-L6-F01-T2 (Critique) — Aucun secret réaffiché après création ; jetons seulement via le testeur à la demande
+- [x] P1-L6-F01-T3 (Critique) — COGNITO_LOCAL_UI=off désactive IHM et API interne ; jeton d'accès optionnel par environnement
+- [x] P1-L6-F01-T4 (Critique) — Tests d'API interne : lecture, actions simples, désactivation
 
 ## Critère de fin
 

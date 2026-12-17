@@ -12,10 +12,10 @@ Configurer le service par l'environnement avec des défauts sûrs pour le local.
 
 ## Tâches
 
-- [ ] P1-L1-F01-T1 (Critique) — Variables COGNITO_LOCAL_* : port 9229, adresse d'écoute, base, seed, livraison des codes, niveau de log, IHM on/off
-- [ ] P1-L1-F01-T2 (Critique) — Logs structurés stdout sans secret ni jeton complet, avertissement local uniquement au démarrage
-- [ ] P1-L1-F01-T3 (Critique) — GET /healthz pour compose/CI et arrêt propre sur SIGTERM
-- [ ] P1-L1-F01-T4 (Critique) — Tests de configuration : défauts, surcharges, valeurs invalides refusées clairement
+- [x] P1-L1-F01-T1 (Critique) — Variables COGNITO_LOCAL_* : port 9229, adresse d'écoute, base, seed, livraison des codes, niveau de log, IHM on/off
+- [x] P1-L1-F01-T2 (Critique) — Logs structurés stdout sans secret ni jeton complet, avertissement local uniquement au démarrage
+- [x] P1-L1-F01-T3 (Critique) — GET /healthz pour compose/CI et arrêt propre sur SIGTERM
+- [x] P1-L1-F01-T4 (Critique) — Tests de configuration : défauts, surcharges, valeurs invalides refusées clairement
 
 ## Critère de fin
 

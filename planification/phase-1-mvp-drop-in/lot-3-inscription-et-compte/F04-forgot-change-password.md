@@ -12,11 +12,11 @@ Récupération et changement de mot de passe de bout en bout en local.
 
 ## Tâches
 
-- [ ] P1-L3-F04-T1 (Critique) — ForgotPassword : code de reset livré localement, CodeDeliveryDetails, modes d'énumération du pool
-- [ ] P1-L3-F04-T2 (Critique) — ConfirmForgotPassword : code + politique, ancien mot de passe invalide, refresh révoqués
-- [ ] P1-L3-F04-T3 (Critique) — ChangePassword : ancien vérifié, nouveau soumis à la politique
-- [ ] P1-L3-F04-T4 (Critique) — Argon2id salé au repos, paramètres réduits possibles en mode test
-- [ ] P1-L3-F04-T5 (Critique) — Tests : reset complet, ancien mot de passe refusé, mot de passe faible refusé partout
+- [x] P1-L3-F04-T1 (Critique) — ForgotPassword : code de reset livré localement, CodeDeliveryDetails, modes d'énumération du pool
+- [x] P1-L3-F04-T2 (Critique) — ConfirmForgotPassword : code + politique, ancien mot de passe invalide, refresh révoqués
+- [x] P1-L3-F04-T3 (Critique) — ChangePassword : ancien vérifié, nouveau soumis à la politique
+- [x] P1-L3-F04-T4 (Critique) — Argon2id salé au repos, paramètres réduits possibles en mode test
+- [x] P1-L3-F04-T5 (Critique) — Tests : reset complet, ancien mot de passe refusé, mot de passe faible refusé partout
 
 ## Critère de fin
 

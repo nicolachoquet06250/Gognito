@@ -12,10 +12,10 @@ Activer/désactiver le TOTP et le facteur préféré, état lisible par le clien
 
 ## Tâches
 
-- [ ] P1-L5-F02-T1 (Haute) — SetUserMFAPreference : Enabled/PreferredMfa pour le facteur logiciel
-- [ ] P1-L5-F02-T2 (Haute) — GetUser reflète UserMFASettingList et PreferredMfaSetting
-- [ ] P1-L5-F02-T3 (Haute) — Désactivation refusée proprement si le pool exige MFA ON (cas documenté)
-- [ ] P1-L5-F02-T4 (Haute) — Tests activation, désactivation, relecture via GetUser
+- [x] P1-L5-F02-T1 (Haute) — SetUserMFAPreference : Enabled/PreferredMfa pour le facteur logiciel
+- [x] P1-L5-F02-T2 (Haute) — GetUser reflète UserMFASettingList et PreferredMfaSetting
+- [x] P1-L5-F02-T3 (Haute) — Désactivation refusée proprement si le pool exige MFA ON (cas documenté)
+- [x] P1-L5-F02-T4 (Haute) — Tests activation, désactivation, relecture via GetUser
 
 ## Critère de fin
 

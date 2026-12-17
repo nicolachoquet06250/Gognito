@@ -1,6 +1,6 @@
 # SPEC-01 — Protocole et compatibilité API
 
-- **Statut** : Proposition — à valider par Nicolas
+- **Statut** : Phase 1 implémentée (14 opérations + RevokeToken)
 - **Phase** : 1
 
 ## 1. Objectif

@@ -1,0 +1,166 @@
+package domaine
+
+import (
+	"fmt"
+	"time"
+)
+
+// Erreur au format AWS : __type + message, HTTP 400 sauf mention.
+type Erreur struct {
+	Type    string
+	Message string
+	HTTP    int
+}
+
+func (e *Erreur) Error() string { return e.Type + ": " + e.Message }
+
+func Err(typ, msg string) *Erreur { return &Erreur{Type: typ, Message: msg, HTTP: 400} }
+func Errf(typ, format string, args ...any) *Erreur {
+	return Err(typ, fmt.Sprintf(format, args...))
+}
+
+var (
+	ErrNotAuthorized = func(m string) *Erreur { return Err("NotAuthorizedException", m) }
+	ErrUserNotFound  = func() *Erreur { return Err("UserNotFoundException", "User does not exist.") }
+	ErrInvalidParam  = func(m string) *Erreur { return Err("InvalidParameterException", m) }
+	ErrCodeMismatch  = func() *Erreur {
+		return Err("CodeMismatchException", "Invalid verification code provided, please try again.")
+	}
+	ErrExpiredCode = func() *Erreur {
+		return Err("ExpiredCodeException", "Invalid code provided, please request a code again.")
+	}
+	ErrLimitExceeded = func() *Erreur {
+		return Err("LimitExceededException", "Attempt limit exceeded, please try after some time.")
+	}
+	ErrTooManyRequests = func() *Erreur {
+		return Err("TooManyRequestsException", "Too many requests, please try after some time.")
+	}
+)
+
+type PolitiqueMotDePasse struct {
+	MinimumLength    int  `json:"minimumLength"`
+	RequireUppercase bool `json:"requireUppercase"`
+	RequireLowercase bool `json:"requireLowercase"`
+	RequireNumbers   bool `json:"requireNumbers"`
+	RequireSymbols   bool `json:"requireSymbols"`
+}
+
+func PolitiqueDefaut() PolitiqueMotDePasse {
+	return PolitiqueMotDePasse{MinimumLength: 8, RequireUppercase: true, RequireLowercase: true, RequireNumbers: true}
+}
+
+type Pool struct {
+	ID                 string              `json:"id"`
+	Name               string              `json:"name"`
+	Region             string              `json:"region"`
+	MFA                string              `json:"mfa"` // OFF | OPTIONAL | ON
+	PasswordPolicy     PolitiqueMotDePasse `json:"passwordPolicy"`
+	RequiredAttributes []string            `json:"requiredAttributes,omitempty"`
+	PreventEnumeration bool                `json:"preventEnumeration,omitempty"`
+	CreatedAt          time.Time           `json:"createdAt"`
+}
+
+type Client struct {
+	ID           string   `json:"id"`
+	PoolID       string   `json:"poolId"`
+	Name         string   `json:"name"`
+	SecretEnc    string   `json:"secretEnc,omitempty"`
+	Flows        []string `json:"flows"`
+	AccessTTLMin int      `json:"accessTtlMin"`
+	IDTTLMin     int      `json:"idTtlMin"`
+	RefreshTTLD  int      `json:"refreshTtlDays"`
+}
+
+type Groupe struct {
+	PoolID      string `json:"poolId"`
+	Name        string `json:"name"`
+	Description string `json:"description,omitempty"`
+	Precedence  int    `json:"precedence"`
+}
+
+type Utilisateur struct {
+	Sub           string            `json:"sub"`
+	PoolID        string            `json:"poolId"`
+	Username      string            `json:"username"`
+	Status        string            `json:"status"` // UNCONFIRMED | CONFIRMED | FORCE_CHANGE_PASSWORD | RESET_REQUIRED
+	Enabled       bool              `json:"enabled"`
+	Attributes    map[string]string `json:"attributes"`
+	PasswordHash  string            `json:"passwordHash"`
+	Groups        []string          `json:"groups,omitempty"`
+	TOTPSecretEnc string            `json:"totpSecretEnc,omitempty"`
+	TOTPVerified  bool              `json:"totpVerified,omitempty"`
+	TOTPEnabled   bool              `json:"totpEnabled,omitempty"`
+	TOTPPreferred bool              `json:"totpPreferred,omitempty"`
+	FailedLogins  int               `json:"failedLogins,omitempty"`
+	LockedUntil   time.Time         `json:"lockedUntil,omitempty"`
+	CreatedAt     time.Time         `json:"createdAt"`
+	UpdatedAt     time.Time         `json:"updatedAt"`
+	LastLoginAt   time.Time         `json:"lastLoginAt,omitempty"`
+}
+
+type Code struct {
+	PoolID    string    `json:"poolId"`
+	Username  string    `json:"username"`
+	Type      string    `json:"type"` // confirmation | reset
+	Hash      string    `json:"hash"`
+	ExpiresAt time.Time `json:"expiresAt"`
+	Attempts  int       `json:"attempts"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+type RefreshToken struct {
+	Hash      string    `json:"hash"`
+	PoolID    string    `json:"poolId"`
+	Sub       string    `json:"sub"`
+	ClientID  string    `json:"clientId"`
+	ExpiresAt time.Time `json:"expiresAt"`
+	Revoked   bool      `json:"revoked,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+type SessionChallenge struct {
+	Hash      string    `json:"hash"`
+	PoolID    string    `json:"poolId"`
+	Sub       string    `json:"sub"`
+	ClientID  string    `json:"clientId"`
+	Challenge string    `json:"challenge"`
+	ExpiresAt time.Time `json:"expiresAt"`
+	Attempts  int       `json:"attempts"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+type CleSignature struct {
+	PoolID     string `json:"poolId"`
+	Kid        string `json:"kid"`
+	PrivateEnc string `json:"privateEnc"`
+}
+
+// Stockage est l'interface de persistance du domaine (ADR-0003/0011).
+type Stockage interface {
+	PutPool(*Pool) error
+	GetPool(id string) (*Pool, error)
+	ListPools() ([]*Pool, error)
+	PutClient(*Client) error
+	GetClient(id string) (*Client, error)
+	ListClients(poolID string) ([]*Client, error)
+	PutGroupe(*Groupe) error
+	ListGroupes(poolID string) ([]*Groupe, error)
+	PutUtilisateur(*Utilisateur) error
+	GetUtilisateur(poolID, username string) (*Utilisateur, error)
+	GetUtilisateurParSub(sub string) (*Utilisateur, error)
+	ListUtilisateurs(poolID string) ([]*Utilisateur, error)
+	DeleteUtilisateur(sub string) error
+	PutCode(*Code) error
+	GetCode(poolID, username, typ string) (*Code, error)
+	DeleteCode(poolID, username, typ string) error
+	PutRefresh(*RefreshToken) error
+	GetRefresh(hash string) (*RefreshToken, error)
+	ListRefreshParUtilisateur(sub string) ([]*RefreshToken, error)
+	PutSession(*SessionChallenge) error
+	GetSession(hash string) (*SessionChallenge, error)
+	DeleteSession(hash string) error
+	ListSessions() ([]*SessionChallenge, error)
+	PutCle(*CleSignature) error
+	GetCle(poolID string) (*CleSignature, error)
+	Reset() error
+}

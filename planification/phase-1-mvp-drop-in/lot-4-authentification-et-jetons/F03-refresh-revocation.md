@@ -12,11 +12,11 @@ Renouvellement et révocation réels : GlobalSignOut et RevokeToken.
 
 ## Tâches
 
-- [ ] P1-L4-F03-T1 (Critique) — Refresh token opaque haché, lié utilisateur+client, expiration configurable (défaut 30 j)
-- [ ] P1-L4-F03-T2 (Critique) — REFRESH_TOKEN_AUTH : nouveaux id/access, refresh non roté par défaut
-- [ ] P1-L4-F03-T3 (Critique) — GlobalSignOut révoque tous les refresh de l'utilisateur, RevokeToken un seul
-- [ ] P1-L4-F03-T4 (Critique) — JWT déjà émis valides jusqu'à expiration, comportement documenté et testé
-- [ ] P1-L4-F03-T5 (Critique) — Tests : refresh avant/après GlobalSignOut, refresh expiré ou d'un autre client
+- [x] P1-L4-F03-T1 (Critique) — Refresh token opaque haché, lié utilisateur+client, expiration configurable (défaut 30 j)
+- [x] P1-L4-F03-T2 (Critique) — REFRESH_TOKEN_AUTH : nouveaux id/access, refresh non roté par défaut
+- [x] P1-L4-F03-T3 (Critique) — GlobalSignOut révoque tous les refresh de l'utilisateur, RevokeToken un seul
+- [x] P1-L4-F03-T4 (Critique) — JWT déjà émis valides jusqu'à expiration, comportement documenté et testé
+- [x] P1-L4-F03-T5 (Critique) — Tests : refresh avant/après GlobalSignOut, refresh expiré ou d'un autre client
 
 ## Critère de fin
 

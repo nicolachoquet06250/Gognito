@@ -12,9 +12,9 @@ Qu'un autre développeur démarre en cinq minutes, limites comprises.
 
 ## Tâches
 
-- [ ] P1-L7-F04-T1 (Moyenne) — README : compose d'exemple, seed, endpoint, IHM /ui/, codes locaux
-- [ ] P1-L7-F04-T2 (Moyenne) — Limites assumées : local uniquement, SigV4 non vérifié, JWT valides jusqu'à expiration
-- [ ] P1-L7-F04-T3 (Moyenne) — Exemple d'intégration .env pour une application cliente
+- [x] P1-L7-F04-T1 (Moyenne) — README : compose d'exemple, seed, endpoint, IHM /ui/, codes locaux
+- [x] P1-L7-F04-T2 (Moyenne) — Limites assumées : local uniquement, SigV4 non vérifié, JWT valides jusqu'à expiration
+- [x] P1-L7-F04-T3 (Moyenne) — Exemple d'intégration .env pour une application cliente
 
 ## Critère de fin
 

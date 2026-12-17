@@ -12,12 +12,12 @@ Parler exactement le protocole Cognito : dispatch X-Amz-Target, formes et erreur
 
 ## Tâches
 
-- [ ] P1-L1-F02-T1 (Critique) — POST / : dispatch par X-Amz-Target AWSCognitoIdentityProviderService.<Opération>
-- [ ] P1-L1-F02-T2 (Critique) — Erreurs {__type, message} avec les noms d'exceptions AWS et bons codes HTTP
-- [ ] P1-L1-F02-T3 (Critique) — Opération inconnue ou non implémentée : erreur explicite nommant l'opération
-- [ ] P1-L1-F02-T4 (Critique) — CORS Access-Control-Allow-Origin configurable, * par défaut comme le vrai service
-- [ ] P1-L1-F02-T5 (Critique) — Tests filaires : en-têtes, corps, erreurs, opération inconnue
-- [ ] P1-L1-F02-T6 (Critique) — Journaliser opération, durée et statut sans jamais journaliser le corps
+- [x] P1-L1-F02-T1 (Critique) — POST / : dispatch par X-Amz-Target AWSCognitoIdentityProviderService.<Opération>
+- [x] P1-L1-F02-T2 (Critique) — Erreurs {__type, message} avec les noms d'exceptions AWS et bons codes HTTP
+- [x] P1-L1-F02-T3 (Critique) — Opération inconnue ou non implémentée : erreur explicite nommant l'opération
+- [x] P1-L1-F02-T4 (Critique) — CORS Access-Control-Allow-Origin configurable, * par défaut comme le vrai service
+- [x] P1-L1-F02-T5 (Critique) — Tests filaires : en-têtes, corps, erreurs, opération inconnue
+- [x] P1-L1-F02-T6 (Critique) — Journaliser opération, durée et statut sans jamais journaliser le corps
 
 ## Critère de fin
 

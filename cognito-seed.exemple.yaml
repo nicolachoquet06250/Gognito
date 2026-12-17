@@ -1,0 +1,43 @@
+# Seed d'exemple Gognito — développement local uniquement.
+# Mots de passe de test manifestes : ne jamais y mettre de vrais identifiants.
+pools:
+  - id: eu-west-3_ArduinoBlock
+    name: arduino-block-studio
+    region: eu-west-3
+    mfa: OPTIONAL
+    passwordPolicy:
+      minimumLength: 8
+      requireUppercase: true
+      requireLowercase: true
+      requireNumbers: true
+    requiredAttributes: [email]
+    clients:
+      - id: gognito-arduino-block-web
+        name: web
+        secret: secret-local-arduino-block
+        explicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+    groups:
+      - { name: super-admin, description: Administration complète, precedence: 1 }
+      - { name: support, description: Aide aux utilisateurs, precedence: 10 }
+      - { name: finance, description: Abonnements et factures, precedence: 20 }
+    users:
+      - email: nicolas@exemple.fr
+        password: Owner!2026
+        name: Nicolas Choquet
+        groups: [super-admin]
+        confirmed: true
+        totpSecret: JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP
+      - email: marie@exemple.fr
+        password: Maker!2026
+        name: Marie Dupont
+        confirmed: true
+      - email: support@exemple.fr
+        password: Support!2026
+        name: Sonia Support
+        groups: [support]
+        confirmed: true
+      - email: finance@exemple.fr
+        password: Finance!2026
+        name: Farid Finance
+        groups: [finance]
+        confirmed: true

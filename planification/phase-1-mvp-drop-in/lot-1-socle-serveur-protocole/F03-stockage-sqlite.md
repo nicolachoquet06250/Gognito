@@ -12,10 +12,10 @@ Persister l'état dans un fichier unique, ou en mémoire pour les tests.
 
 ## Tâches
 
-- [ ] P1-L1-F03-T1 (Critique) — Interface de stockage du domaine + implémentation mémoire pour les tests unitaires
-- [ ] P1-L1-F03-T2 (Critique) — Driver SQLite pur Go (CGO_ENABLED=0), schéma versionné et migrations au démarrage
-- [ ] P1-L1-F03-T3 (Critique) — Modes fichier sur volume et éphémère choisis par configuration
-- [ ] P1-L1-F03-T4 (Critique) — Tests : persistance entre redémarrages, base vierge, migration idempotente
+- [x] P1-L1-F03-T1 (Critique) — Interface de stockage du domaine + implémentation mémoire pour les tests unitaires
+- [x] P1-L1-F03-T2 (Critique) — Driver SQLite pur Go (CGO_ENABLED=0), schéma versionné et migrations au démarrage
+- [x] P1-L1-F03-T3 (Critique) — Modes fichier sur volume et éphémère choisis par configuration
+- [x] P1-L1-F03-T4 (Critique) — Tests : persistance entre redémarrages, base vierge, migration idempotente
 
 ## Critère de fin
 

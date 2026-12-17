@@ -7,9 +7,10 @@ RUN npm ci --no-audit --no-fund
 COPY web/ ./
 RUN npm run build
 
-FROM golang:1.24-alpine AS go
+FROM golang:1.26-alpine AS go
 WORKDIR /src
-COPY go.mod VERSION ./
+COPY go.mod go.sum VERSION ./
+RUN go mod download
 COPY cmd/ cmd/
 COPY internal/ internal/
 COPY web/embed.go web/embed.go
@@ -20,5 +21,8 @@ RUN CGO_ENABLED=0 go build -trimpath \
 
 FROM scratch
 COPY --from=go /gognito /gognito
+USER 65534:65534
+ENV COGNITO_LOCAL_HOST=0.0.0.0 COGNITO_LOCAL_DB=/data/gognito.db
 EXPOSE 9229
+HEALTHCHECK --interval=10s --timeout=3s --retries=3 CMD ["/gognito", "-healthcheck"]
 ENTRYPOINT ["/gognito"]

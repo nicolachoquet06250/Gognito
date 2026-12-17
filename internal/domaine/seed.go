@@ -1,0 +1,323 @@
+package domaine
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+)
+
+// Seed déclaratif YAML (ADR-0006, SPEC-08).
+type Seed struct {
+	Reset bool       `yaml:"reset"`
+	Pools []SeedPool `yaml:"pools"`
+}
+type SeedPool struct {
+	ID                 string       `yaml:"id"`
+	Name               string       `yaml:"name"`
+	Region             string       `yaml:"region"`
+	MFA                string       `yaml:"mfa"`
+	PasswordPolicy     *SeedPolicy  `yaml:"passwordPolicy"`
+	RequiredAttributes []string     `yaml:"requiredAttributes"`
+	PreventEnumeration bool         `yaml:"preventEnumeration"`
+	Clients            []SeedClient `yaml:"clients"`
+	Groups             []SeedGroup  `yaml:"groups"`
+	Users              []SeedUser   `yaml:"users"`
+}
+type SeedPolicy struct {
+	MinimumLength    int  `yaml:"minimumLength"`
+	RequireUppercase bool `yaml:"requireUppercase"`
+	RequireLowercase bool `yaml:"requireLowercase"`
+	RequireNumbers   bool `yaml:"requireNumbers"`
+	RequireSymbols   bool `yaml:"requireSymbols"`
+}
+type SeedClient struct {
+	ID                       string   `yaml:"id"`
+	Name                     string   `yaml:"name"`
+	Secret                   string   `yaml:"secret"`
+	GenerateSecret           bool     `yaml:"generateSecret"`
+	ExplicitAuthFlows        []string `yaml:"explicitAuthFlows"`
+	AccessTokenValidityMin   int      `yaml:"accessTokenValidityMinutes"`
+	IDTokenValidityMin       int      `yaml:"idTokenValidityMinutes"`
+	RefreshTokenValidityDays int      `yaml:"refreshTokenValidityDays"`
+}
+
+// Un groupe seedé peut être une simple chaîne ou un objet.
+type SeedGroup struct {
+	Name        string `yaml:"name"`
+	Description string `yaml:"description"`
+	Precedence  int    `yaml:"precedence"`
+}
+
+func (g *SeedGroup) UnmarshalYAML(value *yaml.Node) error {
+	if value.Kind == yaml.ScalarNode {
+		g.Name = value.Value
+		return nil
+	}
+	type brut SeedGroup
+	return value.Decode((*brut)(g))
+}
+
+type SeedUser struct {
+	Username   string            `yaml:"username"`
+	Email      string            `yaml:"email"`
+	Password   string            `yaml:"password"`
+	Name       string            `yaml:"name"`
+	Attributes map[string]string `yaml:"attributes"`
+	Groups     []string          `yaml:"groups"`
+	Confirmed  *bool             `yaml:"confirmed"`
+	Enabled    *bool             `yaml:"enabled"`
+	TOTP       bool              `yaml:"totp"`
+	TOTPSecret string            `yaml:"totpSecret"`
+}
+
+func ChargerSeed(chemin string) (*Seed, error) {
+	contenu, err := os.ReadFile(chemin)
+	if err != nil {
+		return nil, fmt.Errorf("seed illisible : %w", err)
+	}
+	return ParserSeed(contenu)
+}
+
+func ParserSeed(contenu []byte) (*Seed, error) {
+	dec := yaml.NewDecoder(bytes.NewReader(contenu))
+	dec.KnownFields(true)
+	var seed Seed
+	if err := dec.Decode(&seed); err != nil {
+		return nil, fmt.Errorf("seed YAML invalide : %w", err)
+	}
+	return &seed, nil
+}
+
+type ResultatSeed struct {
+	Pools, Clients, Groupes, Utilisateurs int
+	SecretsGeneres                        []string // messages à journaliser une fois
+}
+
+// AppliquerSeed : idempotent, crée le manquant, préserve l'existant.
+func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
+	s.appliquerDefauts()
+	if seed.Reset {
+		if err := s.Stockage.Reset(); err != nil {
+			return nil, err
+		}
+	}
+	resultat := &ResultatSeed{}
+	for _, sp := range seed.Pools {
+		if sp.Name == "" {
+			return nil, fmt.Errorf("seed : un pool sans nom")
+		}
+		region := sp.Region
+		if region == "" {
+			region = "eu-west-3"
+		}
+		poolID := sp.ID
+		if poolID == "" {
+			suffixe, err := s.identifiant(6)
+			if err != nil {
+				return nil, err
+			}
+			poolID = region + "_" + suffixe
+		}
+		politique := PolitiqueDefaut()
+		if sp.PasswordPolicy != nil {
+			politique = PolitiqueMotDePasse(*sp.PasswordPolicy)
+			if politique.MinimumLength == 0 {
+				politique.MinimumLength = 8
+			}
+		}
+		mfa := strings.ToUpper(sp.MFA)
+		if mfa == "" {
+			mfa = "OPTIONAL"
+		}
+		if mfa != "OFF" && mfa != "OPTIONAL" && mfa != "ON" {
+			return nil, fmt.Errorf("seed : mfa %q invalide pour le pool %s (OFF/OPTIONAL/ON)", sp.MFA, sp.Name)
+		}
+		pool, err := s.Stockage.GetPool(poolID)
+		if err != nil {
+			return nil, err
+		}
+		if pool == nil {
+			// Retrouver un pool existant par nom pour l'idempotence sans ID imposé.
+			pools, _ := s.Stockage.ListPools()
+			for _, p := range pools {
+				if p.Name == sp.Name {
+					pool = p
+					poolID = p.ID
+					break
+				}
+			}
+		}
+		if pool == nil {
+			pool = &Pool{ID: poolID, Name: sp.Name, Region: region, MFA: mfa,
+				PasswordPolicy: politique, RequiredAttributes: sp.RequiredAttributes,
+				PreventEnumeration: sp.PreventEnumeration, CreatedAt: s.Horloge.Maintenant()}
+			if err := s.Stockage.PutPool(pool); err != nil {
+				return nil, err
+			}
+			resultat.Pools++
+		}
+		if _, _, err := s.ClePool(pool.ID); err != nil {
+			return nil, err
+		}
+		for _, sc := range sp.Clients {
+			if sc.Name == "" {
+				return nil, fmt.Errorf("seed : un client sans nom dans le pool %s", sp.Name)
+			}
+			existants, _ := s.Stockage.ListClients(pool.ID)
+			var client *Client
+			for _, c := range existants {
+				if (sc.ID != "" && c.ID == sc.ID) || c.Name == sc.Name {
+					client = c
+					break
+				}
+			}
+			if client != nil {
+				continue
+			}
+			clientID := sc.ID
+			if clientID == "" {
+				id, err := s.identifiant(19)
+				if err != nil {
+					return nil, err
+				}
+				clientID = strings.ReplaceAll(id, "-", "a")
+				clientID = strings.ReplaceAll(clientID, "_", "b")
+			}
+			flows := sc.ExplicitAuthFlows
+			if len(flows) == 0 {
+				flows = []string{"ALLOW_USER_PASSWORD_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"}
+			}
+			client = &Client{ID: clientID, PoolID: pool.ID, Name: sc.Name, Flows: flows,
+				AccessTTLMin: sc.AccessTokenValidityMin, IDTTLMin: sc.IDTokenValidityMin,
+				RefreshTTLD: sc.RefreshTokenValidityDays}
+			secret := sc.Secret
+			if secret == "" && sc.GenerateSecret {
+				genere, err := s.identifiant(36)
+				if err != nil {
+					return nil, err
+				}
+				secret = genere
+				resultat.SecretsGeneres = append(resultat.SecretsGeneres,
+					fmt.Sprintf("client %s (%s) secret généré, affiché une fois : %s", sc.Name, clientID, secret))
+			}
+			if secret != "" {
+				enc, err := s.Chiffreur.Chiffrer(s.Alea, secret)
+				if err != nil {
+					return nil, err
+				}
+				client.SecretEnc = enc
+			}
+			if err := s.Stockage.PutClient(client); err != nil {
+				return nil, err
+			}
+			resultat.Clients++
+		}
+		for _, sg := range sp.Groups {
+			groupes, _ := s.Stockage.ListGroupes(pool.ID)
+			trouve := false
+			for _, g := range groupes {
+				if g.Name == sg.Name {
+					trouve = true
+				}
+			}
+			if !trouve {
+				if err := s.Stockage.PutGroupe(&Groupe{PoolID: pool.ID, Name: sg.Name,
+					Description: sg.Description, Precedence: sg.Precedence}); err != nil {
+					return nil, err
+				}
+				resultat.Groupes++
+			}
+		}
+		for _, su := range sp.Users {
+			username := NormaliserUsername(su.Username)
+			if username == "" {
+				username = NormaliserUsername(su.Email)
+			}
+			if username == "" || su.Password == "" {
+				return nil, fmt.Errorf("seed : utilisateur sans email/username ou mot de passe dans le pool %s", sp.Name)
+			}
+			if err := ValiderPolitique(pool.PasswordPolicy, su.Password); err != nil {
+				return nil, fmt.Errorf("seed : mot de passe de %s refusé par la politique du pool : %w", username, err)
+			}
+			for _, requis := range pool.RequiredAttributes {
+				if su.Attributes[requis] == "" && !(requis == "email" && su.Email != "") && !(requis == "name" && su.Name != "") {
+					return nil, fmt.Errorf("seed : attribut requis %s manquant pour %s", requis, username)
+				}
+			}
+			existant, err := s.Stockage.GetUtilisateur(pool.ID, username)
+			if err != nil {
+				return nil, err
+			}
+			if existant != nil {
+				continue // préserver l'existant, mots de passe modifiés inclus
+			}
+			sub, err := s.uuid()
+			if err != nil {
+				return nil, err
+			}
+			hash, err := HacherMotDePasse(s.Alea, s.argon(), su.Password)
+			if err != nil {
+				return nil, err
+			}
+			attributs := map[string]string{}
+			for k, v := range su.Attributes {
+				attributs[k] = v
+			}
+			if su.Email != "" {
+				attributs["email"] = NormaliserUsername(su.Email)
+			} else if strings.Contains(username, "@") {
+				attributs["email"] = username
+			}
+			if su.Name != "" {
+				attributs["name"] = su.Name
+			}
+			attributs["sub"] = sub
+			confirme := true
+			if su.Confirmed != nil {
+				confirme = *su.Confirmed
+			}
+			active := true
+			if su.Enabled != nil {
+				active = *su.Enabled
+			}
+			statut := "CONFIRMED"
+			if !confirme {
+				statut = "UNCONFIRMED"
+			}
+			if confirme && attributs["email"] != "" {
+				attributs["email_verified"] = "true"
+			}
+			maintenant := s.Horloge.Maintenant()
+			u := &Utilisateur{Sub: sub, PoolID: pool.ID, Username: username, Status: statut,
+				Enabled: active, Attributes: attributs, PasswordHash: hash, Groups: su.Groups,
+				CreatedAt: maintenant, UpdatedAt: maintenant}
+			if su.TOTP || su.TOTPSecret != "" {
+				secret := su.TOTPSecret
+				if secret == "" {
+					secret, err = NouveauSecretTOTP(s.Alea)
+					if err != nil {
+						return nil, err
+					}
+					resultat.SecretsGeneres = append(resultat.SecretsGeneres,
+						fmt.Sprintf("TOTP pré-enrôlé pour %s, secret affiché une fois : %s", username, secret))
+				}
+				enc, err := s.Chiffreur.Chiffrer(s.Alea, secret)
+				if err != nil {
+					return nil, err
+				}
+				u.TOTPSecretEnc = enc
+				u.TOTPVerified = true
+				u.TOTPEnabled = true
+				u.TOTPPreferred = true
+			}
+			if err := s.Stockage.PutUtilisateur(u); err != nil {
+				return nil, err
+			}
+			resultat.Utilisateurs++
+		}
+	}
+	return resultat, nil
+}

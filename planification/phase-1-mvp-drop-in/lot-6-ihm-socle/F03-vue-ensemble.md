@@ -12,9 +12,9 @@ La page d'accueil qui dit où on est et quoi configurer dans l'application clien
 
 ## Tâches
 
-- [ ] P1-L6-F03-T1 (Haute) — État du service, endpoint, compteurs pools/utilisateurs/groupes, derniers codes émis
-- [ ] P1-L6-F03-T2 (Haute) — Variables d'environnement à copier en un clic pour l'application cliente
-- [ ] P1-L6-F03-T3 (Haute) — États vides guidants quand aucun pool n'est seedé
+- [x] P1-L6-F03-T1 (Haute) — État du service, endpoint, compteurs pools/utilisateurs/groupes, derniers codes émis
+- [x] P1-L6-F03-T2 (Haute) — Variables d'environnement à copier en un clic pour l'application cliente
+- [x] P1-L6-F03-T3 (Haute) — États vides guidants quand aucun pool n'est seedé
 
 ## Critère de fin
 

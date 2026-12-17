@@ -12,8 +12,8 @@ La boîte de réception des codes, sans fouiller les logs.
 
 ## Tâches
 
-- [ ] P1-L6-F05-T1 (Haute) — Liste des codes émis : utilisateur, type, code, expiration, copier en un clic
-- [ ] P1-L6-F05-T2 (Haute) — Rafraîchissement automatique et distinction confirmation/reset/SMS simulé
+- [x] P1-L6-F05-T1 (Haute) — Liste des codes émis : utilisateur, type, code, expiration, copier en un clic
+- [x] P1-L6-F05-T2 (Haute) — Rafraîchissement automatique et distinction confirmation/reset/SMS simulé
 - [ ] P1-L6-F05-T3 (Haute) — Lien depuis la fiche utilisateur vers ses codes en attente
 
 ## Critère de fin
