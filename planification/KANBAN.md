@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 302/311 tâches terminées · 0 en cours · 79/83 fonctionnalités terminées**
+**Global : 313/324 tâches terminées · 0 en cours · 82/87 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -140,6 +140,21 @@ kanban
     P4-L4-F02[P4-L4-F02 · Basse · GetCredentialsForIdentity simulé · 3 tâches]
     P4-L4-F03[P4-L4-F03 · Basse · Rôles simulés par groupe et claim · 2 tâches]
     P4-L5-F03[P4-L5-F03 · Basse · Choix et préférences de facteurs modernes · 3 tâches]
+```
+
+## Phase 6 — phase-6-release-1-0
+
+11/13 tâches terminées · 0 en cours · 3/4 fonctionnalités terminées
+
+```mermaid
+kanban
+  todo[À faire]
+  doing[En cours]
+    P6-L2-F01[P6-L2-F01 · Haute · Workflow de release et image GHCR · 3 tâches]
+  done[Terminé]
+    P6-L1-F01[P6-L1-F01 · Haute · Binaires multi-plateformes reproductibles · 4 tâches]
+    P6-L1-F02[P6-L1-F02 · Haute · CHANGELOG et notes de release · 2 tâches]
+    P6-L3-F01[P6-L3-F01 · Moyenne · Durcissement release et docs d'installation · 4 tâches]
 ```
 
 ## Tâches — En cours
@@ -450,3 +465,14 @@ _Aucune._
 - [P4-L5-F03-T1](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) (Basse) — GetUserAuthFactors reflétant les facteurs enrôlés
 - [P4-L5-F03-T2](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) (Basse) — Préférences de connexion par utilisateur, visibles dans l'IHM
 - [P4-L5-F03-T3](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) (Basse) — Tests de cohérence après enrôlement/retrait de chaque facteur
+- [P6-L1-F01-T1](phase-6-release-1-0/lot-1-packaging/F01-binaires-multiplateformes.md) (Haute) — scripts/release.sh : 5 plateformes, CGO désactivé, IHM embarquée, -trimpath, version injectée
+- [P6-L1-F01-T2](phase-6-release-1-0/lot-1-packaging/F01-binaires-multiplateformes.md) (Haute) — Archives reproductibles tar.gz/zip avec README, LICENSE, CHANGELOG, seed d'exemple
+- [P6-L1-F01-T3](phase-6-release-1-0/lot-1-packaging/F01-binaires-multiplateformes.md) (Haute) — Checksums SHA256 et SBOM CycloneDX des modules Go, tailles mesurées
+- [P6-L1-F01-T4](phase-6-release-1-0/lot-1-packaging/F01-binaires-multiplateformes.md) (Haute) — Exécution réelle : artefacts vérifiés (file, checksums, binaire linux /healthz 1.0.0 + /ui/), dist/ nettoyé
+- [P6-L1-F02-T1](phase-6-release-1-0/lot-1-packaging/F02-changelog-notes.md) (Haute) — VERSION 1.0.0 et CHANGELOG.md Keep a Changelog avec limites connues
+- [P6-L1-F02-T2](phase-6-release-1-0/lot-1-packaging/F02-changelog-notes.md) (Haute) — docs/release-1.0.0.md : notes prêtes à coller, démarrage en 1 minute
+- [P6-L2-F01-T1](phase-6-release-1-0/lot-2-publication/F01-workflow-release.md) (Haute) — ci/release.yml prêt à copier : tag v* → tests, artefacts, release GitHub, image GHCR multi-arch
+- [P6-L3-F01-T1](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — Audit des défauts : dev codes/reset off, UI token, rate limit, logs sans secrets
+- [P6-L3-F01-T2](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — En-têtes de sécurité sur toutes les réponses, test de régression
+- [P6-L3-F01-T3](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — gognito -version et --help propres
+- [P6-L3-F01-T4](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — README installation (binaire, Docker, source), SECURITY.md, CONTRIBUTING.md

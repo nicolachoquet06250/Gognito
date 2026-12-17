@@ -1,0 +1,91 @@
+# =============================================================================
+# COPIE MANUELLE REQUISE (Nicolas) :
+#   cp ci/release.yml .github/workflows/release.yml
+# puis commit + push. Le connecteur GitHub de Muse n'a pas la permission
+# `workflows` : ce fichier vit donc dans ci/ en attendant ta copie.
+#
+# Ce que fait ce workflow (déclenché par un tag v*, posé par Nicolas) :
+#   1. vérifie que le tag correspond au fichier VERSION ;
+#   2. lance la suite de tests (scripts/test.sh) ;
+#   3. construit les artefacts multi-plateformes (scripts/release.sh) ;
+#   4. crée la release GitHub avec les archives, checksums et SBOM,
+#      notes depuis docs/release-<version>.md si présent ;
+#   5. publie l'image Docker multi-arch sur GHCR
+#      (ghcr.io/<propriétaire>/gognito:<version> et :latest).
+# Aucune publication sans tag explicite.
+# =============================================================================
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    name: Artefacts + release GitHub + image GHCR
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier tag == VERSION
+        run: |
+          VERSION="$(cat VERSION)"
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME != VERSION $VERSION" >&2
+            exit 1
+          fi
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Dépendances front
+        run: cd web && npm ci
+
+      - name: Tests
+        run: bash scripts/test.sh
+
+      - name: Artefacts multi-plateformes
+        run: bash scripts/release.sh
+
+      - name: Release GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(cat VERSION)"
+          NOTES="docs/release-$VERSION.md"
+          if [ -f "$NOTES" ]; then
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --title "Gognito $VERSION" --notes-file "$NOTES"
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --title "Gognito $VERSION" --generate-notes
+          fi
+
+      - uses: docker/setup-qemu-action@v3
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Connexion GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Image multi-arch + push GHCR
+        env:
+          GOGNITO_IMAGE: ghcr.io/${{ github.repository_owner }}/gognito
+        run: bash scripts/docker.sh --multiarch --push

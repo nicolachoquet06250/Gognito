@@ -88,3 +88,7 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 81 | [P4-L4-F02 — GetCredentialsForIdentity simulé](phase-4-extensions/lot-4-identity-pools-simules/F02-credentials-temporaires.md) | Basse | P4 / L4 | 3/3 | Terminé |
 | 82 | [P4-L4-F03 — Rôles simulés par groupe et claim](phase-4-extensions/lot-4-identity-pools-simules/F03-roles-simules.md) | Basse | P4 / L4 | 2/2 | Terminé |
 | 83 | [P4-L5-F03 — Choix et préférences de facteurs modernes](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) | Basse | P4 / L5 | 3/3 | Terminé |
+| 84 | [P6-L1-F01 — Binaires multi-plateformes reproductibles](phase-6-release-1-0/lot-1-packaging/F01-binaires-multiplateformes.md) | Haute | P6 / L1 | 4/4 | Terminé |
+| 85 | [P6-L1-F02 — CHANGELOG et notes de release](phase-6-release-1-0/lot-1-packaging/F02-changelog-notes.md) | Haute | P6 / L1 | 2/2 | Terminé |
+| 86 | [P6-L2-F01 — Workflow de release et image GHCR](phase-6-release-1-0/lot-2-publication/F01-workflow-release.md) | Haute | P6 / L2 | 1/3 | En cours |
+| 87 | [P6-L3-F01 — Durcissement release et docs d'installation](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) | Moyenne | P6 / L3 | 4/4 | Terminé |
