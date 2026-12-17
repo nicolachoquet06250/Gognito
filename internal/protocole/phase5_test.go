@@ -122,3 +122,22 @@ func TestPagesHebergeesSansConsole(t *testing.T) {
 		t.Fatalf("repli HTML serveur attendu sans console : %d %s", reponse.StatusCode, corps)
 	}
 }
+
+// Phase 6 (release) : en-têtes de sécurité sur toutes les réponses.
+func TestEnTetesSecurite(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	reponse, err := http.Get(env.serveur.URL + "/healthz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reponse.Body.Close()
+	for entete, attendu := range map[string]string{
+		"X-Content-Type-Options": "nosniff",
+		"X-Frame-Options":        "DENY",
+		"Referrer-Policy":        "no-referrer",
+	} {
+		if reponse.Header.Get(entete) != attendu {
+			t.Fatalf("%s = %q, attendu %q", entete, reponse.Header.Get(entete), attendu)
+		}
+	}
+}

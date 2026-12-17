@@ -10,6 +10,17 @@ exposer, ne pas utiliser en production (voir
 
 ## État du projet
 
+**Phase 6 — Release 1.0 et packaging** (1.0.0) : binaires
+multi-plateformes reproductibles (`bash scripts/release.sh` :
+linux/amd64+arm64, darwin/amd64+arm64, windows/amd64, archives avec
+README/LICENSE/CHANGELOG/seed, checksums SHA256, SBOM CycloneDX),
+[CHANGELOG](CHANGELOG.md), [notes de release](docs/release-1.0.0.md),
+workflow de publication prêt à copier dans `ci/release.yml`
+(tag `v*` → artefacts, release GitHub, image GHCR multi-arch),
+durcissement (en-têtes de sécurité, `-version`), [SECURITY.md](SECURITY.md)
+et [CONTRIBUTING.md](CONTRIBUTING.md). La publication (copie du
+workflow, tag `v1.0.0`) reste le geste de Nicolas.
+
 **Phase 5 — Consolidation** (0.6.0) : fermeture des tâches restantes
 des phases 0-4 — Vue Router et recherche globale Ctrl+K dans l'IHM,
 filtre par groupe, lien fiche utilisateur → codes, tests IHM
@@ -65,9 +76,22 @@ Provisioning d'exemple : `bash examples/provisioning.sh` (AWS CLI
 `--endpoint-url` si installée, sinon curl). Guide :
 [docs/guide-administration.md](docs/guide-administration.md).
 
+## Installation
+
+**Binaire de release** (le plus simple) : téléchargez l'archive de
+votre plateforme depuis la release GitHub, vérifiez
+`sha256sum -c checksums.txt`, décompressez, lancez `./gognito`
+(`gognito.exe` sous Windows). Aucune dépendance.
+
+**Docker** : `docker run --rm -p 9229:9229 ghcr.io/nicolachoquet06250/gognito:1.0.0`
+(image publiée à la release ; en attendant, compose ci-dessous).
+
+**Depuis les sources** : Go 1.26+ et Node 24, puis
+`bash scripts/build.sh` (front Vue 3 + binaire dans `bin/`).
+
 ## Démarrage rapide
 
-Avec Docker (recommandé) :
+Avec Docker Compose (build local + Mailpit) :
 
 ```bash
 docker compose -f compose.exemple.yml up --build
@@ -146,8 +170,8 @@ l'IHM « Codes locaux » ; en option par email local (Mailpit) et via
 
 - [`docs/`](docs/README.md) — 14 specs fonctionnelles (SPEC-00 à
   SPEC-13) et 13 ADR avec diagrammes Mermaid.
-- [`planification/`](planification/README.md) — phases 0 à 5 (consolidation), 24 lots,
-  83 fonctionnalités, 311 tâches ; [kanban](planification/KANBAN.md).
+- [`planification/`](planification/README.md) — phases 0 à 6 (release 1.0), 27 lots,
+  87 fonctionnalités, 324 tâches ; [kanban](planification/KANBAN.md).
 - [`web/`](web/README.md) — IHM Vue 3 + TypeScript + Vite, embarquée
   dans le binaire via `go:embed`.
 
@@ -159,6 +183,7 @@ bash scripts/dev.sh     # Go + Vite en rechargement à chaud
 bash scripts/test.sh    # go vet + tests Go, typecheck + tests IHM, liens docs
 bash scripts/docker.sh  # image Docker multi-étapes (scratch), --multiarch buildx
 bash scripts/test-docker.sh  # tests conteneur + budget taille (40 Mio)
+bash scripts/release.sh # artefacts multi-plateformes + checksums + SBOM -> dist/
 python3 scripts/kanban.py demarrer|terminer|rouvrir <ID de tâche>
 ```
 

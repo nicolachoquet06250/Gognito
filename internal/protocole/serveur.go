@@ -144,6 +144,12 @@ func (s *Serveur) avecCORS(suivant http.Handler) http.Handler {
 		w.Header().Set("Access-Control-Allow-Origin", origine)
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Amz-Target, Authorization, X-Amz-Date, X-Amz-Security-Token")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+		// Durcissement release : pages hébergées, console et API.
+		// Pas de CSP stricte : l'IHM Vue et les pages hébergées
+		// injectent des données en <script> inline.
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Referrer-Policy", "no-referrer")
 		suivant.ServeHTTP(w, r)
 	})
 }

@@ -7,7 +7,7 @@
 
 ## Synthèse
 
-**5 phases · 24 lots · 83 fonctionnalités · 311 tâches**
+**7 phases (0 à 6) · 27 lots · 87 fonctionnalités · 324 tâches**
 
 | Phase | Lots | Fonctionnalités | Tâches | Objectif |
 |---|---|---|---|---|
@@ -16,7 +16,8 @@
 | [2 — Administration complète](phase-2-administration-complete/README.md) | 6 | 19 | 67 | Admin* complet, SRP, NEW_PASSWORD_REQUIRED et IHM complète : provisionner et administrer tout localement, par script comme par IHM. |
 | [3 — Fidélité étendue](phase-3-fidelite-etendue/README.md) | 4 | 14 | 48 | Attributs, appareils, import, tags et robustesse : plus de trou sur le User Pools cœur. |
 | [4 — Extensions](phase-4-extensions/README.md) | 5 | 15 | 45 | À décider après la phase 2 : Hosted UI/OIDC, fédération simulée, triggers webhooks, Identity Pools, passwordless et WebAuthn. |
-| [5 — Consolidation](phase-5-consolidation/README.md) | 4 | — | — | Fermer les 22 tâches restantes des phases 0-4 (regroupement, aucune tâche nouvelle : totaux inchangés). |
+| [5 — Consolidation](phase-5-consolidation/README.md) | 4 | — | — | Fermer les 22 tâches restantes des phases 0-4 (regroupement, aucune tâche nouvelle). |
+| [6 — Release 1.0 et packaging](phase-6-release-1-0/README.md) | 3 | 4 | 13 | Binaires multi-plateformes reproductibles, checksums/SBOM, workflow de release prêt à copier, durcissement et docs d'installation ; publication par Nicolas. |
 
 Priorités des fonctionnalités : Critique 29 · Haute 21 · Moyenne 23 · Basse 10.
 Priorités des tâches : Critique 126 · Haute 82 · Moyenne 74 · Basse 29.

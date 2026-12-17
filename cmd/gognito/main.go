@@ -36,10 +36,23 @@ func run() error {
 		return err
 	}
 	healthcheck := flag.Bool("healthcheck", false, "vérifie GET /healthz local et sort (HEALTHCHECK Docker)")
+	afficherVersion := flag.Bool("version", false, "affiche la version et sort")
 	port := flag.Int("port", cfg.Port, "port d'écoute (ou COGNITO_LOCAL_PORT)")
 	seedChemin := flag.String("seed", cfg.Seed, "fichier seed YAML (ou COGNITO_LOCAL_SEED)")
 	dbChemin := flag.String("db", cfg.DB, "base SQLite, :memory: pour éphémère (ou COGNITO_LOCAL_DB)")
+	flag.Usage = func() {
+		fmt.Fprintf(flag.CommandLine.Output(),
+			"Gognito %s — clone local de Cognito (développement uniquement)\n\n"+
+				"Usage : gognito [-port 9229] [-seed fichier.yaml] [-db gognito.db|:memory:]\n"+
+				"Configuration par variables COGNITO_LOCAL_* (voir README).\n\nOptions :\n",
+			protocole.Version)
+		flag.PrintDefaults()
+	}
 	flag.Parse()
+	if *afficherVersion {
+		fmt.Println("gognito", protocole.Version)
+		return nil
+	}
 	cfg.Port, cfg.Seed, cfg.DB = *port, *seedChemin, *dbChemin
 	if *healthcheck {
 		reponse, err := http.Get(fmt.Sprintf("http://127.0.0.1:%d/healthz", cfg.Port))
