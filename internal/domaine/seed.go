@@ -15,16 +15,29 @@ type Seed struct {
 	Pools []SeedPool `yaml:"pools"`
 }
 type SeedPool struct {
-	ID                 string       `yaml:"id"`
-	Name               string       `yaml:"name"`
-	Region             string       `yaml:"region"`
-	MFA                string       `yaml:"mfa"`
-	PasswordPolicy     *SeedPolicy  `yaml:"passwordPolicy"`
-	RequiredAttributes []string     `yaml:"requiredAttributes"`
-	PreventEnumeration bool         `yaml:"preventEnumeration"`
-	Clients            []SeedClient `yaml:"clients"`
-	Groups             []SeedGroup  `yaml:"groups"`
-	Users              []SeedUser   `yaml:"users"`
+	ID                 string            `yaml:"id"`
+	Name               string            `yaml:"name"`
+	Region             string            `yaml:"region"`
+	MFA                string            `yaml:"mfa"`
+	PasswordPolicy     *SeedPolicy       `yaml:"passwordPolicy"`
+	RequiredAttributes []string          `yaml:"requiredAttributes"`
+	PreventEnumeration bool              `yaml:"preventEnumeration"`
+	AliasAttributes    []string          `yaml:"aliasAttributes"`
+	CustomAttributes   []SeedCustomAttr  `yaml:"customAttributes"`
+	Tags               map[string]string `yaml:"tags"`
+	DeviceTracking     bool              `yaml:"deviceTracking"`
+	DeviceChallenge    bool              `yaml:"deviceChallenge"`
+	SmsMFA             bool              `yaml:"smsMfa"`
+	Clients            []SeedClient      `yaml:"clients"`
+	Groups             []SeedGroup       `yaml:"groups"`
+	Users              []SeedUser        `yaml:"users"`
+}
+type SeedCustomAttr struct {
+	Name      string `yaml:"name"`
+	DataType  string `yaml:"dataType"`
+	Mutable   *bool  `yaml:"mutable"`
+	MinLength int    `yaml:"minLength"`
+	MaxLength int    `yaml:"maxLength"`
 }
 type SeedPolicy struct {
 	MinimumLength    int  `yaml:"minimumLength"`
@@ -71,6 +84,8 @@ type SeedUser struct {
 	Enabled    *bool             `yaml:"enabled"`
 	TOTP       bool              `yaml:"totp"`
 	TOTPSecret string            `yaml:"totpSecret"`
+	Phone      string            `yaml:"phone"`
+	SMS        bool              `yaml:"sms"`
 }
 
 func ChargerSeed(chemin string) (*Seed, error) {
@@ -153,7 +168,19 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 		if pool == nil {
 			pool = &Pool{ID: poolID, Name: sp.Name, Region: region, MFA: mfa,
 				PasswordPolicy: politique, RequiredAttributes: sp.RequiredAttributes,
-				PreventEnumeration: sp.PreventEnumeration, CreatedAt: s.Horloge.Maintenant()}
+				PreventEnumeration: sp.PreventEnumeration,
+				AliasAttributes:    sp.AliasAttributes, Tags: sp.Tags,
+				DeviceTracking: sp.DeviceTracking, DeviceChallenge: sp.DeviceChallenge,
+				SmsMFAEnabled: sp.SmsMFA, CreatedAt: s.Horloge.Maintenant()}
+			for _, ca := range sp.CustomAttributes {
+				mutable := true
+				if ca.Mutable != nil {
+					mutable = *ca.Mutable
+				}
+				pool.CustomAttributes = append(pool.CustomAttributes, SchemaAttribut{
+					Name: strings.TrimPrefix(ca.Name, "custom:"), DataType: ca.DataType,
+					Mutable: mutable, MinLength: ca.MinLength, MaxLength: ca.MaxLength})
+			}
 			if err := s.Stockage.PutPool(pool); err != nil {
 				return nil, err
 			}
@@ -270,6 +297,10 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 			if su.Name != "" {
 				attributs["name"] = su.Name
 			}
+			if su.Phone != "" {
+				attributs["phone_number"] = su.Phone
+				attributs["phone_number_verified"] = "true"
+			}
 			attributs["sub"] = sub
 			confirme := true
 			if su.Confirmed != nil {
@@ -311,6 +342,10 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 				u.TOTPVerified = true
 				u.TOTPEnabled = true
 				u.TOTPPreferred = true
+			}
+			if su.SMS {
+				u.SMSEnabled = true
+				u.SMSPreferred = !u.TOTPEnabled
 			}
 			if err := s.Stockage.PutUtilisateur(u); err != nil {
 				return nil, err

@@ -12,9 +12,9 @@ Schéma d'attributs extensible par pool.
 
 ## Tâches
 
-- [ ] P3-L1-F02-T1 (Moyenne) — AddCustomAttributes : types, mutabilité, contraintes de longueur
-- [ ] P3-L1-F02-T2 (Moyenne) — Attributs custom:* à l'inscription, dans GetUser et les claims
-- [ ] P3-L1-F02-T3 (Moyenne) — Tests schéma, valeurs invalides, attribut non déclaré refusé
+- [x] P3-L1-F02-T1 (Moyenne) — AddCustomAttributes : types, mutabilité, contraintes de longueur
+- [x] P3-L1-F02-T2 (Moyenne) — Attributs custom:* à l'inscription, dans GetUser et les claims
+- [x] P3-L1-F02-T3 (Moyenne) — Tests schéma, valeurs invalides, attribut non déclaré refusé
 
 ## Critère de fin
 

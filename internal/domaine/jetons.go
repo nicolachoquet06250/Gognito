@@ -123,7 +123,7 @@ func (s *Service) EmettreJetons(u *Utilisateur, client *Client, avecRefresh bool
 		"sub": u.Sub, "client_id": client.ID, "iss": iss,
 		"exp": maintenant.Add(time.Duration(accessTTL) * time.Minute).Unix(),
 		"iat": maintenant.Unix(), "auth_time": maintenant.Unix(),
-		"token_use": "access", "scope": "aws.cognito.signin.user.admin",
+		"token_use": "access", "scope": scopeAccess(client),
 		"username": u.Username, "jti": jti, "version": 2,
 	}
 	if len(u.Groups) > 0 {
@@ -224,4 +224,16 @@ func (s *Service) validerJWT(token, usage string) (map[string]any, error) {
 		return nil, ErrNotAuthorized("Access Token has expired")
 	}
 	return claims, nil
+}
+
+// scopeAccess : scope admin par défaut + scopes OAuth du client
+// (resource servers phase 3, ex. https://api.exemple.fr/lire).
+func scopeAccess(client *Client) string {
+	scopes := []string{"aws.cognito.signin.user.admin"}
+	for _, scope := range client.AllowedOAuthScopes {
+		if scope != "" && scope != scopes[0] {
+			scopes = append(scopes, scope)
+		}
+	}
+	return strings.Join(scopes, " ")
 }

@@ -109,7 +109,14 @@ func (s *Service) VerifierSecretHash(client *Client, username, fourni string) er
 }
 
 func (s *Service) utilisateur(poolID, username string) (*Utilisateur, error) {
-	u, err := s.Stockage.GetUtilisateur(poolID, NormaliserUsername(username))
+	pool, err := s.Stockage.GetPool(poolID)
+	if err != nil {
+		return nil, err
+	}
+	if pool == nil {
+		return nil, ErrUserNotFound()
+	}
+	u, err := s.resoudreIdentifiant(pool, username)
 	if err != nil {
 		return nil, err
 	}
@@ -129,7 +136,7 @@ func (s *Service) EmettreCode(u *Utilisateur, typ string) (map[string]any, error
 	n := (uint32(brut[0])<<24 | uint32(brut[1])<<16 | uint32(brut[2])<<8 | uint32(brut[3])) % 1_000_000
 	code := fmt.Sprintf("%06d", n)
 	ttl := s.CodeConfirmationTTL
-	if typ == "reset" {
+	if typ == "reset" || typ == "sms" || strings.HasPrefix(typ, "verify:") {
 		ttl = s.CodeResetTTL
 	}
 	maintenant := s.Horloge.Maintenant()
@@ -139,7 +146,11 @@ func (s *Service) EmettreCode(u *Utilisateur, typ string) (map[string]any, error
 	if err := s.Stockage.PutCode(enreg); err != nil {
 		return nil, err
 	}
-	destination := u.Attributes["email"]
+	attribut, medium := "email", "EMAIL"
+	if typ == "sms" || typ == "verify:phone_number" {
+		attribut, medium = "phone_number", "SMS"
+	}
+	destination := u.Attributes[attribut]
 	if destination == "" {
 		destination = u.Username
 	}
@@ -148,7 +159,7 @@ func (s *Service) EmettreCode(u *Utilisateur, typ string) (map[string]any, error
 			Code: code, Destination: destination, ExpiresAt: enreg.ExpiresAt})
 	}
 	return map[string]any{
-		"Destination": destination, "DeliveryMedium": "EMAIL", "AttributeName": "email",
+		"Destination": destination, "DeliveryMedium": medium, "AttributeName": attribut,
 	}, nil
 }
 
@@ -207,11 +218,21 @@ func (s *Service) SignUp(clientID, secretHash, username, motDePasse string, attr
 			return nil, ErrInvalidParam("Missing required attribute: " + requis)
 		}
 	}
-	existant, err := s.Stockage.GetUtilisateur(pool.ID, username)
+	if err := ValiderAttributs(pool, attributs, nil); err != nil {
+		return nil, err
+	}
+	existant, err := s.resoudreIdentifiant(pool, username)
 	if err != nil {
 		return nil, err
 	}
 	if existant != nil {
+		if preventEnumeration(client, pool) {
+			// Réponse indistinguable d'une inscription réussie, aucun
+			// code émis et aucun compte modifié (phase 3).
+			fauxSub, _ := s.uuid()
+			return &Inscription{Sub: fauxSub, Confirmed: false, Livraison: map[string]any{
+				"Destination": username, "DeliveryMedium": "EMAIL", "AttributeName": "email"}}, nil
+		}
 		return nil, Err("UsernameExistsException", "User already exists")
 	}
 	sub, err := s.uuid()
@@ -307,12 +328,12 @@ func (s *Service) ForgotPassword(clientID, secretHash, username string) (map[str
 	if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
 		return nil, err
 	}
-	u, err := s.Stockage.GetUtilisateur(pool.ID, username)
+	u, err := s.resoudreIdentifiant(pool, username)
 	if err != nil {
 		return nil, err
 	}
 	if u == nil {
-		if pool.PreventEnumeration {
+		if preventEnumeration(client, pool) {
 			// Réponse indistinguable, aucun code émis.
 			return map[string]any{"Destination": username, "DeliveryMedium": "EMAIL", "AttributeName": "email"}, nil
 		}
@@ -445,10 +466,12 @@ func (s *Service) RevokeToken(clientID, secretHash, refresh string) error {
 // --- Authentification ---
 
 type ResultatAuth struct {
-	Jetons     *Jetons
-	Challenge  string
-	Session    string
-	Parametres map[string]string
+	Jetons         *Jetons
+	Challenge      string
+	Session        string
+	Parametres     map[string]string
+	DeviceKey      string
+	DeviceGroupKey string
 }
 
 func fluxAutorise(client *Client, flux string) bool {
@@ -503,12 +526,12 @@ func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, p
 				return nil, err
 			}
 		}
-		u, err := s.Stockage.GetUtilisateur(pool.ID, username)
+		u, err := s.resoudreIdentifiant(pool, username)
 		if err != nil {
 			return nil, err
 		}
 		if u == nil {
-			if pool.PreventEnumeration {
+			if preventEnumeration(client, pool) {
 				return nil, ErrNotAuthorized("Incorrect username or password.")
 			}
 			return nil, ErrUserNotFound()
@@ -538,7 +561,7 @@ func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, p
 		if u.Status == "RESET_REQUIRED" {
 			return nil, Err("PasswordResetRequiredException", "Password reset required for the user")
 		}
-		return s.apresMotDePasse(u, client, pool)
+		return s.apresMotDePasse(u, client, pool, params["DEVICE_KEY"])
 	case "USER_SRP_AUTH":
 		if !fluxAutorise(client, "ALLOW_USER_SRP_AUTH") {
 			return nil, ErrInvalidParam("USER_SRP_AUTH flow not enabled for this client")
@@ -549,12 +572,12 @@ func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, p
 				return nil, err
 			}
 		}
-		u, err := s.Stockage.GetUtilisateur(pool.ID, username)
+		u, err := s.resoudreIdentifiant(pool, username)
 		if err != nil {
 			return nil, err
 		}
 		if u == nil {
-			if pool.PreventEnumeration {
+			if preventEnumeration(client, pool) {
 				return nil, ErrNotAuthorized("Incorrect username or password.")
 			}
 			return nil, ErrUserNotFound()
@@ -593,7 +616,14 @@ func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, p
 				return nil, err
 			}
 		}
-		jetons, err := s.EmettreJetons(u, client, false)
+		avecRefresh := false
+		if client.RefreshTokenRotation {
+			// Rotation : l'ancien refresh est révoqué, un nouveau est émis.
+			enreg.Revoked = true
+			_ = s.Stockage.PutRefresh(enreg)
+			avecRefresh = true
+		}
+		jetons, err := s.EmettreJetons(u, client, avecRefresh)
 		if err != nil {
 			return nil, err
 		}
@@ -615,7 +645,9 @@ func (s *Service) VerifierSecretHashRefresh(client *Client, u *Utilisateur, four
 	return s.VerifierSecretHash(client, u.Sub, fourni)
 }
 
-func (s *Service) apresMotDePasse(u *Utilisateur, client *Client, pool *Pool) (*ResultatAuth, error) {
+// apresMotDePasse enchaîne NEW_PASSWORD_REQUIRED, MFA_SETUP, facteurs
+// MFA (TOTP/SMS, choix SELECT_MFA_TYPE) et appareils de confiance.
+func (s *Service) apresMotDePasse(u *Utilisateur, client *Client, pool *Pool, deviceKey string) (*ResultatAuth, error) {
 	if u.Status == "FORCE_CHANGE_PASSWORD" {
 		if !u.TemporaryPasswordExpiresAt.IsZero() && s.Horloge.Maintenant().After(u.TemporaryPasswordExpiresAt) {
 			return nil, ErrNotAuthorized("Temporary password has expired and must be reset by an administrator.")
@@ -624,21 +656,79 @@ func (s *Service) apresMotDePasse(u *Utilisateur, client *Client, pool *Pool) (*
 		return &ResultatAuth{Challenge: "NEW_PASSWORD_REQUIRED", Session: session,
 			Parametres: map[string]string{"USER_ID_FOR_SRP": u.Username, "requiredAttributes": "[]"}}, err
 	}
-	if pool.MFA == "ON" && !u.TOTPVerified {
+	// Appareil connu : challenge SRP d'appareil si le pool l'exige,
+	// sinon contournement MFA si l'appareil est remembered.
+	if deviceKey != "" && pool.DeviceTracking {
+		appareil, err := s.appareil(u.Sub, deviceKey)
+		if err != nil {
+			return nil, err
+		}
+		if appareil == nil {
+			return nil, ErrInvalidParam("Invalid device key")
+		}
+		if pool.DeviceChallenge && appareil.VerifierEnc != "" {
+			return s.demarrerSRPAppareil(u, client, appareil)
+		}
+		if appareil.Status == "remembered" {
+			appareil.LastAuthenticated = s.Horloge.Maintenant()
+			_ = s.putObjet(kindAppareil, u.Sub+"|"+deviceKey, u.PoolID, appareil)
+			return s.emettreApresAuth(u, client, pool, deviceKey)
+		}
+	}
+	totpActif := u.TOTPVerified && pool.MFA != "OFF" && (u.TOTPEnabled || pool.MFA == "ON")
+	smsActif := u.SMSEnabled && u.Attributes["phone_number"] != "" && pool.MFA != "OFF"
+	if pool.MFA == "ON" && !totpActif && !smsActif {
 		session, err := s.creerSession(u, client, "MFA_SETUP")
 		return &ResultatAuth{Challenge: "MFA_SETUP", Session: session}, err
 	}
-	if u.TOTPVerified && pool.MFA != "OFF" && (u.TOTPEnabled || pool.MFA == "ON") {
+	if totpActif && smsActif && !u.TOTPPreferred && !u.SMSPreferred {
+		session, err := s.creerSession(u, client, "SELECT_MFA_TYPE")
+		return &ResultatAuth{Challenge: "SELECT_MFA_TYPE", Session: session,
+			Parametres: map[string]string{
+				"MFAS_CAN_CHOOSE": `["SMS_MFA","SOFTWARE_TOKEN_MFA"]`,
+				"USER_ID_FOR_SRP": u.Username}}, err
+	}
+	if smsActif && (u.SMSPreferred || !totpActif) {
+		return s.challengeSMS(u, client)
+	}
+	if totpActif {
 		session, err := s.creerSession(u, client, "SOFTWARE_TOKEN_MFA")
 		return &ResultatAuth{Challenge: "SOFTWARE_TOKEN_MFA", Session: session}, err
 	}
+	return s.emettreApresAuth(u, client, pool, deviceKey)
+}
+
+func (s *Service) challengeSMS(u *Utilisateur, client *Client) (*ResultatAuth, error) {
+	if _, err := s.EmettreCode(u, "sms"); err != nil {
+		return nil, err
+	}
+	session, err := s.creerSession(u, client, "SMS_MFA")
+	if err != nil {
+		return nil, err
+	}
+	return &ResultatAuth{Challenge: "SMS_MFA", Session: session,
+		Parametres: map[string]string{
+			"CODE_DELIVERY_DELIVERY_MEDIUM": "SMS",
+			"CODE_DELIVERY_DESTINATION":     u.Attributes["phone_number"],
+			"USER_ID_FOR_SRP":               u.Username}}, nil
+}
+
+// emettreApresAuth émet les jetons et, si le suivi d'appareil est actif
+// sans appareil connu, enregistre un nouvel appareil à confirmer.
+func (s *Service) emettreApresAuth(u *Utilisateur, client *Client, pool *Pool, deviceKey string) (*ResultatAuth, error) {
 	u.LastLoginAt = s.Horloge.Maintenant()
 	_ = s.Stockage.PutUtilisateur(u)
 	jetons, err := s.EmettreJetons(u, client, true)
 	if err != nil {
 		return nil, err
 	}
-	return &ResultatAuth{Jetons: jetons}, nil
+	res := &ResultatAuth{Jetons: jetons}
+	if pool.DeviceTracking && deviceKey == "" {
+		if dk, gk, err := s.enregistrerAppareil(u); err == nil {
+			res.DeviceKey, res.DeviceGroupKey = dk, gk
+		}
+	}
+	return res, nil
 }
 
 func (s *Service) creerSession(u *Utilisateur, client *Client, challenge string) (string, error) {
@@ -734,7 +824,7 @@ func (s *Service) respondToAuthChallenge(clientID, challenge, session string, re
 		u.FailedLogins = 0
 		u.LockedUntil = time.Time{}
 		_ = s.Stockage.PutUtilisateur(u)
-		return s.apresMotDePasse(u, client, pool)
+		return s.apresMotDePasse(u, client, pool, reponses["DEVICE_KEY"])
 	case "NEW_PASSWORD_REQUIRED":
 		nouveau := reponses["NEW_PASSWORD"]
 		if nouveau == "" {
@@ -753,7 +843,61 @@ func (s *Service) respondToAuthChallenge(clientID, challenge, session string, re
 			return nil, err
 		}
 		_ = s.Stockage.DeleteSession(sess.Hash)
-		return s.apresMotDePasse(u, client, pool)
+		return s.apresMotDePasse(u, client, pool, reponses["DEVICE_KEY"])
+	case "SELECT_MFA_TYPE":
+		choix := reponses["ANSWER"]
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		switch choix {
+		case "SMS_MFA":
+			if !u.SMSEnabled {
+				return nil, ErrInvalidParam("SMS MFA is not enabled for this user")
+			}
+			return s.challengeSMS(u, client)
+		case "SOFTWARE_TOKEN_MFA":
+			if !u.TOTPVerified {
+				return nil, ErrInvalidParam("Software token MFA is not enabled for this user")
+			}
+			session, err := s.creerSession(u, client, "SOFTWARE_TOKEN_MFA")
+			return &ResultatAuth{Challenge: "SOFTWARE_TOKEN_MFA", Session: session}, err
+		default:
+			return nil, ErrInvalidParam("Invalid ANSWER for SELECT_MFA_TYPE: " + choix)
+		}
+	case "SMS_MFA":
+		if err := s.VerifierCode(u, "sms", reponses["SMS_MFA_CODE"]); err != nil {
+			sess.Attempts++
+			if sess.Attempts >= s.MaxTentativesCode {
+				_ = s.Stockage.DeleteSession(sess.Hash)
+				return nil, ErrLimitExceeded()
+			}
+			_ = s.Stockage.PutSession(sess)
+			return nil, err
+		}
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		return s.emettreApresAuth(u, client, pool, reponses["DEVICE_KEY"])
+	case "DEVICE_SRP_AUTH":
+		return s.repondreSRPAppareil(sess, u, client, reponses)
+	case "DEVICE_PASSWORD_VERIFIER":
+		if err := s.verifierPreuveSRPAppareil(sess, u, reponses); err != nil {
+			sess.Attempts++
+			if sess.Attempts >= s.MaxTentativesCode {
+				_ = s.Stockage.DeleteSession(sess.Hash)
+				return nil, ErrLimitExceeded()
+			}
+			_ = s.Stockage.PutSession(sess)
+			return nil, err
+		}
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		if appareil, err := s.appareil(u.Sub, sess.DeviceKey); err == nil && appareil != nil {
+			appareil.LastAuthenticated = s.Horloge.Maintenant()
+			_ = s.putObjet(kindAppareil, u.Sub+"|"+sess.DeviceKey, u.PoolID, appareil)
+			if appareil.Status == "remembered" {
+				return s.emettreApresAuth(u, client, pool, sess.DeviceKey)
+			}
+		}
+		// Appareil prouvé mais non remembered : MFA toujours exigé.
+		poolSansChallenge := *pool
+		poolSansChallenge.DeviceChallenge = false
+		return s.apresMotDePasse(u, client, &poolSansChallenge, "")
 	case "SOFTWARE_TOKEN_MFA":
 		if !u.TOTPVerified || u.TOTPSecretEnc == "" {
 			return nil, ErrInvalidParam("User does not have a software token")
@@ -772,13 +916,7 @@ func (s *Service) respondToAuthChallenge(clientID, challenge, session string, re
 			return nil, ErrCodeMismatch()
 		}
 		_ = s.Stockage.DeleteSession(sess.Hash)
-		u.LastLoginAt = s.Horloge.Maintenant()
-		_ = s.Stockage.PutUtilisateur(u)
-		jetons, err := s.EmettreJetons(u, client, true)
-		if err != nil {
-			return nil, err
-		}
-		return &ResultatAuth{Jetons: jetons}, nil
+		return s.emettreApresAuth(u, client, pool, reponses["DEVICE_KEY"])
 	case "MFA_SETUP":
 		// Après Associate+Verify par session, Respond termine le parcours.
 		if !u.TOTPVerified {
@@ -787,13 +925,8 @@ func (s *Service) respondToAuthChallenge(clientID, challenge, session string, re
 		_ = s.Stockage.DeleteSession(sess.Hash)
 		_ = pool
 		u.TOTPEnabled = true
-		u.LastLoginAt = s.Horloge.Maintenant()
 		_ = s.Stockage.PutUtilisateur(u)
-		jetons, err := s.EmettreJetons(u, client, true)
-		if err != nil {
-			return nil, err
-		}
-		return &ResultatAuth{Jetons: jetons}, nil
+		return s.emettreApresAuth(u, client, pool, reponses["DEVICE_KEY"])
 	default:
 		return nil, ErrInvalidParam("Unsupported challenge: " + challenge)
 	}
@@ -900,24 +1033,15 @@ func (s *Service) VerifySoftwareToken(accessToken, session, code string) (string
 }
 
 func (s *Service) SetUserMFAPreference(accessToken string, enabled, preferred bool) error {
-	u, _, err := s.ValiderAccessToken(accessToken)
-	if err != nil {
-		return err
-	}
-	pool, err := s.Stockage.GetPool(u.PoolID)
-	if err != nil || pool == nil {
-		return ErrUserNotFound()
-	}
-	if enabled && !u.TOTPVerified {
-		return ErrInvalidParam("Software token MFA is not verified for this user")
-	}
-	if !enabled && pool.MFA == "ON" {
-		return ErrInvalidParam("Cannot disable MFA when the user pool requires it (MFA ON)")
-	}
-	u.TOTPEnabled = enabled
-	u.TOTPPreferred = enabled && preferred
-	u.UpdatedAt = s.Horloge.Maintenant()
-	return s.Stockage.PutUtilisateur(u)
+	return s.SetUserMFAPreferenceComplet(accessToken, ReglagesMFA{
+		HasTOTP: true, TOTPEnabled: enabled, TOTPPreferred: preferred})
+}
+
+// GetTokensFromRefreshToken : variante moderne du renouvellement, avec
+// rotation si le client l'active.
+func (s *Service) GetTokensFromRefreshToken(clientID, refresh, secretHash string) (*ResultatAuth, error) {
+	return s.InitiateAuth(clientID, "REFRESH_TOKEN_AUTH", map[string]string{
+		"REFRESH_TOKEN": refresh, "SECRET_HASH": secretHash})
 }
 
 // GroupesTries retourne les groupes de l'utilisateur triés par précédence.

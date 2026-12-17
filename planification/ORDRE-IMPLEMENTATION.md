@@ -59,20 +59,20 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 52 | [P2-L5-F03 — IHM : seed exportable et réglages locaux](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) | Moyenne | P2 / L5 | 3/3 | Terminé |
 | 53 | [P2-L5-F04 — IHM : aide contextuelle et anglais](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) | Moyenne | P2 / L5 | 2/3 | En cours |
 | 54 | [P2-L6-F03 — Matrice SPEC-11 et documentation phase 2](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) | Moyenne | P2 / L6 | 2/2 | Terminé |
-| 55 | [P3-L1-F01 — UpdateUserAttributes et vérification d'attribut](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) | Haute | P3 / L1 | 0/4 | À faire |
-| 56 | [P3-L4-F01 — Limites de débit et erreurs restantes](phase-3-fidelite-etendue/lot-4-robustesse/F01-limites-debit-erreurs.md) | Haute | P3 / L4 | 0/3 | À faire |
-| 57 | [P3-L1-F02 — AddCustomAttributes et attributs custom:*](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F02-attributs-personnalises.md) | Moyenne | P3 / L1 | 0/3 | À faire |
-| 58 | [P3-L1-F03 — Alias de connexion et prévention d'énumération](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F03-alias-enumeration.md) | Moyenne | P3 / L1 | 0/3 | À faire |
-| 59 | [P3-L2-F01 — SMS MFA simulé et choix du facteur](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F01-sms-mfa-simule.md) | Moyenne | P3 / L2 | 0/4 | À faire |
-| 60 | [P3-L2-F02 — GetTokensFromRefreshToken et rotation du refresh](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F02-refresh-rotation.md) | Moyenne | P3 / L2 | 0/3 | À faire |
-| 61 | [P3-L2-F03 — Appareils de confiance](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F03-appareils.md) | Moyenne | P3 / L2 | 0/4 | À faire |
-| 62 | [P3-L3-F01 — Import d'utilisateurs CSV](phase-3-fidelite-etendue/lot-3-admin-etendu/F01-import-csv.md) | Moyenne | P3 / L3 | 0/5 | À faire |
-| 63 | [P3-L3-F03 — Domaines, resource servers, identity providers simulés](phase-3-fidelite-etendue/lot-3-admin-etendu/F03-domaines-resource-servers.md) | Moyenne | P3 / L3 | 0/4 | À faire |
-| 64 | [P3-L4-F02 — Pagination, filtres et messages d'erreur exhaustifs](phase-3-fidelite-etendue/lot-4-robustesse/F02-pagination-filtres-messages.md) | Moyenne | P3 / L4 | 0/3 | À faire |
-| 65 | [P3-L4-F03 — Charge locale et fuzz du protocole](phase-3-fidelite-etendue/lot-4-robustesse/F03-charge-fuzz.md) | Moyenne | P3 / L4 | 0/3 | À faire |
-| 66 | [P3-L4-F04 — IHM : écrans de la fidélité étendue](phase-3-fidelite-etendue/lot-4-robustesse/F04-ihm-phase-3.md) | Moyenne | P3 / L4 | 0/3 | À faire |
-| 67 | [P3-L3-F02 — Tags de ressources](phase-3-fidelite-etendue/lot-3-admin-etendu/F02-tags.md) | Basse | P3 / L3 | 0/3 | À faire |
-| 68 | [P3-L3-F04 — AdminDeleteUserAttributes et appareils admin](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) | Basse | P3 / L3 | 0/3 | À faire |
+| 55 | [P3-L1-F01 — UpdateUserAttributes et vérification d'attribut](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) | Haute | P3 / L1 | 4/4 | Terminé |
+| 56 | [P3-L4-F01 — Limites de débit et erreurs restantes](phase-3-fidelite-etendue/lot-4-robustesse/F01-limites-debit-erreurs.md) | Haute | P3 / L4 | 3/3 | Terminé |
+| 57 | [P3-L1-F02 — AddCustomAttributes et attributs custom:*](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F02-attributs-personnalises.md) | Moyenne | P3 / L1 | 3/3 | Terminé |
+| 58 | [P3-L1-F03 — Alias de connexion et prévention d'énumération](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F03-alias-enumeration.md) | Moyenne | P3 / L1 | 3/3 | Terminé |
+| 59 | [P3-L2-F01 — SMS MFA simulé et choix du facteur](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F01-sms-mfa-simule.md) | Moyenne | P3 / L2 | 4/4 | Terminé |
+| 60 | [P3-L2-F02 — GetTokensFromRefreshToken et rotation du refresh](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F02-refresh-rotation.md) | Moyenne | P3 / L2 | 3/3 | Terminé |
+| 61 | [P3-L2-F03 — Appareils de confiance](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F03-appareils.md) | Moyenne | P3 / L2 | 4/4 | Terminé |
+| 62 | [P3-L3-F01 — Import d'utilisateurs CSV](phase-3-fidelite-etendue/lot-3-admin-etendu/F01-import-csv.md) | Moyenne | P3 / L3 | 5/5 | Terminé |
+| 63 | [P3-L3-F03 — Domaines, resource servers, identity providers simulés](phase-3-fidelite-etendue/lot-3-admin-etendu/F03-domaines-resource-servers.md) | Moyenne | P3 / L3 | 4/4 | Terminé |
+| 64 | [P3-L4-F02 — Pagination, filtres et messages d'erreur exhaustifs](phase-3-fidelite-etendue/lot-4-robustesse/F02-pagination-filtres-messages.md) | Moyenne | P3 / L4 | 3/3 | Terminé |
+| 65 | [P3-L4-F03 — Charge locale et fuzz du protocole](phase-3-fidelite-etendue/lot-4-robustesse/F03-charge-fuzz.md) | Moyenne | P3 / L4 | 3/3 | Terminé |
+| 66 | [P3-L4-F04 — IHM : écrans de la fidélité étendue](phase-3-fidelite-etendue/lot-4-robustesse/F04-ihm-phase-3.md) | Moyenne | P3 / L4 | 3/3 | Terminé |
+| 67 | [P3-L3-F02 — Tags de ressources](phase-3-fidelite-etendue/lot-3-admin-etendu/F02-tags.md) | Basse | P3 / L3 | 3/3 | Terminé |
+| 68 | [P3-L3-F04 — AdminDeleteUserAttributes et appareils admin](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) | Basse | P3 / L3 | 3/3 | Terminé |
 | 69 | [P4-L1-F01 — Pages de connexion hébergées](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) | Moyenne | P4 / L1 | 0/3 | À faire |
 | 70 | [P4-L1-F02 — OAuth2 authorization code, PKCE, userinfo, logout](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) | Moyenne | P4 / L1 | 0/4 | À faire |
 | 71 | [P4-L2-F01 — Fournisseur d'identité OIDC simulé](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) | Moyenne | P4 / L2 | 0/3 | À faire |

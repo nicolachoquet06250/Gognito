@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { Pool, AppClient, User, Group, LocalCode, VueEnsemble } from './data'
 
-type View = 'dashboard' | 'pools' | 'users' | 'groups' | 'codes' | 'testeur' | 'seed' | 'reglages' | 'aide'
+type View = 'dashboard' | 'pools' | 'users' | 'groups' | 'codes' | 'testeur' | 'avance' | 'seed' | 'reglages' | 'aide'
 type Lang = 'fr' | 'en'
 
 const messages: Record<Lang, Record<string, string>> = {
@@ -16,6 +16,22 @@ const messages: Record<Lang, Record<string, string>> = {
     nav_seed: 'Seed', nav_seed_sub: 'État déclaré au démarrage',
     nav_reglages: 'Réglages locaux', nav_reglages_sub: 'Livraison des codes, reset',
     nav_aide: 'Aide', nav_aide_sub: 'Concepts Cognito en simple',
+    nav_avance: 'Fidélité étendue', nav_avance_sub: 'Attributs, import, appareils, tags',
+    title_avance: 'Fidélité étendue', desc_avance: 'Attributs personnalisés, import CSV, appareils de confiance, tags et ressources simulées de l’annuaire actif.',
+    avance_custom: 'Attributs personnalisés (custom:*)', avance_custom_desc: 'Le schéma métier de votre application. Les valeurs apparaissent dans GetUser et les jetons.',
+    avance_no_custom: 'Aucun attribut personnalisé dans cet annuaire.',
+    avance_add_attr: 'Ajouter un attribut', avance_attr_name: 'Nom (sans custom:)', avance_attr_type: 'Type',
+    avance_mutable: 'Modifiable par l’utilisateur', avance_tags: 'Tags du groupe (TagResource)',
+    avance_tags_desc: 'Étiquettes clé=valeur, une par ligne. ARN local :',
+    avance_save_tags: 'Enregistrer les tags', avance_import: 'Import d’utilisateurs CSV',
+    avance_import_desc: 'Collez un CSV (en-tête GetCSVHeader). Les comptes importés sont en FORCE_CHANGE_PASSWORD, invitation dans « Codes locaux ».',
+    avance_import_run: 'Lancer l’import', avance_jobs: 'Jobs d’import récents',
+    avance_devices: 'Appareils de confiance', avance_devices_desc: 'Appareils connus d’un utilisateur (remembered = MFA contourné).',
+    avance_devices_load: 'Afficher les appareils', avance_no_devices: 'Aucun appareil pour cet utilisateur.',
+    avance_forget: 'Oublier', avance_resources: 'Domaines, resource servers, identity providers (simulés)',
+    avance_domain: 'Domaine', avance_rs: 'Resource server (identifiant, nom, scopes séparés par des virgules)',
+    avance_idp: 'Identity provider (nom, type)', avance_sms_note: 'SMS MFA simulé : les codes SMS apparaissent dans « Codes locaux », aucun envoi réel.',
+    avance_saved: 'Enregistré', avance_import_done: 'Import terminé : {n} importé(s)',
     title_dashboard: 'Vue d’ensemble', desc_dashboard: 'Votre Cognito local, en un coup d’œil.',
     title_pools: 'Groupes d’utilisateurs', desc_pools: 'Chaque groupe (user pool) est un annuaire isolé, avec ses applications, ses utilisateurs et ses clés de signature.',
     title_users: 'Utilisateurs', desc_users: 'Les comptes du groupe sélectionné, leur statut et leurs groupes.',
@@ -180,6 +196,22 @@ const messages: Record<Lang, Record<string, string>> = {
     nav_seed: 'Seed', nav_seed_sub: 'State declared at startup',
     nav_reglages: 'Local settings', nav_reglages_sub: 'Code delivery, reset',
     nav_aide: 'Help', nav_aide_sub: 'Cognito concepts, simply',
+    nav_avance: 'Extended fidelity', nav_avance_sub: 'Attributes, import, devices, tags',
+    title_avance: 'Extended fidelity', desc_avance: 'Custom attributes, CSV import, trusted devices, tags and simulated resources of the active directory.',
+    avance_custom: 'Custom attributes (custom:*)', avance_custom_desc: 'Your application schema. Values appear in GetUser and tokens.',
+    avance_no_custom: 'No custom attribute in this directory.',
+    avance_add_attr: 'Add attribute', avance_attr_name: 'Name (without custom:)', avance_attr_type: 'Type',
+    avance_mutable: 'Mutable by the user', avance_tags: 'Pool tags (TagResource)',
+    avance_tags_desc: 'key=value labels, one per line. Local ARN:',
+    avance_save_tags: 'Save tags', avance_import: 'CSV user import',
+    avance_import_desc: 'Paste a CSV (GetCSVHeader header). Imported users are FORCE_CHANGE_PASSWORD, invite in Local codes.',
+    avance_import_run: 'Run import', avance_jobs: 'Recent import jobs',
+    avance_devices: 'Trusted devices', avance_devices_desc: 'Known devices of a user (remembered = MFA bypassed).',
+    avance_devices_load: 'Show devices', avance_no_devices: 'No device for this user.',
+    avance_forget: 'Forget', avance_resources: 'Domains, resource servers, identity providers (simulated)',
+    avance_domain: 'Domain', avance_rs: 'Resource server (identifier, name, comma-separated scopes)',
+    avance_idp: 'Identity provider (name, type)', avance_sms_note: 'Simulated SMS MFA: SMS codes appear in Local codes, nothing is really sent.',
+    avance_saved: 'Saved', avance_import_done: 'Import done: {n} imported',
     title_dashboard: 'Overview', desc_dashboard: 'Your local Cognito, at a glance.',
     title_pools: 'User pools', desc_pools: 'Each user pool is an isolated directory, with its own apps, users and signing keys.',
     title_users: 'Users', desc_users: 'Accounts in the selected pool, their status and groups.',
@@ -458,6 +490,7 @@ const nav = computed<{ id: View; label: string; sub: string; icon: string }[]>((
   { id: 'groups', label: t('nav_groups'), sub: t('nav_groups_sub'), icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9' },
   { id: 'codes', label: t('nav_codes'), sub: t('nav_codes_sub'), icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
   { id: 'testeur', label: t('nav_testeur'), sub: t('nav_testeur_sub'), icon: 'M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3' },
+  { id: 'avance', label: t('nav_avance'), sub: t('nav_avance_sub'), icon: 'M12 2l2.4 7.2H22l-6 4.4 2.3 7.4-6.3-4.6-6.3 4.6L8 13.6 2 9.2h7.6z' },
   { id: 'seed', label: t('nav_seed'), sub: t('nav_seed_sub'), icon: 'M12 22V10M12 10C12 6 9 3 5 3c0 4 3 7 7 7zM12 13c0-4 3-7 7-7 0 4-3 7-7 7z' },
   { id: 'reglages', label: t('nav_reglages'), sub: t('nav_reglages_sub'), icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z' },
   { id: 'aide', label: t('nav_aide'), sub: t('nav_aide_sub'), icon: 'M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z' },
@@ -797,6 +830,63 @@ const claims = computed<[string, string][]>(() => {
   const c = decoderJwt(testJetons.value.idToken)
   return Object.entries(c).map(([k, v]) => [k, Array.isArray(v) ? v.join(', ') : String(v)])
 })
+const avance = ref<any>(null)
+const avanceError = ref('')
+const attrForm = ref({ name: '', dataType: 'String', mutable: true })
+const tagsTexte = ref('')
+const importCsv = ref('cognito:username,email\nlea,lea@exemple.fr\n')
+const importResultat = ref<any>(null)
+const devicesUser = ref('')
+const devices = ref<any[]>([])
+const domaineForm = ref('')
+const rsForm = ref({ identifier: '', name: '', scopes: '' })
+const idpForm = ref({ name: '', type: 'OIDC' })
+async function chargerAvance() {
+  if (!selectedPool.value) return
+  try {
+    avance.value = await api(`${poolPath()}/avance`)
+    tagsTexte.value = Object.entries(avance.value.tags ?? {}).map(([k, v]) => `${k}=${v}`).join('\n')
+    avanceError.value = ''
+  } catch (e: any) { avanceError.value = erreurMessage(e) }
+}
+watch(view, (v) => { if (v === 'avance') chargerAvance() })
+watch(selectedPool, () => { if (view.value === 'avance') chargerAvance() })
+async function avanceAction(run: () => Promise<any>, message?: string) {
+  try { await run(); await chargerAvance(); if (message) notify(message) }
+  catch (e: any) { avanceError.value = erreurMessage(e) }
+}
+const ajouterAttribut = () => avanceAction(() => apiJson(`${poolPath()}/attributs-custom`, 'POST', attrForm.value), t('avance_saved'))
+const sauverTags = () => avanceAction(() => {
+  const tags: Record<string, string> = {}
+  for (const ligne of tagsTexte.value.split('\n')) {
+    const i = ligne.indexOf('=')
+    if (i > 0) tags[ligne.slice(0, i).trim()] = ligne.slice(i + 1).trim()
+  }
+  return apiJson(`${poolPath()}/tags`, 'PUT', { tags })
+}, t('avance_saved'))
+async function lancerImport() {
+  try {
+    const res = await apiJson(`${poolPath()}/import`, 'POST', { name: 'import-ihm', csv: importCsv.value })
+    importResultat.value = res.job
+    notify(t('avance_import_done', { n: res.job.ImportedUsers ?? 0 }))
+    await chargerAvance(); await charger()
+  } catch (e: any) { avanceError.value = erreurMessage(e) }
+}
+async function chargerAppareils() {
+  try {
+    const res = await api(`${poolPath()}/utilisateurs/${encodeURIComponent(devicesUser.value)}/appareils`)
+    devices.value = res.appareils; avanceError.value = ''
+  } catch (e: any) { avanceError.value = erreurMessage(e); devices.value = [] }
+}
+async function oublierAppareil(deviceKey: string) {
+  await avanceAction(() => apiJson(
+    `${poolPath()}/utilisateurs/${encodeURIComponent(devicesUser.value)}/appareils/${encodeURIComponent(deviceKey)}`, 'DELETE'))
+  await chargerAppareils()
+}
+const creerDomaine = () => avanceAction(() => apiJson(`${poolPath()}/domaines`, 'POST', { domain: domaineForm.value }), t('avance_saved'))
+const creerRS = () => avanceAction(() => apiJson(`${poolPath()}/resource-servers`, 'POST', rsForm.value), t('avance_saved'))
+const creerIdP = () => avanceAction(() => apiJson(`${poolPath()}/identity-providers`, 'POST', idpForm.value), t('avance_saved'))
+
 async function testLogin() {
   testError.value = ''
   if (!testClientId.value) { testError.value = t('no_client'); return }
@@ -804,7 +894,7 @@ async function testLogin() {
     const res = await apiJson('/_ui/api/testeur/connexion', 'POST', {
       clientId: testClientId.value, email: testEmail.value, password: testPassword.value,
     })
-    if (res.challenge === 'SOFTWARE_TOKEN_MFA') {
+    if (res.challenge === 'SOFTWARE_TOKEN_MFA' || res.challenge === 'SMS_MFA') {
       testChallenge.value = res.challenge; testSession.value = res.session; testStep.value = 'mfa'
     } else if (res.challenge) {
       testError.value = t('new_password_note')
@@ -1131,6 +1221,82 @@ async function testMfa() {
           <button class="danger" @click="resetState = { input: '', error: '', busy: false }">{{ t('reset_button') }}</button>
         </article>
         <article class="card hint"><h2>{{ t('reminder_title') }}</h2><p>{{ t('reminder_desc') }}</p></article>
+      </section>
+
+      <!-- Fidélité étendue (phase 3) -->
+      <section v-if="view === 'avance'" class="stack">
+        <p v-if="avanceError" class="card error">{{ avanceError }}</p>
+        <p class="card hint">{{ t('avance_sms_note') }}</p>
+        <div class="grid two">
+          <article class="card">
+            <h2>{{ t('avance_custom') }}</h2>
+            <p class="muted">{{ t('avance_custom_desc') }}</p>
+            <ul v-if="avance?.customAttributes?.length">
+              <li v-for="a in avance.customAttributes" :key="a.name" class="mono">custom:{{ a.name }} · {{ a.dataType }} · {{ a.mutable ? 'mutable' : 'immutable' }}</li>
+            </ul>
+            <p v-else class="muted">{{ t('avance_no_custom') }}</p>
+            <label>{{ t('avance_attr_name') }}<input v-model="attrForm.name" placeholder="equipe" /></label>
+            <label>{{ t('avance_attr_type') }}
+              <select v-model="attrForm.dataType"><option>String</option><option>Number</option><option>Boolean</option><option>DateTime</option></select>
+            </label>
+            <label class="check"><input type="checkbox" v-model="attrForm.mutable" /> {{ t('avance_mutable') }}</label>
+            <button class="primary" @click="ajouterAttribut">{{ t('avance_add_attr') }}</button>
+          </article>
+          <article class="card">
+            <h2>{{ t('avance_tags') }}</h2>
+            <p class="muted">{{ t('avance_tags_desc') }} <span class="mono">{{ avance?.arn }}</span></p>
+            <label><textarea v-model="tagsTexte" rows="4" placeholder="env=local"></textarea></label>
+            <button class="primary" @click="sauverTags">{{ t('avance_save_tags') }}</button>
+          </article>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h2>{{ t('avance_import') }}</h2>
+            <p class="muted">{{ t('avance_import_desc') }}</p>
+            <p class="mono muted">{{ (avance?.csvHeader ?? []).join(',') }}</p>
+            <label><textarea v-model="importCsv" rows="6"></textarea></label>
+            <button class="primary" @click="lancerImport">{{ t('avance_import_run') }}</button>
+            <div v-if="importResultat">
+              <p><b>{{ importResultat.Status }}</b> · {{ importResultat.ImportedUsers }} importé(s) · {{ importResultat.SkippedUsers }} ignoré(s) · {{ importResultat.FailedUsers }} échec(s)</p>
+              <ul v-if="importResultat.ErreursLocales?.length"><li v-for="e in importResultat.ErreursLocales" :key="e">{{ e }}</li></ul>
+            </div>
+            <h3>{{ t('avance_jobs') }}</h3>
+            <ul><li v-for="j in avance?.jobs ?? []" :key="j.JobId" class="mono">{{ j.JobName }} · {{ j.Status }} · {{ j.ImportedUsers }}/{{ j.FailedUsers }}</li></ul>
+          </article>
+          <article class="card">
+            <h2>{{ t('avance_devices') }}</h2>
+            <p class="muted">{{ t('avance_devices_desc') }}</p>
+            <label>{{ t('username_label') }}<input v-model="devicesUser" placeholder="lea" /></label>
+            <button class="secondary" @click="chargerAppareils">{{ t('avance_devices_load') }}</button>
+            <ul v-if="devices.length">
+              <li v-for="d in devices" :key="d.DeviceKey">
+                <span class="mono">{{ d.DeviceName || d.DeviceKey }}</span> · {{ d.DeviceRememberedStatus }}
+                <button class="link" @click="oublierAppareil(d.DeviceKey)">{{ t('avance_forget') }}</button>
+              </li>
+            </ul>
+            <p v-else class="muted">{{ t('avance_no_devices') }}</p>
+          </article>
+        </div>
+        <article class="card">
+          <h2>{{ t('avance_resources') }}</h2>
+          <div class="grid two">
+            <div>
+              <label>{{ t('avance_domain') }}<input v-model="domaineForm" placeholder="mon-app" /></label>
+              <button class="secondary" @click="creerDomaine">{{ t('create') }}</button>
+              <ul><li v-for="d in avance?.domaines ?? []" :key="d.Domain" class="mono">{{ d.Domain }} · {{ d.Status }}</li></ul>
+            </div>
+            <div>
+              <label>{{ t('avance_rs') }}<input v-model="rsForm.identifier" placeholder="https://api.exemple.fr" /><input v-model="rsForm.name" placeholder="API" /><input v-model="rsForm.scopes" placeholder="lire,ecrire" /></label>
+              <button class="secondary" @click="creerRS">{{ t('create') }}</button>
+              <ul><li v-for="rs in avance?.resourceServers ?? []" :key="rs.Identifier" class="mono">{{ rs.Identifier }} · {{ (rs.Scopes ?? []).map((s: any) => s.ScopeName).join(', ') }}</li></ul>
+            </div>
+            <div>
+              <label>{{ t('avance_idp') }}<input v-model="idpForm.name" placeholder="Google" /><input v-model="idpForm.type" placeholder="OIDC" /></label>
+              <button class="secondary" @click="creerIdP">{{ t('create') }}</button>
+              <ul><li v-for="idp in avance?.identityProviders ?? []" :key="idp.ProviderName" class="mono">{{ idp.ProviderName }} · {{ idp.ProviderType }}</li></ul>
+            </div>
+          </div>
+        </article>
       </section>
 
       <!-- Aide -->

@@ -12,9 +12,9 @@ Tenir la CI et les tests e2e sans ralentir, ne jamais paniquer.
 
 ## Tâches
 
-- [ ] P3-L4-F03-T1 (Moyenne) — Test de charge local : connexions et refresh en parallèle, latences mesurées
-- [ ] P3-L4-F03-T2 (Moyenne) — Fuzz des corps JSON et en-têtes : aucune panique, erreurs propres
-- [ ] P3-L4-F03-T3 (Moyenne) — Argon2id et RSA ne bloquent pas les autres requêtes (concurrence vérifiée)
+- [x] P3-L4-F03-T1 (Moyenne) — Test de charge local : connexions et refresh en parallèle, latences mesurées
+- [x] P3-L4-F03-T2 (Moyenne) — Fuzz des corps JSON et en-têtes : aucune panique, erreurs propres
+- [x] P3-L4-F03-T3 (Moyenne) — Argon2id et RSA ne bloquent pas les autres requêtes (concurrence vérifiée)
 
 ## Critère de fin
 

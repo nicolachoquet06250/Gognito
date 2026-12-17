@@ -25,6 +25,8 @@ var migrations = []string{
 	 CREATE TABLE IF NOT EXISTS refresh_tokens (hash TEXT PRIMARY KEY, sub TEXT NOT NULL, data TEXT NOT NULL);
 	 CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, data TEXT NOT NULL);
 	 CREATE TABLE IF NOT EXISTS cles (pool_id TEXT PRIMARY KEY, data TEXT NOT NULL);`,
+	`CREATE TABLE IF NOT EXISTS objets (kind TEXT NOT NULL, cle TEXT NOT NULL, pool_id TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (kind, cle));
+	 CREATE INDEX IF NOT EXISTS objets_pool ON objets(kind, pool_id);`,
 }
 
 type SQLite struct {
@@ -203,7 +205,7 @@ func (s *SQLite) GetCle(poolID string) (*domaine.CleSignature, error) {
 }
 func (s *SQLite) Reset() error {
 	return s.exec(`DELETE FROM pools; DELETE FROM clients; DELETE FROM groupes; DELETE FROM utilisateurs;
-		DELETE FROM codes; DELETE FROM refresh_tokens; DELETE FROM sessions; DELETE FROM cles`)
+		DELETE FROM codes; DELETE FROM refresh_tokens; DELETE FROM sessions; DELETE FROM cles; DELETE FROM objets`)
 }
 
 func (s *SQLite) DeletePool(id string) error   { return s.exec(`DELETE FROM pools WHERE id=?`, id) }
@@ -216,4 +218,39 @@ func (s *SQLite) DeleteGroupe(poolID, name string) error {
 }
 func (s *SQLite) DeleteCle(poolID string) error {
 	return s.exec(`DELETE FROM cles WHERE pool_id=?`, poolID)
+}
+
+func (s *SQLite) PutObjet(kind, cle, poolID string, data []byte) error {
+	return s.exec(`INSERT INTO objets(kind,cle,pool_id,data) VALUES(?,?,?,?) ON CONFLICT(kind,cle) DO UPDATE SET pool_id=excluded.pool_id,data=excluded.data`, kind, cle, poolID, string(data))
+}
+func (s *SQLite) GetObjet(kind, cle string) ([]byte, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	var data string
+	err := s.db.QueryRow(`SELECT data FROM objets WHERE kind=? AND cle=?`, kind, cle).Scan(&data)
+	if err == sql.ErrNoRows {
+		return nil, nil
+	}
+	return []byte(data), err
+}
+func (s *SQLite) ListObjets(kind, poolID string) ([][]byte, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	rows, err := s.db.Query(`SELECT data FROM objets WHERE kind=? AND (?='' OR pool_id=?) ORDER BY cle`, kind, poolID, poolID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out [][]byte
+	for rows.Next() {
+		var data string
+		if err := rows.Scan(&data); err != nil {
+			return nil, err
+		}
+		out = append(out, []byte(data))
+	}
+	return out, rows.Err()
+}
+func (s *SQLite) DeleteObjet(kind, cle string) error {
+	return s.exec(`DELETE FROM objets WHERE kind=? AND cle=?`, kind, cle)
 }

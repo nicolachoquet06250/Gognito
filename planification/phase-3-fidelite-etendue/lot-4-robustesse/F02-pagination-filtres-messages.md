@@ -12,9 +12,9 @@ Les détails qui font la différence entre « ça marche » et fidèle.
 
 ## Tâches
 
-- [ ] P3-L4-F02-T1 (Moyenne) — Pagination et filtres exhaustifs sur ListUsers, ListGroups, ListUserPools, clients
-- [ ] P3-L4-F02-T2 (Moyenne) — Relecture des messages d'erreur contre le comportement AWS documenté, écarts assumés listés
-- [ ] P3-L4-F02-T3 (Moyenne) — Tests de pagination sur gros volumes seedés
+- [x] P3-L4-F02-T1 (Moyenne) — Pagination et filtres exhaustifs sur ListUsers, ListGroups, ListUserPools, clients
+- [x] P3-L4-F02-T2 (Moyenne) — Relecture des messages d'erreur contre le comportement AWS documenté, écarts assumés listés
+- [x] P3-L4-F02-T3 (Moyenne) — Tests de pagination sur gros volumes seedés
 
 ## Critère de fin
 

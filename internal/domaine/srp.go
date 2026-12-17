@@ -183,7 +183,16 @@ func (s *Service) creerSessionSRP(u *Utilisateur, client *Client, aHex, bEnc, bl
 
 // verifierPreuveSRP contrôle PASSWORD_CLAIM_SIGNATURE du client.
 func (s *Service) verifierPreuveSRP(sess *SessionChallenge, u *Utilisateur, reponses map[string]string) error {
-	if reponses["PASSWORD_CLAIM_SECRET_BLOCK"] != sess.SRPSecretBlock {
+	_, verifier, err := s.srpSaltVerifier(u)
+	if err != nil {
+		return err
+	}
+	return s.verifierPreuveSRPCoeur(sess, verifier, srpPoolSuffix(u.PoolID)+u.Username,
+		reponses["PASSWORD_CLAIM_SECRET_BLOCK"], reponses["PASSWORD_CLAIM_SIGNATURE"], reponses["TIMESTAMP"])
+}
+
+func (s *Service) verifierPreuveSRPCoeur(sess *SessionChallenge, verifier *big.Int, identite, blocFourni, signature, timestamp string) error {
+	if blocFourni != sess.SRPSecretBlock {
 		return ErrNotAuthorized("Incorrect username or password.")
 	}
 	a, okA := new(big.Int).SetString(sess.SRPA, 16)
@@ -192,10 +201,6 @@ func (s *Service) verifierPreuveSRP(sess *SessionChallenge, u *Utilisateur, repo
 		return err
 	}
 	b, okB := new(big.Int).SetString(bHex, 16)
-	_, verifier, err := s.srpSaltVerifier(u)
-	if err != nil {
-		return err
-	}
 	if !okA || !okB {
 		return ErrNotAuthorized("Incorrect username or password.")
 	}
@@ -218,16 +223,15 @@ func (s *Service) verifierPreuveSRP(sess *SessionChallenge, u *Utilisateur, repo
 	if err != nil {
 		return err
 	}
-	timestamp := reponses["TIMESTAMP"]
 	if timestamp == "" {
 		return ErrInvalidParam("TIMESTAMP is required")
 	}
 	mac := hmac.New(sha256.New, cle)
-	mac.Write([]byte(srpPoolSuffix(u.PoolID) + u.Username))
+	mac.Write([]byte(identite))
 	mac.Write(bloc)
 	mac.Write([]byte(timestamp))
 	attendue := mac.Sum(nil)
-	fournie, err := base64.StdEncoding.DecodeString(reponses["PASSWORD_CLAIM_SIGNATURE"])
+	fournie, err := base64.StdEncoding.DecodeString(signature)
 	if err != nil || !hmac.Equal(attendue, fournie) {
 		return ErrNotAuthorized("Incorrect username or password.")
 	}
@@ -237,4 +241,106 @@ func (s *Service) verifierPreuveSRP(sess *SessionChallenge, u *Utilisateur, repo
 // FormatTimestampSRP : format des SDK ("Tue Jan 1 00:00:00 UTC 2026").
 func FormatTimestampSRP(t time.Time) string {
 	return t.UTC().Format("Mon Jan 2 15:04:05 UTC 2006")
+}
+
+// --- SRP d'appareil (DEVICE_SRP_AUTH / DEVICE_PASSWORD_VERIFIER) ---
+// Même protocole, identité = deviceGroupKey + deviceKey (SDK AWS).
+
+func (s *Service) demarrerSRPAppareil(u *Utilisateur, client *Client, appareil *Appareil) (*ResultatAuth, error) {
+	saltTexte, err := s.Chiffreur.Dechiffrer(appareil.SaltEnc)
+	if err != nil {
+		return nil, err
+	}
+	verTexte, err := s.Chiffreur.Dechiffrer(appareil.VerifierEnc)
+	if err != nil {
+		return nil, err
+	}
+	salt, ok1 := decoderGrandNombre(saltTexte)
+	verifier, ok2 := decoderGrandNombre(verTexte)
+	if !ok1 || !ok2 {
+		return nil, ErrInvalidParam("Invalid device verifier")
+	}
+	bBrut := make([]byte, 128)
+	if err := s.Alea.Remplir(bBrut); err != nil {
+		return nil, err
+	}
+	b := new(big.Int).Mod(new(big.Int).SetBytes(bBrut), srpN)
+	grandB := new(big.Int).Mod(new(big.Int).Add(
+		new(big.Int).Mul(srpK, verifier),
+		new(big.Int).Exp(srpG, b, srpN)), srpN)
+	bloc := make([]byte, 64)
+	if err := s.Alea.Remplir(bloc); err != nil {
+		return nil, err
+	}
+	bEnc, err := s.Chiffreur.Chiffrer(s.Alea, b.Text(16))
+	if err != nil {
+		return nil, err
+	}
+	s.appliquerDefauts()
+	brut, err := s.jetonOpaque()
+	if err != nil {
+		return nil, err
+	}
+	maintenant := s.Horloge.Maintenant()
+	// SRPA est rempli par la réponse DEVICE_SRP_AUTH (A du client).
+	if err := s.Stockage.PutSession(&SessionChallenge{
+		Hash: HashSHA256(brut), PoolID: u.PoolID, Sub: u.Sub, ClientID: client.ID,
+		Challenge: "DEVICE_SRP_AUTH", ExpiresAt: maintenant.Add(s.SessionTTL),
+		CreatedAt: maintenant, SRPBPriveEnc: bEnc,
+		SRPSecretBlock: base64.StdEncoding.EncodeToString(bloc),
+		DeviceKey:      appareil.DeviceKey,
+	}); err != nil {
+		return nil, err
+	}
+	return &ResultatAuth{
+		Challenge: "DEVICE_SRP_AUTH", Session: brut,
+		Parametres: map[string]string{
+			"SRP_B": grandB.Text(16), "SALT": salt.Text(16),
+			"SECRET_BLOCK": base64.StdEncoding.EncodeToString(bloc),
+			"USERNAME":     u.Username, "DEVICE_KEY": appareil.DeviceKey,
+		},
+	}, nil
+}
+
+// repondreSRPAppareil : DEVICE_SRP_AUTH (SRP_A) -> DEVICE_PASSWORD_VERIFIER.
+func (s *Service) repondreSRPAppareil(sess *SessionChallenge, u *Utilisateur, client *Client, reponses map[string]string) (*ResultatAuth, error) {
+	a, ok := new(big.Int).SetString(strings.TrimSpace(reponses["SRP_A"]), 16)
+	if !ok || a.Sign() <= 0 || new(big.Int).Mod(a, srpN).Sign() == 0 {
+		return nil, ErrInvalidParam("Invalid SRP_A value")
+	}
+	sess.SRPA = a.Text(16)
+	sess.Challenge = "DEVICE_PASSWORD_VERIFIER"
+	if err := s.Stockage.PutSession(sess); err != nil {
+		return nil, err
+	}
+	// Nouvelle session opaque pour l'étape suivante.
+	brut, err := s.jetonOpaque()
+	if err != nil {
+		return nil, err
+	}
+	_ = s.Stockage.DeleteSession(sess.Hash)
+	sess.Hash = HashSHA256(brut)
+	if err := s.Stockage.PutSession(sess); err != nil {
+		return nil, err
+	}
+	return &ResultatAuth{Challenge: "DEVICE_PASSWORD_VERIFIER", Session: brut,
+		Parametres: map[string]string{"USERNAME": u.Username, "DEVICE_KEY": sess.DeviceKey}}, nil
+}
+
+func (s *Service) verifierPreuveSRPAppareil(sess *SessionChallenge, u *Utilisateur, reponses map[string]string) error {
+	appareil, err := s.appareil(u.Sub, sess.DeviceKey)
+	if err != nil || appareil == nil {
+		return ErrNotAuthorized("Incorrect username or password.")
+	}
+	verTexte, err := s.Chiffreur.Dechiffrer(appareil.VerifierEnc)
+	if err != nil {
+		return err
+	}
+	verifier, ok := decoderGrandNombre(verTexte)
+	if !ok {
+		return ErrNotAuthorized("Incorrect username or password.")
+	}
+	return s.verifierPreuveSRPCoeur(sess, verifier, appareil.DeviceGroupKey+appareil.DeviceKey,
+		reponses["DEVICE_PASSWORD_CLAIM_SECRET_BLOCK"],
+		reponses["DEVICE_PASSWORD_CLAIM_SIGNATURE"], reponses["TIMESTAMP"])
 }

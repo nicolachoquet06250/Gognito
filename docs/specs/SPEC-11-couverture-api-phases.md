@@ -1,6 +1,6 @@
 # SPEC-11 — Matrice de couverture API par phase
 
-- **Statut** : à jour phase 2 (0.3.0) — opérations P2 implémentées et testées (voir ci-dessous)
+- **Statut** : à jour phase 3 (0.4.0) — opérations P3 implémentées et testées (voir ci-dessous)
 
 Légende : **P1** MVP drop-in · **P2** administration complète ·
 **P3** fidélité étendue · **P4** extensions · **—** non-objectif
@@ -19,7 +19,7 @@ elle est mise à jour dans le même changement que le code.
 | InitiateAuth (`USER_SRP_AUTH` ✅ 0.3.0, `CUSTOM_AUTH`) | P2 / P4 | SPEC-04 |
 | RespondToAuthChallenge (`SOFTWARE_TOKEN_MFA`, `MFA_SETUP`) | P1 | SPEC-05 |
 | RespondToAuthChallenge (`NEW_PASSWORD_REQUIRED`, `PASSWORD_VERIFIER`) ✅ 0.3.0 | P2 | SPEC-04 |
-| RespondToAuthChallenge (`SMS_MFA`) | P3 | SPEC-05 |
+| RespondToAuthChallenge (`SMS_MFA`, `SELECT_MFA_TYPE`, `DEVICE_SRP_AUTH`) ✅ 0.4.0 | P3 | SPEC-05 |
 | ForgotPassword / ConfirmForgotPassword | P1 | SPEC-06 |
 | ChangePassword | P1 | SPEC-06 |
 | GetUser | P1 | SPEC-03 |
@@ -27,10 +27,10 @@ elle est mise à jour dans le même changement que le code.
 | GlobalSignOut / RevokeToken | P1 | SPEC-04 |
 | AssociateSoftwareToken / VerifySoftwareToken | P1 | SPEC-05 |
 | SetUserMFAPreference | P1 | SPEC-05 |
-| UpdateUserAttributes / DeleteUserAttributes | P3 | SPEC-03 |
-| GetUserAttributeVerificationCode / VerifyUserAttribute | P3 | SPEC-03 |
-| GetTokensFromRefreshToken | P3 | SPEC-04 |
-| Appareils : ConfirmDevice, ForgetDevice, GetDevice, ListDevices, UpdateDeviceStatus | P3 | SPEC-07 |
+| UpdateUserAttributes / DeleteUserAttributes ✅ 0.4.0 | P3 | SPEC-03 |
+| GetUserAttributeVerificationCode / VerifyUserAttribute ✅ 0.4.0 | P3 | SPEC-03 |
+| GetTokensFromRefreshToken (+ rotation refresh) ✅ 0.4.0 | P3 | SPEC-04 |
+| Appareils : ConfirmDevice, ForgetDevice, GetDevice, ListDevices, UpdateDeviceStatus ✅ 0.4.0 | P3 | SPEC-07 |
 | WebAuthn : Start/CompleteWebAuthnRegistration, List/DeleteWebAuthnCredential | P4 | — |
 | SetUserSettings, GetUserAuthFactors, UpdateAuthEventFeedback | — | SPEC-10 |
 
@@ -49,11 +49,11 @@ elle est mise à jour dans le même changement que le code.
 | AdminInitiateAuth / AdminRespondToAuthChallenge | P2 ✅ 0.3.0 | SPEC-07 |
 | AdminUserGlobalSignOut / AdminSetUserMFAPreference | P2 ✅ 0.3.0 | SPEC-07 |
 | ListUsers (filtres, pagination) | P2 ✅ 0.3.0 | SPEC-07 |
-| AddCustomAttributes | P3 | SPEC-02 |
-| AdminDeleteUserAttributes, appareils admin | P3 | SPEC-07 |
-| Import CSV : GetCSVHeader, Create/Describe/Start/Stop/ListUserImportJobs | P3 | SPEC-07 |
-| Tags : TagResource / UntagResource / ListTagsForResource | P3 | SPEC-07 |
-| Domaines, resource servers, identity providers (CRUD simulé) | P3–P4 | SPEC-07 |
+| AddCustomAttributes ✅ 0.4.0 | P3 | SPEC-02 |
+| AdminDeleteUserAttributes, appareils admin ✅ 0.4.0 | P3 | SPEC-07 |
+| Import CSV : GetCSVHeader, Create/Describe/Start/Stop/ListUserImportJobs ✅ 0.4.0 (S3 simulé local) | P3 | SPEC-07 |
+| Tags : TagResource / UntagResource / ListTagsForResource ✅ 0.4.0 | P3 | SPEC-07 |
+| Domaines, resource servers, identity providers (CRUD simulé) ✅ 0.4.0 | P3 | SPEC-07 |
 | AdminLinkProviderForUser / AdminDisableProviderForUser | P4 | — |
 | Risk configuration, log delivery, réplicas, branding, termes | — | SPEC-10 |
 

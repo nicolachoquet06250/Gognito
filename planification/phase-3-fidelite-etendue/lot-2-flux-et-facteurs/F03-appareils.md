@@ -12,10 +12,10 @@ ConfirmDevice et famille, contournement MFA par appareil connu.
 
 ## Tâches
 
-- [ ] P3-L2-F03-T1 (Moyenne) — ConfirmDevice, GetDevice, ListDevices, UpdateDeviceStatus, ForgetDevice
-- [ ] P3-L2-F03-T2 (Moyenne) — Challenge d'appareil à la connexion quand le pool l'active
-- [ ] P3-L2-F03-T3 (Moyenne) — AdminListDevices, AdminForgetDevice, AdminUpdateDeviceStatus
-- [ ] P3-L2-F03-T4 (Moyenne) — Tests appareil confirmé, oublié, MFA contourné puis réexigé
+- [x] P3-L2-F03-T1 (Moyenne) — ConfirmDevice, GetDevice, ListDevices, UpdateDeviceStatus, ForgetDevice
+- [x] P3-L2-F03-T2 (Moyenne) — Challenge d'appareil à la connexion quand le pool l'active
+- [x] P3-L2-F03-T3 (Moyenne) — AdminListDevices, AdminForgetDevice, AdminUpdateDeviceStatus
+- [x] P3-L2-F03-T4 (Moyenne) — Tests appareil confirmé, oublié, MFA contourné puis réexigé
 
 ## Critère de fin
 

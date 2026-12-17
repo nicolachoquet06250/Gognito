@@ -12,9 +12,9 @@ Les variantes modernes du renouvellement de session.
 
 ## Tâches
 
-- [ ] P3-L2-F02-T1 (Moyenne) — GetTokensFromRefreshToken avec client et SecretHash
-- [ ] P3-L2-F02-T2 (Moyenne) — Rotation du refresh token configurable par client, ancien token invalidé
-- [ ] P3-L2-F02-T3 (Moyenne) — Tests rotation activée/désactivée, réutilisation d'un ancien token refusée
+- [x] P3-L2-F02-T1 (Moyenne) — GetTokensFromRefreshToken avec client et SecretHash
+- [x] P3-L2-F02-T2 (Moyenne) — Rotation du refresh token configurable par client, ancien token invalidé
+- [x] P3-L2-F02-T3 (Moyenne) — Tests rotation activée/désactivée, réutilisation d'un ancien token refusée
 
 ## Critère de fin
 

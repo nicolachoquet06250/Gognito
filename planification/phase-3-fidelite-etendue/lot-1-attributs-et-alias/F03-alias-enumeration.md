@@ -12,9 +12,9 @@ Se connecter par email/téléphone et ne pas fuiter l'existence des comptes.
 
 ## Tâches
 
-- [ ] P3-L1-F03-T1 (Moyenne) — Alias email/téléphone comme identifiants de connexion selon configuration du pool
-- [ ] P3-L1-F03-T2 (Moyenne) — PreventUserExistenceErrors : réponses indistinguables sur connexion et mot de passe oublié
-- [ ] P3-L1-F03-T3 (Moyenne) — Tests des deux modes, activé et désactivé
+- [x] P3-L1-F03-T1 (Moyenne) — Alias email/téléphone comme identifiants de connexion selon configuration du pool
+- [x] P3-L1-F03-T2 (Moyenne) — PreventUserExistenceErrors : réponses indistinguables sur connexion et mot de passe oublié
+- [x] P3-L1-F03-T3 (Moyenne) — Tests des deux modes, activé et désactivé
 
 ## Critère de fin
 
