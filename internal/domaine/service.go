@@ -1,7 +1,6 @@
 package domaine
 
 import (
-	"encoding/base64"
 	"fmt"
 	"net/http"
 	"sort"
@@ -57,12 +56,29 @@ func (s *Service) appliquerDefauts() {
 	}
 }
 
+// identifiant génère un identifiant alphanumérique (comme AWS).
+// Phase 5 : l'ancien alphabet base64url produisait des suffixes d'ID
+// de pool contenant « _ » ou « - », ce qui cassait SRP côté Amplify
+// (il extrait le nom de pool par userPoolId.split('_')[1]).
 func (s *Service) identifiant(octets int) (string, error) {
-	brut := make([]byte, octets)
-	if err := s.Alea.Remplir(brut); err != nil {
-		return "", err
+	const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+	longueur := (octets*8 + 5) / 6
+	out := make([]byte, 0, longueur)
+	brut := make([]byte, longueur*2)
+	for len(out) < longueur {
+		if err := s.Alea.Remplir(brut); err != nil {
+			return "", err
+		}
+		for _, b := range brut {
+			if b < 248 { // 62*4 : rejet pour éviter le biais modulo
+				out = append(out, alphabet[int(b)%len(alphabet)])
+				if len(out) == longueur {
+					break
+				}
+			}
+		}
 	}
-	return base64.RawURLEncoding.EncodeToString(brut), nil
+	return string(out), nil
 }
 
 func (s *Service) uuid() (string, error) {

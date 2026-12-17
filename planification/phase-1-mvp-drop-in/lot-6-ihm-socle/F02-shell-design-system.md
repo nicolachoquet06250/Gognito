@@ -16,7 +16,7 @@ Le cadre moderne et épuré : sidebar, thèmes, responsive, accessible.
 - [x] P1-L6-F02-T2 (Haute) — Thèmes clair/sombre/système, responsive mobile, navigation clavier, contrastes vérifiés
 - [x] P1-L6-F02-T3 (Haute) — Composants de base : tableaux, recherche, badges de statut, confirmations, états vides guidants
 - [x] P1-L6-F02-T4 (Haute) — Libellés humains + terme AWS en sous-titre, français par défaut
-- [ ] P1-L6-F02-T5 (Haute) — Recherche globale au clavier sur pools, utilisateurs et groupes
+- [x] P1-L6-F02-T5 (Haute) — Recherche globale au clavier sur pools, utilisateurs et groupes
 
 ## Critère de fin
 

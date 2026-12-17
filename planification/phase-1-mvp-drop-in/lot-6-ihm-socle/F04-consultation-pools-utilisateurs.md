@@ -14,7 +14,7 @@ Voir tout ce que le seed a créé, en langage humain.
 
 - [x] P1-L6-F04-T1 (Haute) — Liste et fiche des groupes d'utilisateurs (politique mot de passe, MFA expliqués)
 - [x] P1-L6-F04-T2 (Haute) — Applications : flux autorisés libellés humainement, durées de jetons, secret jamais réaffiché
-- [ ] P1-L6-F04-T3 (Haute) — Utilisateurs : recherche, filtres statut/groupe, fiche attributs/groupes/MFA, actions simples confirmées
+- [x] P1-L6-F04-T3 (Haute) — Utilisateurs : recherche, filtres statut/groupe, fiche attributs/groupes/MFA, actions simples confirmées
 - [x] P1-L6-F04-T4 (Haute) — Groupes : membres et précédence
 
 ## Critère de fin

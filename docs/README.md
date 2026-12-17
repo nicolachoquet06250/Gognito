@@ -3,8 +3,8 @@
 > **Nom : Gognito** (validé par Nicolas le 2026-12-17, dépôt public).
 > Clone d'Amazon Cognito codé en Go, avec les mêmes fonctionnalités,
 > **pour le développement local uniquement**, dockerisable.
-> Projet annoncé par Nicolas le 2026-12-17. Phase actuelle : **phase 0
-> cadrage et fondations** (squelette Go + IHM embarquée).
+> Projet annoncé par Nicolas le 2026-12-17. Phase actuelle : **phase 5
+> consolidation** (0.6.0, conformité externe prouvée).
 
 ## Principe directeur
 
@@ -26,6 +26,10 @@ garde-fous correspondants sont spécifiés dans
   (SPEC-00 à SPEC-13), avec identifiants d'exigences stables (`EX-…`).
 - [`adr/`](adr/README.md) — décisions d'architecture (ADR-0001 à
   ADR-0013), chacune avec au moins un diagramme Mermaid.
+- Guides : [administration](guide-administration.md),
+  [fidélité étendue](guide-fidelite-etendue.md),
+  [extensions](guide-extensions.md), [Docker](guide-docker.md),
+  [acceptation ArduinoBlock](guide-acceptation-arduinoblock.md).
 
 ## Statuts
 
@@ -45,7 +49,8 @@ garde-fous correspondants sont spécifiés dans
 | 1 — MVP drop-in | Les 14 opérations utilisées par ArduinoBlock Studio + JWKS + seed + Docker + socle IHM Vue 3 | ArduinoBlock Studio SaaS fonctionne en local contre le clone, sans mode dev factice |
 | 2 — Administration complète | Admin* , groupes, clients, pools (CRUD complet), `USER_SRP_AUTH`, `NEW_PASSWORD_REQUIRED`, IHM complète | Un script AWS CLI / SDK provisionne et administre tout localement, l'IHM aussi |
 | 3 — Fidélité étendue | Attributs, appareils, politiques, import utilisateurs, tags, domaines (simulation locale) | Matrice de couverture SPEC-11 sans trou sur User Pools « cœur » |
-| 4 — Extensions | Hosted UI / OAuth2-OIDC local, fédération simulée, triggers en webhooks, Identity Pools | À décider après la phase 2 |
+| 4 — Extensions | Hosted UI / OAuth2-OIDC local, fédération simulée, triggers en webhooks, Identity Pools | Livrée (0.5.0) |
+| 5 — Consolidation | Fermeture des tâches restantes, conformité externe (jose, OIDC, SDK AWS, Amplify), Docker/CI | Livrée (0.6.0), validations Nicolas/CI restantes documentées |
 
 Le détail et la matrice opération par opération sont dans
 [SPEC-11](specs/SPEC-11-couverture-api-phases.md).

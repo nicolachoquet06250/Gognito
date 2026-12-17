@@ -12,8 +12,8 @@ Le client le plus exigeant du monde Cognito passe contre le clone.
 
 ## Tâches
 
-- [ ] P2-L6-F02-T1 (Haute) — Application de test Amplify : inscription, confirmation, connexion SRP, MFA TOTP
-- [ ] P2-L6-F02-T2 (Haute) — Écarts éventuels consignés et corrigés ou documentés dans SPEC-11
+- [x] P2-L6-F02-T1 (Haute) — Application de test Amplify : inscription, confirmation, connexion SRP, MFA TOTP
+- [x] P2-L6-F02-T2 (Haute) — Écarts éventuels consignés et corrigés ou documentés dans SPEC-11
 
 ## Critère de fin
 

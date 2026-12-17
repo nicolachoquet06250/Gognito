@@ -1,8 +1,9 @@
 package protocole
 
 // Phase 4 — Hosted UI locale, OAuth2/OIDC, IdP OIDC simulé, SAML simulé.
-// Pages hébergées rendues côté serveur dans le thème de l'IHM (pas la
-// SPA Vue : choix documenté, parcours complet avec MFA TOTP/SMS).
+// Pages hébergées en Vue 3 (phase 5, bundle hosted.html embarqué,
+// données injectées par Go) avec repli HTML serveur si le bundle
+// n'est pas buildé ; parcours complet avec MFA TOTP/SMS.
 // SAML : assertion locale NON signée XML, simulation explicite.
 
 import (
@@ -11,6 +12,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"html"
+	"io/fs"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -140,7 +142,7 @@ func (s *Serveur) discovery(w http.ResponseWriter, r *http.Request, poolID strin
 		"end_session_endpoint":                  base + "/logout",
 		"jwks_uri":                              base + "/" + poolID + "/.well-known/jwks.json",
 		"response_types_supported":              []string{"code", "token", "id_token", "token id_token"},
-		"grant_types_supported":                 []string{"authorization_code", "refresh_token", "client_credentials", "implicit"},
+		"grant_types_supported":                 []string{"authorization_code", "refresh_token", "client_credentials"},
 		"subject_types_supported":               []string{"public"},
 		"id_token_signing_alg_values_supported": []string{"RS256"},
 		"scopes_supported":                      []string{"openid", "profile", "email", "phone", "aws.cognito.signin.user.admin"},
@@ -151,6 +153,58 @@ func (s *Serveur) discovery(w http.ResponseWriter, r *http.Request, poolID strin
 }
 
 // --- Pages hébergées ---
+
+// donneesPageHotee est injecté dans le bundle Vue des pages hébergées.
+type donneesPageHotee struct {
+	Page      string `json:"page"`
+	Title     string `json:"title"`
+	PoolName  string `json:"poolName"`
+	Color     string `json:"color"`
+	LogoURL   string `json:"logoUrl,omitempty"`
+	ClientID  string `json:"clientId"`
+	OAuth     string `json:"oauth"`
+	Error     string `json:"error,omitempty"`
+	Username  string `json:"username,omitempty"`
+	Challenge string `json:"challenge,omitempty"`
+	Session   string `json:"session,omitempty"`
+	IdPs      []struct {
+		Name string `json:"name"`
+		URL  string `json:"url"`
+	} `json:"idps,omitempty"`
+}
+
+// rendreHotee sert la page hébergée Vue 3 (hosted.html embarqué) avec
+// les données injectées ; sans bundle buildé, repli sur le HTML
+// serveur historique (corpsFallback).
+func (s *Serveur) rendreHotee(w http.ResponseWriter, pool *domaine.Pool, titre, corpsFallback string, d donneesPageHotee) {
+	d.Title = titre
+	d.PoolName = "Gognito"
+	d.Color = "#5b5bd6"
+	if pool != nil {
+		d.PoolName = pool.Name
+		if pool.HostedUICouleur != "" {
+			d.Color = pool.HostedUICouleur
+		}
+		d.LogoURL = pool.HostedUILogoURL
+	}
+	if s.IHM != nil {
+		if contenu, err := fs.ReadFile(s.IHM, "hosted.html"); err == nil &&
+			strings.Contains(string(contenu), "<!--GOGNITO_HOSTED_DATA-->") {
+			brut, err := json.Marshal(d)
+			if err == nil {
+				// Échapper </script> éventuel dans les données.
+				brut = []byte(strings.ReplaceAll(string(brut), "</", `<\/`))
+				page := strings.Replace(string(contenu), "<!--GOGNITO_HOSTED_DATA-->",
+					"<script>window.__GOGNITO_HOSTED__="+string(brut)+"</script>", 1)
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				w.Header().Set("Cache-Control", "no-cache")
+				_, _ = w.Write([]byte(page))
+				return
+			}
+		}
+	}
+	s.pageHotee(w, pool, titre, corpsFallback)
+}
 
 func (s *Serveur) pageHotee(w http.ResponseWriter, pool *domaine.Pool, titre, corps string) {
 	couleur := "#5b5bd6"
@@ -207,6 +261,7 @@ func (s *Serveur) pageLogin(w http.ResponseWriter, r *http.Request, erreur strin
 		`<label>Email ou nom d'utilisateur<input name="username" required autocomplete="username"></label>
 <label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
 <button type="submit">Se connecter</button></form>`
+	donnees := donneesPageHotee{Page: "login", ClientID: clientID, OAuth: oauth, Error: erreur}
 	// Boutons fédérés : IdP du pool (ou ceux autorisés par le client).
 	if pool != nil {
 		if idps, _, err := s.Service.ListIdentityProviders(pool.ID, 60, ""); err == nil {
@@ -229,13 +284,17 @@ func (s *Serveur) pageLogin(w http.ResponseWriter, r *http.Request, erreur strin
 				}
 				corps += fmt.Sprintf(`<a class="idp" href="/oauth2/authorize?%s">Se connecter avec %s</a>`,
 					params.Encode(), html.EscapeString(idp.Name))
+				donnees.IdPs = append(donnees.IdPs, struct {
+					Name string `json:"name"`
+					URL  string `json:"url"`
+				}{idp.Name, "/oauth2/authorize?" + params.Encode()})
 			}
 		}
 	}
 	corps += fmt.Sprintf(`<p><a href="/signup?client_id=%s&oauth=%s">Créer un compte</a> ·
 <a href="/forgotPassword?client_id=%s&oauth=%s">Mot de passe oublié ?</a></p>`,
 		url.QueryEscape(clientID), url.QueryEscape(oauth), url.QueryEscape(clientID), url.QueryEscape(oauth))
-	s.pageHotee(w, pool, "Connexion", corps)
+	s.rendreHotee(w, pool, "Connexion", corps, donnees)
 }
 
 func (s *Serveur) poserSessionHotee(w http.ResponseWriter, u *domaine.Utilisateur) {
@@ -268,7 +327,10 @@ func (s *Serveur) pageChallenge(w http.ResponseWriter, pool *domaine.Pool, clien
 		champCache("session", session) +
 		`<label>Code<input name="code" required autocomplete="one-time-code"></label>
 <button type="submit">Valider</button></form>`
-	s.pageHotee(w, pool, "Vérification", corps)
+	s.rendreHotee(w, pool, "Vérification", corps, donneesPageHotee{
+		Page: "challenge", ClientID: clientID, OAuth: oauth,
+		Username: username, Challenge: challenge, Session: session,
+	})
 }
 
 func (s *Serveur) postLogin(w http.ResponseWriter, r *http.Request) {
@@ -327,7 +389,7 @@ func (s *Serveur) pageSignup(w http.ResponseWriter, r *http.Request, erreur stri
 <label>Mot de passe<input name="password" type="password" required autocomplete="new-password"></label>
 <button type="submit">Créer mon compte</button></form>
 <p><a href="/login?client_id=` + url.QueryEscape(clientID) + `&oauth=` + url.QueryEscape(oauth) + `">Déjà un compte ? Se connecter</a></p>`
-	s.pageHotee(w, pool, "Inscription", corps)
+	s.rendreHotee(w, pool, "Inscription", corps, donneesPageHotee{Page: "signup", ClientID: clientID, OAuth: oauth, Error: erreur})
 }
 
 func (s *Serveur) postSignup(w http.ResponseWriter, r *http.Request) {
@@ -349,7 +411,9 @@ func (s *Serveur) postSignup(w http.ResponseWriter, r *http.Request) {
 <form method="post" action="/signup/confirm">` +
 		champCache("client_id", clientID) + champCache("oauth", oauth) + champCache("username", email) +
 		`<label>Code<input name="code" required></label><button type="submit">Confirmer</button></form>`
-	s.pageHotee(w, pool, "Confirmation", corps)
+	s.rendreHotee(w, pool, "Confirmation", corps, donneesPageHotee{
+		Page: "signup-confirm", ClientID: clientID, OAuth: oauth, Username: email,
+	})
 }
 
 func (s *Serveur) postSignupConfirm(w http.ResponseWriter, r *http.Request) {
@@ -357,7 +421,9 @@ func (s *Serveur) postSignupConfirm(w http.ResponseWriter, r *http.Request) {
 	clientID, oauth := r.Form.Get("client_id"), r.Form.Get("oauth")
 	_, pool := s.poolClient(clientID)
 	if err := s.Service.ConfirmSignUpHotee(clientID, r.Form.Get("username"), r.Form.Get("code")); err != nil {
-		s.pageHotee(w, pool, "Confirmation", `<p class="erreur">`+html.EscapeString(err.Error())+`</p>`)
+		s.rendreHotee(w, pool, "Confirmation", `<p class="erreur">`+html.EscapeString(err.Error())+`</p>`,
+			donneesPageHotee{Page: "signup-confirm", ClientID: clientID, OAuth: oauth,
+				Username: r.Form.Get("username"), Error: err.Error()})
 		return
 	}
 	http.Redirect(w, r, "/login?client_id="+url.QueryEscape(clientID)+"&oauth="+url.QueryEscape(oauth), http.StatusFound)
@@ -375,7 +441,7 @@ func (s *Serveur) pageForgot(w http.ResponseWriter, r *http.Request, erreur stri
 		champCache("client_id", clientID) + champCache("oauth", oauth) +
 		`<label>Email<input name="username" required></label>
 <button type="submit">Recevoir un code</button></form>`
-	s.pageHotee(w, pool, "Mot de passe oublié", corps)
+	s.rendreHotee(w, pool, "Mot de passe oublié", corps, donneesPageHotee{Page: "forgot", ClientID: clientID, OAuth: oauth, Error: erreur})
 }
 
 func (s *Serveur) postForgot(w http.ResponseWriter, r *http.Request) {
@@ -393,7 +459,9 @@ func (s *Serveur) postForgot(w http.ResponseWriter, r *http.Request) {
 		`<label>Code<input name="code" required></label>
 <label>Nouveau mot de passe<input name="password" type="password" required></label>
 <button type="submit">Réinitialiser</button></form>`
-	s.pageHotee(w, pool, "Nouveau mot de passe", corps)
+	s.rendreHotee(w, pool, "Nouveau mot de passe", corps, donneesPageHotee{
+		Page: "forgot-confirm", ClientID: clientID, OAuth: oauth, Username: username,
+	})
 }
 
 func (s *Serveur) postForgotConfirm(w http.ResponseWriter, r *http.Request) {
@@ -402,7 +470,9 @@ func (s *Serveur) postForgotConfirm(w http.ResponseWriter, r *http.Request) {
 	_, pool := s.poolClient(clientID)
 	if err := s.Service.ConfirmForgotPasswordHotee(clientID, r.Form.Get("username"),
 		r.Form.Get("code"), r.Form.Get("password")); err != nil {
-		s.pageHotee(w, pool, "Nouveau mot de passe", `<p class="erreur">`+html.EscapeString(err.Error())+`</p>`)
+		s.rendreHotee(w, pool, "Nouveau mot de passe", `<p class="erreur">`+html.EscapeString(err.Error())+`</p>`,
+			donneesPageHotee{Page: "forgot-confirm", ClientID: clientID, OAuth: oauth,
+				Username: r.Form.Get("username"), Error: err.Error()})
 		return
 	}
 	http.Redirect(w, r, "/login?client_id="+url.QueryEscape(clientID)+"&oauth="+url.QueryEscape(oauth), http.StatusFound)

@@ -1,0 +1,101 @@
+# =============================================================================
+# COPIE MANUELLE REQUISE (Nicolas) :
+#   cp ci/provisioning-e2e.yml .github/workflows/provisioning-e2e.yml
+# puis commit + push. Le connecteur GitHub de Muse n'a pas la permission
+# `workflows` : ce fichier vit donc dans ci/ en attendant ta copie, comme
+# ci.yml en son temps. Aucun secret requis (identifiants locaux factices).
+#
+# Ce que fait ce job : build complet (front Vue 3 + binaire Go), lancement
+# de Gognito seedé en mémoire sur le port 9229, exécution de
+# examples/provisioning.sh contre lui (AWS CLI préinstallée sur les runners
+# GitHub : c'est le chemin « mêmes commandes qu'en production » qui est
+# testé), puis arrêt propre par SIGTERM avec vérification du code de sortie.
+# =============================================================================
+name: Provisioning e2e
+
+on:
+  push:
+    paths:
+      - "cmd/**"
+      - "internal/**"
+      - "web/**"
+      - "examples/provisioning.sh"
+      - "cognito-seed.exemple.yaml"
+      - "ci/provisioning-e2e.yml"
+      - ".github/workflows/provisioning-e2e.yml"
+  pull_request:
+    paths:
+      - "cmd/**"
+      - "internal/**"
+      - "web/**"
+      - "examples/provisioning.sh"
+      - "cognito-seed.exemple.yaml"
+      - "ci/provisioning-e2e.yml"
+      - ".github/workflows/provisioning-e2e.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  provisioning:
+    name: Binaire seedé + examples/provisioning.sh
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build (front Vue 3 + binaire Go)
+        run: bash scripts/build.sh
+
+      - name: Lancer Gognito seedé (mémoire, port 9229)
+        env:
+          COGNITO_LOCAL_DB: ":memory:"
+          COGNITO_LOCAL_SEED: cognito-seed.exemple.yaml
+          COGNITO_LOCAL_DEV_CODES: "on"
+        run: |
+          ./bin/gognito > gognito.log 2>&1 &
+          echo $! > gognito.pid
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:9229/healthz; then
+              echo
+              echo "Gognito prêt."
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "Gognito n'a pas démarré, logs :"
+          cat gognito.log
+          exit 1
+
+      - name: Provisioning de bout en bout
+        run: bash examples/provisioning.sh http://127.0.0.1:9229
+
+      - name: Arrêt propre (SIGTERM, code de sortie 0 attendu)
+        if: always()
+        run: |
+          if [ -f gognito.pid ]; then
+            kill -TERM "$(cat gognito.pid)"
+            # wait dans le même shell n'est pas possible (processus d'une
+            # étape précédente) : on vérifie la disparition du processus.
+            for i in $(seq 1 40); do
+              kill -0 "$(cat gognito.pid)" 2>/dev/null || { echo "Arrêt propre confirmé."; exit 0; }
+              sleep 0.25
+            done
+            echo "Le processus ne s'est pas arrêté après SIGTERM (10 s)."
+            exit 1
+          fi
+
+      - name: Logs Gognito (en cas d'échec)
+        if: failure()
+        run: cat gognito.log || true

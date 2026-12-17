@@ -10,6 +10,21 @@ exposer, ne pas utiliser en production (voir
 
 ## État du projet
 
+**Phase 5 — Consolidation** (0.6.0) : fermeture des tâches restantes
+des phases 0-4 — Vue Router et recherche globale Ctrl+K dans l'IHM,
+filtre par groupe, lien fiche utilisateur → codes, tests IHM
+automatisés (Vitest), pages hébergées en Vue 3, et **conformité
+externe prouvée** contre le binaire réel : jose (JWKS), openid-client
+(discovery + code/PKCE), SDK AWS Go v2 et **Amplify** (signUp, SRP,
+MFA TOTP) dans [`tests/conformance/`](tests/conformance/README.md) —
+qui a révélé et fait corriger les suffixes d'ID de pool non
+alphanumériques incompatibles SRP/Amplify. Docker multi-arch et tests
+conteneur scriptés ([guide](docs/guide-docker.md), à valider en CI,
+Docker absent de la VM de dev), jobs CI prêts à copier dans `ci/`,
+[guide d'acceptation ArduinoBlock](docs/guide-acceptation-arduinoblock.md).
+Restent ouverts, honnêtement : validation Docker/CI par Nicolas,
+acceptation dans l'application ArduinoBlock, relecture des libellés.
+
 **Phase 4 — Extensions** (0.5.0) : Hosted UI locale (`/login`,
 `/signup`, `/forgotPassword`) et OAuth2/OIDC par pool (discovery,
 authorization code + PKCE, implicit, `client_credentials` avec scopes
@@ -113,12 +128,12 @@ l'IHM « Codes locaux » ; en option par email local (Mailpit) et via
 
 - **Local uniquement** : pas d'exposition Internet, comptes de test.
 - Signature SigV4 des appels admin acceptée mais **non vérifiée**
-  (ADR-0009) ; l'administration complète arrive en phase 2.
+  (ADR-0009).
 - Les JWT déjà émis restent valides jusqu'à expiration, même après
   `GlobalSignOut` — comme le vrai Cognito. Seuls les refresh tokens
   sont révoqués.
-- Pas de Hosted UI/OIDC ni d'Identity Pools (phase 4) ; domaines et
-  identity providers sont des CRUD simulés sans fédération réelle.
+- Fédération simulée localement (IdP OIDC intégré, SAML non signé),
+  credentials Identity Pools factices : rien ne parle à AWS.
 - Import CSV : pas de S3 réel — CSV fourni via l'extension locale
   `CsvContent`, l'IHM, ou déposé en `PUT` sur l'URL pré-signée simulée
   `/_local/import-upload/{jobId}` ; traitement synchrone local.
@@ -131,7 +146,7 @@ l'IHM « Codes locaux » ; en option par email local (Mailpit) et via
 
 - [`docs/`](docs/README.md) — 14 specs fonctionnelles (SPEC-00 à
   SPEC-13) et 13 ADR avec diagrammes Mermaid.
-- [`planification/`](planification/README.md) — 5 phases, 24 lots,
+- [`planification/`](planification/README.md) — phases 0 à 5 (consolidation), 24 lots,
   83 fonctionnalités, 311 tâches ; [kanban](planification/KANBAN.md).
 - [`web/`](web/README.md) — IHM Vue 3 + TypeScript + Vite, embarquée
   dans le binaire via `go:embed`.
@@ -141,8 +156,9 @@ l'IHM « Codes locaux » ; en option par email local (Mailpit) et via
 ```bash
 bash scripts/build.sh   # front Vue 3 + binaire Go -> bin/gognito
 bash scripts/dev.sh     # Go + Vite en rechargement à chaud
-bash scripts/test.sh    # go vet + tests Go, typecheck front, liens docs
-bash scripts/docker.sh  # image Docker multi-étapes (scratch)
+bash scripts/test.sh    # go vet + tests Go, typecheck + tests IHM, liens docs
+bash scripts/docker.sh  # image Docker multi-étapes (scratch), --multiarch buildx
+bash scripts/test-docker.sh  # tests conteneur + budget taille (40 Mio)
 python3 scripts/kanban.py demarrer|terminer|rouvrir <ID de tâche>
 ```
 

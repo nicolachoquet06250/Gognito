@@ -18,9 +18,14 @@ COPY --from=front /src/web/dist web/dist
 RUN CGO_ENABLED=0 go build -trimpath \
   -ldflags "-s -w -X github.com/nicolachoquet06250/Gognito/internal/protocole.Version=$(cat VERSION)" \
   -o /gognito ./cmd/gognito
+# Répertoire de données appartenant à l'utilisateur non-root : un volume
+# nommé monté sur /data hérite de cette propriété à sa première
+# initialisation, sinon SQLite ne pourrait pas y créer la base.
+RUN mkdir -p /data && chown 65534:65534 /data
 
 FROM scratch
 COPY --from=go /gognito /gognito
+COPY --from=go --chown=65534:65534 /data /data
 USER 65534:65534
 ENV COGNITO_LOCAL_HOST=0.0.0.0 COGNITO_LOCAL_DB=/data/gognito.db
 EXPOSE 9229

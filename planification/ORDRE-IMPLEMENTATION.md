@@ -8,8 +8,8 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 1 | [P0-L1-F01 — Validation des décisions ouvertes](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) | Critique | P0 / L1 | 4/4 | Terminé |
 | 2 | [P0-L1-F02 — Dépôt Git et conventions de travail](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) | Critique | P0 / L1 | 4/4 | Terminé |
 | 3 | [P0-L2-F01 — Squelette Go du binaire unique](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) | Critique | P0 / L2 | 4/4 | Terminé |
-| 4 | [P0-L2-F02 — Squelette Vue 3 embarqué via go:embed](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) | Critique | P0 / L2 | 3/4 | En cours |
-| 5 | [P0-L1-F03 — Maquette de l'IHM Vue 3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) | Haute | P0 / L1 | 4/5 | En cours |
+| 4 | [P0-L2-F02 — Squelette Vue 3 embarqué via go:embed](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) | Critique | P0 / L2 | 4/4 | Terminé |
+| 5 | [P0-L1-F03 — Maquette de l'IHM Vue 3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) | Haute | P0 / L1 | 5/5 | Terminé |
 | 6 | [P0-L2-F03 — CI build, tests et image Docker](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) | Haute | P0 / L2 | 4/4 | Terminé |
 | 7 | [P0-L2-F04 — Scripts de développement](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F04-scripts-dev.md) | Moyenne | P0 / L2 | 3/3 | Terminé |
 | 8 | [P1-L1-F01 — Configuration, logs structurés, healthz](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F01-configuration-logs-healthz.md) | Critique | P1 / L1 | 4/4 | Terminé |
@@ -22,22 +22,22 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 15 | [P1-L3-F02 — ConfirmSignUp et ResendConfirmationCode](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F02-confirm-resend.md) | Critique | P1 / L3 | 4/4 | Terminé |
 | 16 | [P1-L3-F04 — ForgotPassword, ConfirmForgotPassword, ChangePassword](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F04-forgot-change-password.md) | Critique | P1 / L3 | 5/5 | Terminé |
 | 17 | [P1-L4-F01 — InitiateAuth USER_PASSWORD_AUTH](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F01-initiate-auth-password.md) | Critique | P1 / L4 | 5/5 | Terminé |
-| 18 | [P1-L4-F02 — JWT RS256, claims Cognito et JWKS](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) | Critique | P1 / L4 | 5/6 | En cours |
+| 18 | [P1-L4-F02 — JWT RS256, claims Cognito et JWKS](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F02-jwt-jwks.md) | Critique | P1 / L4 | 6/6 | Terminé |
 | 19 | [P1-L4-F03 — Refresh tokens, REFRESH_TOKEN_AUTH, révocation](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F03-refresh-revocation.md) | Critique | P1 / L4 | 5/5 | Terminé |
 | 20 | [P1-L4-F04 — Sessions de challenge opaques](phase-1-mvp-drop-in/lot-4-authentification-et-jetons/F04-sessions-challenge.md) | Critique | P1 / L4 | 4/4 | Terminé |
 | 21 | [P1-L5-F01 — AssociateSoftwareToken et VerifySoftwareToken](phase-1-mvp-drop-in/lot-5-mfa-totp/F01-associate-verify-totp.md) | Critique | P1 / L5 | 4/4 | Terminé |
 | 22 | [P1-L5-F03 — Challenges SOFTWARE_TOKEN_MFA et MFA_SETUP](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) | Critique | P1 / L5 | 4/4 | Terminé |
 | 23 | [P1-L6-F01 — API interne /_ui/api et garde-fous](phase-1-mvp-drop-in/lot-6-ihm-socle/F01-api-interne-ihm.md) | Critique | P1 / L6 | 4/4 | Terminé |
 | 24 | [P1-L7-F01 — Image Docker scratch et compose d'exemple](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) | Critique | P1 / L7 | 2/5 | En cours |
-| 25 | [P1-L7-F02 — Tests de conformité du MVP](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) | Critique | P1 / L7 | 3/4 | En cours |
+| 25 | [P1-L7-F02 — Tests de conformité du MVP](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) | Critique | P1 / L7 | 4/4 | Terminé |
 | 26 | [P1-L7-F03 — Acceptation ArduinoBlock Studio sans mode dev](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F03-acceptation-arduinoblock.md) | Critique | P1 / L7 | 0/4 | À faire |
 | 27 | [P1-L2-F03 — Livraison locale : logs, Mailpit, /_dev/codes](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F03-livraison-locale-codes.md) | Haute | P1 / L2 | 5/5 | Terminé |
 | 28 | [P1-L3-F03 — GetUser et DeleteUser](phase-1-mvp-drop-in/lot-3-inscription-et-compte/F03-getuser-deleteuser.md) | Haute | P1 / L3 | 4/4 | Terminé |
 | 29 | [P1-L5-F02 — SetUserMFAPreference et état MFA dans GetUser](phase-1-mvp-drop-in/lot-5-mfa-totp/F02-preferences-mfa.md) | Haute | P1 / L5 | 4/4 | Terminé |
-| 30 | [P1-L6-F02 — Shell IHM et design system](phase-1-mvp-drop-in/lot-6-ihm-socle/F02-shell-design-system.md) | Haute | P1 / L6 | 4/5 | En cours |
+| 30 | [P1-L6-F02 — Shell IHM et design system](phase-1-mvp-drop-in/lot-6-ihm-socle/F02-shell-design-system.md) | Haute | P1 / L6 | 5/5 | Terminé |
 | 31 | [P1-L6-F03 — Vue d'ensemble et configuration à copier](phase-1-mvp-drop-in/lot-6-ihm-socle/F03-vue-ensemble.md) | Haute | P1 / L6 | 3/3 | Terminé |
-| 32 | [P1-L6-F04 — Consultation pools, applications, groupes, utilisateurs](phase-1-mvp-drop-in/lot-6-ihm-socle/F04-consultation-pools-utilisateurs.md) | Haute | P1 / L6 | 3/4 | En cours |
-| 33 | [P1-L6-F05 — Codes et messages locaux dans l'IHM](phase-1-mvp-drop-in/lot-6-ihm-socle/F05-codes-locaux-ihm.md) | Haute | P1 / L6 | 2/3 | En cours |
+| 32 | [P1-L6-F04 — Consultation pools, applications, groupes, utilisateurs](phase-1-mvp-drop-in/lot-6-ihm-socle/F04-consultation-pools-utilisateurs.md) | Haute | P1 / L6 | 4/4 | Terminé |
+| 33 | [P1-L6-F05 — Codes et messages locaux dans l'IHM](phase-1-mvp-drop-in/lot-6-ihm-socle/F05-codes-locaux-ihm.md) | Haute | P1 / L6 | 3/3 | Terminé |
 | 34 | [P1-L6-F06 — Testeur de connexion et décodage JWT](phase-1-mvp-drop-in/lot-6-ihm-socle/F06-testeur-connexion.md) | Haute | P1 / L6 | 4/4 | Terminé |
 | 35 | [P1-L7-F04 — Documentation de démarrage rapide et limites](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F04-doc-demarrage-rapide.md) | Moyenne | P1 / L7 | 3/3 | Terminé |
 | 36 | [P2-L1-F01 — CRUD des user pools](phase-2-administration-complete/lot-1-pools-et-clients-crud/F01-crud-user-pools.md) | Critique | P2 / L1 | 4/4 | Terminé |
@@ -52,9 +52,9 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 45 | [P2-L3-F03 — AdminSetUserPassword et AdminResetUserPassword](phase-2-administration-complete/lot-3-utilisateurs-admin/F03-admin-mots-de-passe.md) | Haute | P2 / L3 | 3/3 | Terminé |
 | 46 | [P2-L3-F04 — ListUsers avec filtres et pagination](phase-2-administration-complete/lot-3-utilisateurs-admin/F04-list-users.md) | Haute | P2 / L3 | 4/4 | Terminé |
 | 47 | [P2-L4-F02 — USER_SRP_AUTH et challenge PASSWORD_VERIFIER](phase-2-administration-complete/lot-4-auth-admin-et-srp/F02-user-srp-auth.md) | Haute | P2 / L4 | 5/5 | Terminé |
-| 48 | [P2-L5-F01 — IHM : CRUD pools et applications](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) | Haute | P2 / L5 | 3/4 | En cours |
-| 49 | [P2-L5-F02 — IHM : CRUD utilisateurs et groupes](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) | Haute | P2 / L5 | 4/5 | En cours |
-| 50 | [P2-L6-F02 — Compatibilité Amplify sur SRP](phase-2-administration-complete/lot-6-conformite-phase-2/F02-compat-amplify-srp.md) | Haute | P2 / L6 | 0/2 | À faire |
+| 48 | [P2-L5-F01 — IHM : CRUD pools et applications](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) | Haute | P2 / L5 | 4/4 | Terminé |
+| 49 | [P2-L5-F02 — IHM : CRUD utilisateurs et groupes](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) | Haute | P2 / L5 | 5/5 | Terminé |
+| 50 | [P2-L6-F02 — Compatibilité Amplify sur SRP](phase-2-administration-complete/lot-6-conformite-phase-2/F02-compat-amplify-srp.md) | Haute | P2 / L6 | 2/2 | Terminé |
 | 51 | [P2-L4-F03 — AdminUserGlobalSignOut et AdminSetUserMFAPreference](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) | Moyenne | P2 / L4 | 3/3 | Terminé |
 | 52 | [P2-L5-F03 — IHM : seed exportable et réglages locaux](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) | Moyenne | P2 / L5 | 3/3 | Terminé |
 | 53 | [P2-L5-F04 — IHM : aide contextuelle et anglais](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) | Moyenne | P2 / L5 | 2/3 | En cours |
@@ -73,8 +73,8 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 66 | [P3-L4-F04 — IHM : écrans de la fidélité étendue](phase-3-fidelite-etendue/lot-4-robustesse/F04-ihm-phase-3.md) | Moyenne | P3 / L4 | 3/3 | Terminé |
 | 67 | [P3-L3-F02 — Tags de ressources](phase-3-fidelite-etendue/lot-3-admin-etendu/F02-tags.md) | Basse | P3 / L3 | 3/3 | Terminé |
 | 68 | [P3-L3-F04 — AdminDeleteUserAttributes et appareils admin](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) | Basse | P3 / L3 | 3/3 | Terminé |
-| 69 | [P4-L1-F01 — Pages de connexion hébergées](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) | Moyenne | P4 / L1 | 2/3 | En cours |
-| 70 | [P4-L1-F02 — OAuth2 authorization code, PKCE, userinfo, logout](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) | Moyenne | P4 / L1 | 3/4 | En cours |
+| 69 | [P4-L1-F01 — Pages de connexion hébergées](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) | Moyenne | P4 / L1 | 3/3 | Terminé |
+| 70 | [P4-L1-F02 — OAuth2 authorization code, PKCE, userinfo, logout](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) | Moyenne | P4 / L1 | 4/4 | Terminé |
 | 71 | [P4-L2-F01 — Fournisseur d'identité OIDC simulé](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) | Moyenne | P4 / L2 | 3/3 | Terminé |
 | 72 | [P4-L3-F01 — Webhooks pre-signup, post-confirmation, pre/post-auth](phase-4-extensions/lot-3-triggers-webhooks/F01-webhooks-cycle-vie.md) | Moyenne | P4 / L3 | 3/3 | Terminé |
 | 73 | [P4-L4-F01 — GetId et GetOpenIdToken](phase-4-extensions/lot-4-identity-pools-simules/F01-getid-openid.md) | Moyenne | P4 / L4 | 3/3 | Terminé |

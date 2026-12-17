@@ -1,0 +1,1 @@
+{"dependencies":{"aws-amplify":"^6.22.3"},"description":"Conformité externe Gognito : aws-amplify v6 (signUp/confirm/signIn SRP/session/TOTP)","name":"gognito-conformance-amplify","private":true,"scripts":{"test":"node index.mjs"},"type":"module","version":"0.1.0"}

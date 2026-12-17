@@ -12,7 +12,7 @@ L'équivalent local du managed login, dans le thème de l'IHM.
 
 ## Tâches
 
-- [~] P4-L1-F01-T1 (Moyenne) — Domaine local du pool et pages login/signup/mot de passe oublié en Vue 3
+- [x] P4-L1-F01-T1 (Moyenne) — Domaine local du pool et pages login/signup/mot de passe oublié en Vue 3
 - [x] P4-L1-F01-T2 (Moyenne) — Personnalisation minimale : nom, logo, couleurs du pool
 - [x] P4-L1-F01-T3 (Moyenne) — Parcours hébergé complet avec MFA TOTP
 

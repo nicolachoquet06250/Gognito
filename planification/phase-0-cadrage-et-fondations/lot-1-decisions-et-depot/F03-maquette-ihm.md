@@ -16,7 +16,7 @@ Valider l'expérience de l'IHM avant de la coder : moderne, épurée, humainemen
 - [x] P0-L1-F03-T2 (Haute) — Maquetter codes locaux, testeur de connexion avec décodage JWT, seed et réglages
 - [x] P0-L1-F03-T3 (Haute) — Définir le design system : thèmes clair/sombre/système, sidebar, états vides guidants, confirmations destructives
 - [x] P0-L1-F03-T4 (Haute) — Faire valider la maquette par Nicolas et archiver les captures de référence
-- [ ] P0-L1-F03-T5 (Haute) — Décliner chaque écran en états vide, chargement et erreur
+- [x] P0-L1-F03-T5 (Haute) — Décliner chaque écran en états vide, chargement et erreur
 
 ## Critère de fin
 
