@@ -12,10 +12,10 @@ CRUD simulé des ressources qui préparent la phase 4, sans fédération réelle
 
 ## Tâches
 
-- [ ] P3-L3-F03-T1 (Moyenne) — Create/Describe/Update/DeleteUserPoolDomain en simulation locale documentée
-- [ ] P3-L3-F03-T2 (Moyenne) — Resource servers et scopes personnalisés dans les access tokens
-- [ ] P3-L3-F03-T3 (Moyenne) — Identity providers CRUD simulé, aucun appel externe
-- [ ] P3-L3-F03-T4 (Moyenne) — Tests CRUD et scopes dans les jetons
+- [x] P3-L3-F03-T1 (Moyenne) — Create/Describe/Update/DeleteUserPoolDomain en simulation locale documentée
+- [x] P3-L3-F03-T2 (Moyenne) — Resource servers et scopes personnalisés dans les access tokens
+- [x] P3-L3-F03-T3 (Moyenne) — Identity providers CRUD simulé, aucun appel externe
+- [x] P3-L3-F03-T4 (Moyenne) — Tests CRUD et scopes dans les jetons
 
 ## Critère de fin
 

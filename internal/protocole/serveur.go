@@ -32,6 +32,9 @@ type Serveur struct {
 	mu       sync.Mutex
 	codes    []domaine.LivraisonCode // derniers codes livrés (mémoire seule)
 	activite []Activite
+	// Limite de débit par opération et IP (phase 3, configurable).
+	debitMu sync.Mutex
+	debit   map[string][]time.Time
 }
 
 type Activite struct {
@@ -61,6 +64,8 @@ func (s *Serveur) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", s.healthz)
 	mux.HandleFunc("POST /{$}", s.dispatch)
+	// Dépôt CSV sur l'URL pré-signée simulée des jobs d'import (local).
+	mux.HandleFunc("PUT /_local/import-upload/", s.depotImport)
 	mux.HandleFunc("OPTIONS /{$}", s.corsPreflight)
 	if s.Config.DevCodes {
 		mux.HandleFunc("GET /_dev/codes", s.devCodes)
@@ -190,6 +195,10 @@ func (s *Serveur) dispatch(w http.ResponseWriter, r *http.Request) {
 	}
 	statut := &captureStatut{ResponseWriter: w, code: 200}
 	defer func() {
+		if panique := recover(); panique != nil {
+			// Fuzz/robustesse : jamais de panic visible, erreur AWS propre.
+			ecrireErreurAWS(statut, domaine.ErrInvalidParam("Invalid request"))
+		}
 		if s.Logger != nil {
 			s.Logger.Info("opération", "op", operation, "statut", statut.code,
 				"duree_ms", time.Since(debut).Milliseconds())
@@ -199,7 +208,15 @@ func (s *Serveur) dispatch(w http.ResponseWriter, r *http.Request) {
 		operationInconnue(statut, operation)
 		return
 	}
-	corps, err := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+	if !s.debitAutorise(operation, r) {
+		ecrireErreurAWS(statut, domaine.ErrTooManyRequests())
+		return
+	}
+	corps, err := io.ReadAll(io.LimitReader(r.Body, (1<<20)+1))
+	if len(corps) > 1<<20 {
+		ecrireErreurAWS(statut, domaine.ErrInvalidParam("Request body too large"))
+		return
+	}
 	if err != nil {
 		ecrireErreurAWS(statut, domaine.ErrInvalidParam("Unreadable body"))
 		return
@@ -250,6 +267,58 @@ func init() {
 	for op := range operationsAdmin {
 		operationsConnues[op] = true
 	}
+	for op := range operationsPhase3 {
+		operationsConnues[op] = true
+	}
+}
+
+// debitAutorise : fenêtre glissante d'une minute par opération et IP.
+// Config.RateLimitPerMinute <= 0 désactive (tests de charge locaux).
+func (s *Serveur) debitAutorise(operation string, r *http.Request) bool {
+	if s.Config == nil || s.Config.RateLimitPerMinute <= 0 {
+		return true
+	}
+	ip := r.RemoteAddr
+	if i := strings.LastIndex(ip, ":"); i > 0 {
+		ip = ip[:i]
+	}
+	cle := operation + "|" + ip
+	maintenant := time.Now()
+	s.debitMu.Lock()
+	defer s.debitMu.Unlock()
+	if s.debit == nil {
+		s.debit = map[string][]time.Time{}
+	}
+	var recentes []time.Time
+	for _, t := range s.debit[cle] {
+		if maintenant.Sub(t) < time.Minute {
+			recentes = append(recentes, t)
+		}
+	}
+	if len(recentes) >= s.Config.RateLimitPerMinute {
+		s.debit[cle] = recentes
+		return false
+	}
+	s.debit[cle] = append(recentes, maintenant)
+	return true
+}
+
+func (s *Serveur) depotImport(w http.ResponseWriter, r *http.Request) {
+	if s.Service == nil {
+		http.NotFound(w, r)
+		return
+	}
+	jobID := strings.TrimPrefix(r.URL.Path, "/_local/import-upload/")
+	corps, err := io.ReadAll(io.LimitReader(r.Body, 5<<20))
+	if err != nil || jobID == "" || strings.Contains(jobID, "/") {
+		ecrireErreurAWS(w, domaine.ErrInvalidParam("Invalid import upload"))
+		return
+	}
+	if err := s.Service.DeposerCSVImport(jobID, string(corps)); err != nil {
+		ecrireErreurAWS(w, err)
+		return
+	}
+	w.WriteHeader(http.StatusOK)
 }
 
 func operationInconnue(w http.ResponseWriter, operation string) {
@@ -309,11 +378,18 @@ func reponseAuth(res *domaine.ResultatAuth) map[string]any {
 	if res.Jetons.RefreshToken != "" {
 		resultat["RefreshToken"] = res.Jetons.RefreshToken
 	}
+	if res.DeviceKey != "" {
+		resultat["NewDeviceMetadata"] = map[string]any{
+			"DeviceKey": res.DeviceKey, "DeviceGroupKey": res.DeviceGroupKey}
+	}
 	return map[string]any{"AuthenticationResult": resultat, "ChallengeParameters": map[string]string{}}
 }
 
 func (s *Serveur) executer(operation string, req map[string]any) (map[string]any, error) {
 	svc := s.Service
+	if operationsPhase3[operation] {
+		return s.executerPhase3(operation, req)
+	}
 	if operationsAdmin[operation] {
 		return s.executerAdmin(operation, req)
 	}
@@ -398,12 +474,7 @@ func (s *Serveur) executer(operation string, req map[string]any) (map[string]any
 		}
 		return reponse, nil
 	case "SetUserMFAPreference":
-		enabled, preferred := false, false
-		if reglages, ok := req["SoftwareTokenMfaSettings"].(map[string]any); ok {
-			enabled, _ = reglages["Enabled"].(bool)
-			preferred, _ = reglages["PreferredMfa"].(bool)
-		}
-		err := svc.SetUserMFAPreference(chaine(req, "AccessToken"), enabled, preferred)
+		err := svc.SetUserMFAPreferenceComplet(chaine(req, "AccessToken"), reglagesMFADe(req))
 		return map[string]any{}, err
 	case "ChangePassword":
 		err := svc.ChangePassword(chaine(req, "AccessToken"),
@@ -427,10 +498,10 @@ func (s *Serveur) executer(operation string, req map[string]any) (map[string]any
 			"UserStatus":     u.Status,
 			"Enabled":        u.Enabled,
 		}
-		if u.TOTPEnabled && u.TOTPVerified {
-			reponse["UserMFASettingList"] = []string{"SOFTWARE_TOKEN_MFA"}
-			if u.TOTPPreferred {
-				reponse["PreferredMfaSetting"] = "SOFTWARE_TOKEN_MFA"
+		if liste, prefere := domaine.FacteursMFA(u); len(liste) > 0 {
+			reponse["UserMFASettingList"] = liste
+			if prefere != "" {
+				reponse["PreferredMfaSetting"] = prefere
 			}
 		}
 		return reponse, nil

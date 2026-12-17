@@ -19,6 +19,12 @@ type Memoire struct {
 	refresh      map[string]*domaine.RefreshToken
 	sessions     map[string]*domaine.SessionChallenge
 	cles         map[string]*domaine.CleSignature
+	objets       map[string]objetMemoire
+}
+
+type objetMemoire struct {
+	poolID string
+	data   []byte
 }
 
 func NouvelleMemoire() *Memoire {
@@ -48,6 +54,7 @@ func (m *Memoire) Reset() error {
 	m.refresh = map[string]*domaine.RefreshToken{}
 	m.sessions = map[string]*domaine.SessionChallenge{}
 	m.cles = map[string]*domaine.CleSignature{}
+	m.objets = map[string]objetMemoire{}
 	return nil
 }
 
@@ -262,3 +269,41 @@ func (m *Memoire) DeleteCle(poolID string) error {
 
 var _ domaine.Stockage = (*Memoire)(nil)
 var _ domaine.Stockage = (*SQLite)(nil)
+
+func (m *Memoire) PutObjet(kind, cle, poolID string, data []byte) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.objets[kind+"|"+cle] = objetMemoire{poolID: poolID, data: append([]byte{}, data...)}
+	return nil
+}
+func (m *Memoire) GetObjet(kind, cle string) ([]byte, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	o, ok := m.objets[kind+"|"+cle]
+	if !ok {
+		return nil, nil
+	}
+	return append([]byte{}, o.data...), nil
+}
+func (m *Memoire) ListObjets(kind, poolID string) ([][]byte, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	var cles []string
+	for k, o := range m.objets {
+		if len(k) > len(kind) && k[:len(kind)+1] == kind+"|" && (poolID == "" || o.poolID == poolID) {
+			cles = append(cles, k)
+		}
+	}
+	sort.Strings(cles)
+	var out [][]byte
+	for _, k := range cles {
+		out = append(out, append([]byte{}, m.objets[k].data...))
+	}
+	return out, nil
+}
+func (m *Memoire) DeleteObjet(kind, cle string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	delete(m.objets, kind+"|"+cle)
+	return nil
+}

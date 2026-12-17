@@ -10,6 +10,19 @@ exposer, ne pas utiliser en production (voir
 
 ## État du projet
 
+**Phase 3 — Fidélité étendue** (0.4.0) : attributs et alias
+(`UpdateUserAttributes`, vérification email/téléphone par code local,
+`custom:*` avec schéma, alias email/téléphone, prévention
+d'énumération), SMS MFA simulé avec choix du facteur
+(`SELECT_MFA_TYPE`), rotation du refresh token et
+`GetTokensFromRefreshToken`, appareils de confiance (remembered =
+MFA contourné, challenge `DEVICE_SRP_AUTH`), import d'utilisateurs
+CSV (S3 simulé localement), tags, domaines/resource servers/identity
+providers simulés, limite de débit configurable
+(`COGNITO_LOCAL_RATE_LIMIT`, `TooManyRequestsException`), fuzz du
+protocole et écran IHM « Fidélité étendue ». Guide :
+[docs/guide-fidelite-etendue.md](docs/guide-fidelite-etendue.md).
+
 **Phase 2 — Administration complète** (0.3.0) : en plus du MVP drop-in
 de la phase 1 (les 14 opérations ArduinoBlock Studio, JWT RS256/JWKS,
 TOTP réel, seed YAML idempotent, codes locaux), les opérations
@@ -77,12 +90,13 @@ COGNITO_CLIENT_SECRET=secret-local-arduino-block
 | `CORS_ORIGIN` | `*` | comme le vrai `cognito-idp` |
 | `LOG_LEVEL` | `info` | logs JSON sur stdout, sans secret ni jeton |
 | `KEY` | fichier `<db>.key` (0600) | clé AES-256 base64/hex des secrets au repos |
+| `RATE_LIMIT` | `600` | requêtes/minute par opération et IP, `0` désactive (charge locale) |
 
 Les codes de confirmation/reset sont toujours dans les logs et dans
 l'IHM « Codes locaux » ; en option par email local (Mailpit) et via
 `/_dev/codes` si activé explicitement.
 
-## Limites assumées (phase 1)
+## Limites assumées
 
 - **Local uniquement** : pas d'exposition Internet, comptes de test.
 - Signature SigV4 des appels admin acceptée mais **non vérifiée**
@@ -90,7 +104,12 @@ l'IHM « Codes locaux » ; en option par email local (Mailpit) et via
 - Les JWT déjà émis restent valides jusqu'à expiration, même après
   `GlobalSignOut` — comme le vrai Cognito. Seuls les refresh tokens
   sont révoqués.
-- Pas de SRP, pas de Hosted UI/OIDC, pas d'Identity Pools (phases 2-4).
+- Pas de Hosted UI/OIDC ni d'Identity Pools (phase 4) ; domaines et
+  identity providers sont des CRUD simulés sans fédération réelle.
+- Import CSV : pas de S3 réel — CSV fourni via l'extension locale
+  `CsvContent`, l'IHM, ou déposé en `PUT` sur l'URL pré-signée simulée
+  `/_local/import-upload/{jobId}` ; traitement synchrone local.
+- SMS simulé : aucun envoi réel, codes dans les logs/IHM/Mailpit.
 - Le secret d'un client d'application est chiffré au repos (pas haché) :
   la vérification du `SecretHash` exige le clair côté serveur, comme
   chez AWS (ADR-0012).

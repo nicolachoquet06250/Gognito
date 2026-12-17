@@ -56,7 +56,7 @@ type environnement struct {
 	codes   []domaine.LivraisonCode
 }
 
-func nouvelEnvironnement(t *testing.T, stockage domaine.Stockage) *environnement {
+func nouvelEnvironnement(t testing.TB, stockage domaine.Stockage) *environnement {
 	t.Helper()
 	cle := make([]byte, 32)
 	for i := range cle {
@@ -439,9 +439,9 @@ func TestSeedInvalide(t *testing.T) {
 
 func TestOperationInconnueEtCORS(t *testing.T) {
 	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
-	statut, corps := env.appel(t, "CreateUserImportJob", map[string]any{})
+	statut, corps := env.appel(t, "StartWebAuthnRegistration", map[string]any{})
 	verifierType(t, statut, corps, "UnknownOperationException")
-	if !strings.Contains(corps["message"].(string), "CreateUserImportJob") {
+	if !strings.Contains(corps["message"].(string), "StartWebAuthnRegistration") {
 		t.Fatalf("message = %v", corps["message"])
 	}
 	reponse, err := http.Get(env.serveur.URL + "/healthz")

@@ -12,10 +12,10 @@ Modifier ses attributs et vérifier email/téléphone par code local.
 
 ## Tâches
 
-- [ ] P3-L1-F01-T1 (Haute) — UpdateUserAttributes, DeleteUserAttributes avec jeton d'accès
-- [ ] P3-L1-F01-T2 (Haute) — GetUserAttributeVerificationCode, VerifyUserAttribute, email_verified/phone_number_verified à jour
-- [ ] P3-L1-F01-T3 (Haute) — Attributs en lecture seule ou inconnus : erreurs fidèles
-- [ ] P3-L1-F01-T4 (Haute) — Tests modification, vérification par code local, claims des nouveaux jetons
+- [x] P3-L1-F01-T1 (Haute) — UpdateUserAttributes, DeleteUserAttributes avec jeton d'accès
+- [x] P3-L1-F01-T2 (Haute) — GetUserAttributeVerificationCode, VerifyUserAttribute, email_verified/phone_number_verified à jour
+- [x] P3-L1-F01-T3 (Haute) — Attributs en lecture seule ou inconnus : erreurs fidèles
+- [x] P3-L1-F01-T4 (Haute) — Tests modification, vérification par code local, claims des nouveaux jetons
 
 ## Critère de fin
 

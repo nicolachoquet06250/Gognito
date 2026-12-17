@@ -13,28 +13,29 @@ import (
 )
 
 type Config struct {
-	Port         int
-	Host         string
-	DB           string // chemin, ou ":memory:" éphémère
-	Seed         string
-	CodeDelivery string // log | log,smtp
-	SMTPAddr     string
-	SMTPFrom     string
-	LogLevel     string
-	UI           bool
-	UIToken      string
-	DevCodes     bool
-	DevReset     bool
-	Endpoint     string // base publique pour iss/JWKS
-	CORSOrigin   string
-	Key          []byte
+	Port               int
+	Host               string
+	DB                 string // chemin, ou ":memory:" éphémère
+	Seed               string
+	CodeDelivery       string // log | log,smtp
+	SMTPAddr           string
+	SMTPFrom           string
+	LogLevel           string
+	UI                 bool
+	UIToken            string
+	DevCodes           bool
+	DevReset           bool
+	Endpoint           string // base publique pour iss/JWKS
+	CORSOrigin         string
+	RateLimitPerMinute int // par opération et IP, 0 = désactivé
+	Key                []byte
 }
 
 func DepuisEnv() (*Config, error) {
 	c := &Config{
 		Port: 9229, Host: "127.0.0.1", DB: "gognito.db",
 		CodeDelivery: "log", SMTPAddr: "localhost:1025", SMTPFrom: "gognito@localhost",
-		LogLevel: "info", UI: true, CORSOrigin: "*",
+		LogLevel: "info", UI: true, CORSOrigin: "*", RateLimitPerMinute: 600,
 	}
 	env := func(nom string) string { return os.Getenv("COGNITO_LOCAL_" + nom) }
 	if v := env("PORT"); v != "" {
@@ -85,6 +86,13 @@ func DepuisEnv() (*Config, error) {
 	}
 	if c.DevReset, err = booleen("DEV_RESET", false); err != nil {
 		return nil, err
+	}
+	if v := env("RATE_LIMIT"); v != "" {
+		n, err := strconv.Atoi(v)
+		if err != nil || n < 0 {
+			return nil, fmt.Errorf("COGNITO_LOCAL_RATE_LIMIT invalide : %q (0 désactive)", v)
+		}
+		c.RateLimitPerMinute = n
 	}
 	c.UIToken = env("UI_TOKEN")
 	if v := env("CORS_ORIGIN"); v != "" {

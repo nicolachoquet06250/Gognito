@@ -12,9 +12,9 @@ Attributs personnalisés, import, tags et appareils dans l'IHM.
 
 ## Tâches
 
-- [ ] P3-L4-F04-T1 (Moyenne) — Édition des attributs custom:* et du schéma du pool
-- [ ] P3-L4-F04-T2 (Moyenne) — Import CSV guidé avec rapport d'erreurs lisible
-- [ ] P3-L4-F04-T3 (Moyenne) — Tags et appareils visibles sur les fiches pool/utilisateur
+- [x] P3-L4-F04-T1 (Moyenne) — Édition des attributs custom:* et du schéma du pool
+- [x] P3-L4-F04-T2 (Moyenne) — Import CSV guidé avec rapport d'erreurs lisible
+- [x] P3-L4-F04-T3 (Moyenne) — Tags et appareils visibles sur les fiches pool/utilisateur
 
 ## Critère de fin
 

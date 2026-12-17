@@ -12,9 +12,9 @@ TagResource et famille sur les pools.
 
 ## Tâches
 
-- [ ] P3-L3-F02-T1 (Basse) — TagResource, UntagResource, ListTagsForResource sur l'ARN local du pool
-- [ ] P3-L3-F02-T2 (Basse) — Tags visibles dans DescribeUserPool et l'IHM
-- [ ] P3-L3-F02-T3 (Basse) — Tests ajout, retrait, pool inexistant
+- [x] P3-L3-F02-T1 (Basse) — TagResource, UntagResource, ListTagsForResource sur l'ARN local du pool
+- [x] P3-L3-F02-T2 (Basse) — Tags visibles dans DescribeUserPool et l'IHM
+- [x] P3-L3-F02-T3 (Basse) — Tests ajout, retrait, pool inexistant
 
 ## Critère de fin
 

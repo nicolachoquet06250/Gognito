@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 198/311 tâches terminées · 0 en cours · 40/83 fonctionnalités terminées**
+**Global : 246/311 tâches terminées · 0 en cours · 54/83 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -93,11 +93,13 @@ kanban
 
 ## Phase 3 — Fidélité étendue
 
-0/48 tâches terminées · 0 en cours · 0/14 fonctionnalités terminées
+48/48 tâches terminées · 0 en cours · 14/14 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
+  doing[En cours]
+  done[Terminé]
     P3-L1-F01[P3-L1-F01 · Haute · UpdateUserAttributes et vérification d'attribut · 4 tâches]
     P3-L4-F01[P3-L4-F01 · Haute · Limites de débit et erreurs restantes · 3 tâches]
     P3-L1-F02[P3-L1-F02 · Moyenne · AddCustomAttributes et attributs custom:* · 3 tâches]
@@ -112,8 +114,6 @@ kanban
     P3-L4-F04[P3-L4-F04 · Moyenne · IHM : écrans de la fidélité étendue · 3 tâches]
     P3-L3-F02[P3-L3-F02 · Basse · Tags de ressources · 3 tâches]
     P3-L3-F04[P3-L3-F04 · Basse · AdminDeleteUserAttributes et appareils admin · 3 tâches]
-  doing[En cours]
-  done[Terminé]
 ```
 
 ## Phase 4 — Extensions
@@ -346,3 +346,51 @@ _Aucune._
 - [P2-L5-F04-T2](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) (Moyenne) — Traduction anglaise complète de l'IHM, bascule FR/EN persistée
 - [P2-L6-F03-T1](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) (Moyenne) — Matrice SPEC-11 mise à jour opération par opération avec leurs tests
 - [P2-L6-F03-T2](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) (Moyenne) — Guide d'administration locale (CLI + IHM) dans la documentation
+- [P3-L1-F01-T1](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) (Haute) — UpdateUserAttributes, DeleteUserAttributes avec jeton d'accès
+- [P3-L1-F01-T2](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) (Haute) — GetUserAttributeVerificationCode, VerifyUserAttribute, email_verified/phone_number_verified à jour
+- [P3-L1-F01-T3](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) (Haute) — Attributs en lecture seule ou inconnus : erreurs fidèles
+- [P3-L1-F01-T4](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) (Haute) — Tests modification, vérification par code local, claims des nouveaux jetons
+- [P3-L4-F01-T1](phase-3-fidelite-etendue/lot-4-robustesse/F01-limites-debit-erreurs.md) (Haute) — Limites configurables : connexions, renvois de codes, inscriptions, par utilisateur et par IP locale
+- [P3-L4-F01-T2](phase-3-fidelite-etendue/lot-4-robustesse/F01-limites-debit-erreurs.md) (Haute) — Erreurs restantes de la liste EX-01-3 couvertes par tests dédiés
+- [P3-L4-F01-T3](phase-3-fidelite-etendue/lot-4-robustesse/F01-limites-debit-erreurs.md) (Haute) — Désactivation complète pour les tests de charge locaux
+- [P3-L1-F02-T1](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F02-attributs-personnalises.md) (Moyenne) — AddCustomAttributes : types, mutabilité, contraintes de longueur
+- [P3-L1-F02-T2](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F02-attributs-personnalises.md) (Moyenne) — Attributs custom:* à l'inscription, dans GetUser et les claims
+- [P3-L1-F02-T3](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F02-attributs-personnalises.md) (Moyenne) — Tests schéma, valeurs invalides, attribut non déclaré refusé
+- [P3-L1-F03-T1](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F03-alias-enumeration.md) (Moyenne) — Alias email/téléphone comme identifiants de connexion selon configuration du pool
+- [P3-L1-F03-T2](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F03-alias-enumeration.md) (Moyenne) — PreventUserExistenceErrors : réponses indistinguables sur connexion et mot de passe oublié
+- [P3-L1-F03-T3](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F03-alias-enumeration.md) (Moyenne) — Tests des deux modes, activé et désactivé
+- [P3-L2-F01-T1](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F01-sms-mfa-simule.md) (Moyenne) — Challenge SMS_MFA à la connexion, code dans logs/Mailpit/IHM
+- [P3-L2-F01-T2](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F01-sms-mfa-simule.md) (Moyenne) — Choix du facteur quand TOTP et SMS coexistent (SELECT_MFA_TYPE)
+- [P3-L2-F01-T3](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F01-sms-mfa-simule.md) (Moyenne) — SetUserMFAPreference étendu au SMS, GetUser cohérent
+- [P3-L2-F01-T4](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F01-sms-mfa-simule.md) (Moyenne) — Tests connexion SMS, mauvais code, préférence de facteur
+- [P3-L2-F02-T1](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F02-refresh-rotation.md) (Moyenne) — GetTokensFromRefreshToken avec client et SecretHash
+- [P3-L2-F02-T2](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F02-refresh-rotation.md) (Moyenne) — Rotation du refresh token configurable par client, ancien token invalidé
+- [P3-L2-F02-T3](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F02-refresh-rotation.md) (Moyenne) — Tests rotation activée/désactivée, réutilisation d'un ancien token refusée
+- [P3-L2-F03-T1](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F03-appareils.md) (Moyenne) — ConfirmDevice, GetDevice, ListDevices, UpdateDeviceStatus, ForgetDevice
+- [P3-L2-F03-T2](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F03-appareils.md) (Moyenne) — Challenge d'appareil à la connexion quand le pool l'active
+- [P3-L2-F03-T3](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F03-appareils.md) (Moyenne) — AdminListDevices, AdminForgetDevice, AdminUpdateDeviceStatus
+- [P3-L2-F03-T4](phase-3-fidelite-etendue/lot-2-flux-et-facteurs/F03-appareils.md) (Moyenne) — Tests appareil confirmé, oublié, MFA contourné puis réexigé
+- [P3-L3-F01-T1](phase-3-fidelite-etendue/lot-3-admin-etendu/F01-import-csv.md) (Moyenne) — GetCSVHeader selon le schéma du pool
+- [P3-L3-F01-T2](phase-3-fidelite-etendue/lot-3-admin-etendu/F01-import-csv.md) (Moyenne) — Create/Describe/Start/Stop/ListUserImportJobs avec rapport d'erreurs par ligne
+- [P3-L3-F01-T3](phase-3-fidelite-etendue/lot-3-admin-etendu/F01-import-csv.md) (Moyenne) — Utilisateurs importés en FORCE_CHANGE_PASSWORD, invitation locale
+- [P3-L3-F01-T4](phase-3-fidelite-etendue/lot-3-admin-etendu/F01-import-csv.md) (Moyenne) — Tests import valide, lignes invalides, job arrêté
+- [P3-L3-F01-T5](phase-3-fidelite-etendue/lot-3-admin-etendu/F01-import-csv.md) (Moyenne) — Reprise propre après redémarrage pendant un job d'import
+- [P3-L3-F03-T1](phase-3-fidelite-etendue/lot-3-admin-etendu/F03-domaines-resource-servers.md) (Moyenne) — Create/Describe/Update/DeleteUserPoolDomain en simulation locale documentée
+- [P3-L3-F03-T2](phase-3-fidelite-etendue/lot-3-admin-etendu/F03-domaines-resource-servers.md) (Moyenne) — Resource servers et scopes personnalisés dans les access tokens
+- [P3-L3-F03-T3](phase-3-fidelite-etendue/lot-3-admin-etendu/F03-domaines-resource-servers.md) (Moyenne) — Identity providers CRUD simulé, aucun appel externe
+- [P3-L3-F03-T4](phase-3-fidelite-etendue/lot-3-admin-etendu/F03-domaines-resource-servers.md) (Moyenne) — Tests CRUD et scopes dans les jetons
+- [P3-L4-F02-T1](phase-3-fidelite-etendue/lot-4-robustesse/F02-pagination-filtres-messages.md) (Moyenne) — Pagination et filtres exhaustifs sur ListUsers, ListGroups, ListUserPools, clients
+- [P3-L4-F02-T2](phase-3-fidelite-etendue/lot-4-robustesse/F02-pagination-filtres-messages.md) (Moyenne) — Relecture des messages d'erreur contre le comportement AWS documenté, écarts assumés listés
+- [P3-L4-F02-T3](phase-3-fidelite-etendue/lot-4-robustesse/F02-pagination-filtres-messages.md) (Moyenne) — Tests de pagination sur gros volumes seedés
+- [P3-L4-F03-T1](phase-3-fidelite-etendue/lot-4-robustesse/F03-charge-fuzz.md) (Moyenne) — Test de charge local : connexions et refresh en parallèle, latences mesurées
+- [P3-L4-F03-T2](phase-3-fidelite-etendue/lot-4-robustesse/F03-charge-fuzz.md) (Moyenne) — Fuzz des corps JSON et en-têtes : aucune panique, erreurs propres
+- [P3-L4-F03-T3](phase-3-fidelite-etendue/lot-4-robustesse/F03-charge-fuzz.md) (Moyenne) — Argon2id et RSA ne bloquent pas les autres requêtes (concurrence vérifiée)
+- [P3-L4-F04-T1](phase-3-fidelite-etendue/lot-4-robustesse/F04-ihm-phase-3.md) (Moyenne) — Édition des attributs custom:* et du schéma du pool
+- [P3-L4-F04-T2](phase-3-fidelite-etendue/lot-4-robustesse/F04-ihm-phase-3.md) (Moyenne) — Import CSV guidé avec rapport d'erreurs lisible
+- [P3-L4-F04-T3](phase-3-fidelite-etendue/lot-4-robustesse/F04-ihm-phase-3.md) (Moyenne) — Tags et appareils visibles sur les fiches pool/utilisateur
+- [P3-L3-F02-T1](phase-3-fidelite-etendue/lot-3-admin-etendu/F02-tags.md) (Basse) — TagResource, UntagResource, ListTagsForResource sur l'ARN local du pool
+- [P3-L3-F02-T2](phase-3-fidelite-etendue/lot-3-admin-etendu/F02-tags.md) (Basse) — Tags visibles dans DescribeUserPool et l'IHM
+- [P3-L3-F02-T3](phase-3-fidelite-etendue/lot-3-admin-etendu/F02-tags.md) (Basse) — Tests ajout, retrait, pool inexistant
+- [P3-L3-F04-T1](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — AdminDeleteUserAttributes avec effets sur les claims
+- [P3-L3-F04-T2](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — AdminGetDevice, AdminListDevices, AdminForgetDevice, AdminUpdateDeviceStatus
+- [P3-L3-F04-T3](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — Tests de cohérence avec les opérations client équivalentes

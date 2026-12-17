@@ -83,6 +83,26 @@ func optionsPool(req map[string]any) domaine.OptionsPool {
 	}
 	o.AutoVerifiedAttributes = listeChaines(req, "AutoVerifiedAttributes")
 	o.UsernameAttributes = listeChaines(req, "UsernameAttributes")
+	o.AliasAttributes = listeChaines(req, "AliasAttributes")
+	if tags, ok := req["UserPoolTags"].(map[string]any); ok {
+		o.Tags = map[string]string{}
+		for k, v := range tags {
+			o.Tags[k], _ = v.(string)
+		}
+	}
+	for _, schema := range schemasDe(req, "Schema") {
+		if len(schema.Name) > 7 && schema.Name[:7] == "custom:" {
+			o.CustomAttributes = append(o.CustomAttributes, schema)
+		}
+	}
+	if cfg, ok := req["DeviceConfiguration"].(map[string]any); ok {
+		o.DeviceTracking = true
+		o.DeviceChallenge = booleen(cfg, "ChallengeRequiredOnNewDevice")
+		o.DeviceOnlyRemembered = booleen(cfg, "DeviceOnlyRememberedOnUserPrompt")
+	}
+	if req["SmsConfiguration"] != nil {
+		o.SmsMFAEnabled = true
+	}
 	if policies, ok := req["Policies"].(map[string]any); ok {
 		if pp, ok := policies["PasswordPolicy"].(map[string]any); ok {
 			o.TemporaryPasswordValidityDays = nombre(pp, "TemporaryPasswordValidityDays")
@@ -96,8 +116,10 @@ func reponsePool(p *domaine.Pool, utilisateurs int) map[string]any {
 	for _, requis := range p.RequiredAttributes {
 		schema = append(schema, map[string]any{"Name": requis, "Required": true, "Mutable": true})
 	}
+	schema = append(schema, reponseSchema(p.CustomAttributes)...)
 	return map[string]any{
 		"Id": p.ID, "Name": p.Name, "Status": "Enabled",
+		"Arn": "arn:aws:cognito-idp:" + p.Region + ":000000000000:userpool/" + p.ID,
 		"Policies": map[string]any{"PasswordPolicy": map[string]any{
 			"MinimumLength":                 p.PasswordPolicy.MinimumLength,
 			"RequireUppercase":              p.PasswordPolicy.RequireUppercase,
@@ -113,6 +135,8 @@ func reponsePool(p *domaine.Pool, utilisateurs int) map[string]any {
 		"SchemaAttributes":       schema,
 		"AutoVerifiedAttributes": p.AutoVerifiedAttributes,
 		"UsernameAttributes":     p.UsernameAttributes,
+		"AliasAttributes":        p.AliasAttributes,
+		"UserPoolTags":           p.Tags,
 		"UsernameConfiguration":  map[string]any{"CaseSensitive": false},
 	}
 }
@@ -141,6 +165,15 @@ func reponseClient(c *domaine.Client, secret string) map[string]any {
 	if c.PreventUserExistenceErrors != "" {
 		reponse["PreventUserExistenceErrors"] = c.PreventUserExistenceErrors
 	}
+	if c.RefreshTokenRotation {
+		reponse["RefreshTokenRotation"] = map[string]any{"Feature": "ENABLED"}
+	}
+	if len(c.AllowedOAuthScopes) > 0 {
+		reponse["AllowedOAuthScopes"] = c.AllowedOAuthScopes
+	}
+	if len(c.SupportedIdentityProviders) > 0 {
+		reponse["SupportedIdentityProviders"] = c.SupportedIdentityProviders
+	}
 	if secret != "" {
 		reponse["ClientSecret"] = secret
 	}
@@ -148,14 +181,21 @@ func reponseClient(c *domaine.Client, secret string) map[string]any {
 }
 
 func optionsClient(req map[string]any) domaine.OptionsClient {
-	return domaine.OptionsClient{
+	o := domaine.OptionsClient{
 		Name: chaine(req, "ClientName"), GenerateSecret: booleen(req, "GenerateSecret"),
 		Flows:                      listeChaines(req, "ExplicitAuthFlows"),
 		AccessTTLMin:               nombre(req, "AccessTokenValidity"),
 		IDTTLMin:                   nombre(req, "IdTokenValidity"),
 		RefreshTTLD:                nombre(req, "RefreshTokenValidity"),
 		PreventUserExistenceErrors: chaine(req, "PreventUserExistenceErrors"),
+		AllowedOAuthScopes:         listeChaines(req, "AllowedOAuthScopes"),
+		SupportedIdentityProviders: listeChaines(req, "SupportedIdentityProviders"),
 	}
+	if rotation, ok := req["RefreshTokenRotation"].(map[string]any); ok {
+		active := chaine(rotation, "Feature") == "ENABLED"
+		o.RefreshTokenRotation = &active
+	}
+	return o
 }
 
 func reponseGroupe(g *domaine.Groupe) map[string]any {
@@ -236,6 +276,7 @@ func (s *Serveur) executerAdmin(operation string, req map[string]any) (map[strin
 		return map[string]any{
 			"MfaConfiguration":              pool.MFA,
 			"SoftwareTokenMfaConfiguration": map[string]any{"Enabled": pool.MFA != "OFF"},
+			"SmsMfaConfiguration":           map[string]any{"SmsAuthenticationMessage": "Votre code Gognito : {####}"},
 		}, nil
 	case "SetUserPoolMfaConfig":
 		mfa := chaine(req, "MfaConfiguration")
@@ -384,10 +425,10 @@ func (s *Serveur) executerAdmin(operation string, req map[string]any) (map[strin
 		reponse["Username"] = u.Username
 		reponse["UserAttributes"] = reponse["Attributes"]
 		delete(reponse, "Attributes")
-		if u.TOTPEnabled && u.TOTPVerified {
-			reponse["UserMFASettingList"] = []string{"SOFTWARE_TOKEN_MFA"}
-			if u.TOTPPreferred {
-				reponse["PreferredMfaSetting"] = "SOFTWARE_TOKEN_MFA"
+		if liste, prefere := domaine.FacteursMFA(u); len(liste) > 0 {
+			reponse["UserMFASettingList"] = liste
+			if prefere != "" {
+				reponse["PreferredMfaSetting"] = prefere
 			}
 		}
 		return reponse, nil
@@ -443,12 +484,7 @@ func (s *Serveur) executerAdmin(operation string, req map[string]any) (map[strin
 	case "AdminUserGlobalSignOut":
 		return map[string]any{}, svc.AdminUserGlobalSignOut(poolID, chaine(req, "Username"))
 	case "AdminSetUserMFAPreference":
-		enabled, preferred := false, false
-		if reglages, ok := req["SoftwareTokenMfaSettings"].(map[string]any); ok {
-			enabled, _ = reglages["Enabled"].(bool)
-			preferred, _ = reglages["PreferredMfa"].(bool)
-		}
-		return map[string]any{}, svc.AdminSetUserMFAPreference(poolID, chaine(req, "Username"), enabled, preferred)
+		return map[string]any{}, svc.AdminSetUserMFAPreferenceComplet(poolID, chaine(req, "Username"), reglagesMFADe(req))
 	}
 	return nil, domaine.Err("UnknownOperationException", "Opération "+operation+" non implémentée")
 }

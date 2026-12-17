@@ -56,6 +56,13 @@ type OptionsPool struct {
 	UsernameAttributes            []string
 	PreventEnumeration            bool
 	TemporaryPasswordValidityDays int
+	AliasAttributes               []string
+	Tags                          map[string]string
+	CustomAttributes              []SchemaAttribut
+	DeviceTracking                bool
+	DeviceChallenge               bool
+	DeviceOnlyRemembered          bool
+	SmsMFAEnabled                 bool
 }
 
 func (s *Service) CreateUserPool(o OptionsPool) (*Pool, error) {
@@ -89,6 +96,13 @@ func (s *Service) CreateUserPool(o OptionsPool) (*Pool, error) {
 		UsernameAttributes:            o.UsernameAttributes,
 		PreventEnumeration:            o.PreventEnumeration,
 		TemporaryPasswordValidityDays: o.TemporaryPasswordValidityDays,
+		AliasAttributes:               o.AliasAttributes,
+		Tags:                          o.Tags,
+		CustomAttributes:              o.CustomAttributes,
+		DeviceTracking:                o.DeviceTracking,
+		DeviceChallenge:               o.DeviceChallenge,
+		DeviceOnlyRemembered:          o.DeviceOnlyRemembered,
+		SmsMFAEnabled:                 o.SmsMFAEnabled,
 		CreatedAt:                     maintenant, UpdatedAt: maintenant,
 	}
 	if err := s.Stockage.PutPool(pool); err != nil {
@@ -104,8 +118,8 @@ func (s *Service) DescribeUserPool(poolID string) (*Pool, error) { return s.pool
 
 // Pagination par offset encodé, stable car listes triées.
 func paginer[T any](liste []T, limite int, token string) ([]T, string, error) {
-	if limite <= 0 {
-		limite = 60
+	if limite <= 0 || limite > 60 {
+		limite = 60 // plafond Cognito des List*
 	}
 	debut := 0
 	if token != "" {
@@ -173,6 +187,20 @@ func (s *Service) UpdateUserPool(poolID string, o OptionsPool) (*Pool, error) {
 	if o.TemporaryPasswordValidityDays > 0 {
 		pool.TemporaryPasswordValidityDays = o.TemporaryPasswordValidityDays
 	}
+	if o.AliasAttributes != nil {
+		pool.AliasAttributes = o.AliasAttributes
+	}
+	if o.Tags != nil {
+		pool.Tags = o.Tags
+	}
+	if o.DeviceTracking {
+		pool.DeviceTracking = true
+		pool.DeviceChallenge = o.DeviceChallenge
+		pool.DeviceOnlyRemembered = o.DeviceOnlyRemembered
+	}
+	if o.SmsMFAEnabled {
+		pool.SmsMFAEnabled = true
+	}
 	pool.UpdatedAt = s.Horloge.Maintenant()
 	return pool, s.Stockage.PutPool(pool)
 }
@@ -204,6 +232,13 @@ func (s *Service) DeleteUserPool(poolID string) error {
 			_ = s.Stockage.DeleteSession(sess.Hash)
 		}
 	}
+	for _, kind := range []string{kindAppareil, kindJobImport, kindDomaine, kindResourceServer, kindIdP} {
+		if objets, err := s.Stockage.ListObjets(kind, poolID); err == nil {
+			_ = objets
+		}
+		// Suppression par énumération typée ci-dessous.
+		s.supprimerObjetsPool(kind, poolID)
+	}
 	_ = s.Stockage.DeleteCle(poolID)
 	return s.Stockage.DeletePool(poolID)
 }
@@ -221,6 +256,9 @@ type OptionsClient struct {
 	AccessTTLMin, IDTTLMin     int
 	RefreshTTLD                int
 	PreventUserExistenceErrors string
+	RefreshTokenRotation       *bool
+	AllowedOAuthScopes         []string
+	SupportedIdentityProviders []string
 }
 
 var fluxConnus = map[string]bool{
@@ -268,7 +306,12 @@ func (s *Service) CreateUserPoolClient(poolID string, o OptionsClient) (*Client,
 	client := &Client{ID: id, PoolID: pool.ID, Name: o.Name, Flows: flows,
 		AccessTTLMin: o.AccessTTLMin, IDTTLMin: o.IDTTLMin, RefreshTTLD: o.RefreshTTLD,
 		PreventUserExistenceErrors: o.PreventUserExistenceErrors,
+		AllowedOAuthScopes:         o.AllowedOAuthScopes,
+		SupportedIdentityProviders: o.SupportedIdentityProviders,
 		CreatedAt:                  maintenant, UpdatedAt: maintenant}
+	if o.RefreshTokenRotation != nil {
+		client.RefreshTokenRotation = *o.RefreshTokenRotation
+	}
 	secret := ""
 	if o.GenerateSecret {
 		secret, err = s.identifiant(36)
@@ -342,6 +385,15 @@ func (s *Service) UpdateUserPoolClient(poolID, clientID string, o OptionsClient)
 	}
 	if o.PreventUserExistenceErrors != "" {
 		client.PreventUserExistenceErrors = o.PreventUserExistenceErrors
+	}
+	if o.RefreshTokenRotation != nil {
+		client.RefreshTokenRotation = *o.RefreshTokenRotation
+	}
+	if o.AllowedOAuthScopes != nil {
+		client.AllowedOAuthScopes = o.AllowedOAuthScopes
+	}
+	if o.SupportedIdentityProviders != nil {
+		client.SupportedIdentityProviders = o.SupportedIdentityProviders
 	}
 	client.UpdatedAt = s.Horloge.Maintenant()
 	return client, s.Stockage.PutClient(client)
@@ -558,6 +610,9 @@ func (s *Service) AdminCreateUser(poolID string, o OptionsAdminCreateUser) (*Uti
 	for k, v := range o.Attributes {
 		attributs[k] = v
 	}
+	if err := ValiderAttributs(pool, attributs, nil); err != nil {
+		return nil, err
+	}
 	if attributs["email"] == "" && strings.Contains(username, "@") {
 		attributs["email"] = username
 	}
@@ -601,8 +656,15 @@ func (s *Service) AdminGetUser(poolID, username string) (*Utilisateur, error) {
 }
 
 func (s *Service) AdminUpdateUserAttributes(poolID, username string, attributs map[string]string) error {
+	pool, err := s.poolOuErreur(poolID)
+	if err != nil {
+		return err
+	}
 	u, err := s.AdminGetUser(poolID, username)
 	if err != nil {
+		return err
+	}
+	if err := ValiderAttributs(pool, attributs, u); err != nil {
 		return err
 	}
 	for k, v := range attributs {
@@ -732,24 +794,8 @@ func (s *Service) AdminUserGlobalSignOut(poolID, username string) error {
 }
 
 func (s *Service) AdminSetUserMFAPreference(poolID, username string, enabled, preferred bool) error {
-	pool, err := s.poolOuErreur(poolID)
-	if err != nil {
-		return err
-	}
-	u, err := s.utilisateur(poolID, username)
-	if err != nil {
-		return err
-	}
-	if enabled && !u.TOTPVerified {
-		return ErrInvalidParam("Software token MFA is not verified for this user")
-	}
-	if !enabled && pool.MFA == "ON" {
-		return ErrInvalidParam("Cannot disable MFA when the user pool requires it (MFA ON)")
-	}
-	u.TOTPEnabled = enabled
-	u.TOTPPreferred = enabled && preferred
-	u.UpdatedAt = s.Horloge.Maintenant()
-	return s.Stockage.PutUtilisateur(u)
+	return s.AdminSetUserMFAPreferenceComplet(poolID, username, ReglagesMFA{
+		HasTOTP: true, TOTPEnabled: enabled, TOTPPreferred: preferred})
 }
 
 // ListUsers : filtre Cognito `attribut = "valeur"` ou `attribut ^= "préfixe"`,
@@ -766,6 +812,11 @@ func (s *Service) ListUsers(poolID, filtre string, limite int, token string) ([]
 		attribut, operateur, valeur, err := parserFiltreListUsers(filtre)
 		if err != nil {
 			return nil, "", err
+		}
+		if attribut != "username" && attribut != "status" &&
+			attribut != "cognito:user_status" && !attributsStandards[attribut] &&
+			!strings.HasPrefix(attribut, "custom:") {
+			return nil, "", ErrInvalidParam("Invalid Filter attribute: " + attribut)
 		}
 		var gardes []*Utilisateur
 		for _, u := range utilisateurs {

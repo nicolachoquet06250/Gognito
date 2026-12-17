@@ -89,6 +89,10 @@ func run() error {
 		Stockage: base, Horloge: domaine.HorlogeSysteme{}, Alea: domaine.AleaSysteme{},
 		Chiffreur: chiffreur, Endpoint: cfg.Endpoint, MaxEchecsConnexion: 10,
 	}
+	// Reprise propre : un job d'import resté InProgress redevient Pending.
+	if err := service.ReprendreJobsImport(); err != nil {
+		logger.Warn("reprise des jobs d'import", "erreur", err)
+	}
 	serveur := &protocole.Serveur{Service: service, Config: cfg, Logger: logger, IHM: web.IHM()}
 	service.LivrerCode = func(l domaine.LivraisonCode) {
 		logger.Info("code local livré", "utilisateur", l.Username, "type", l.Type,

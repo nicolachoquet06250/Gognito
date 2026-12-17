@@ -58,11 +58,19 @@ type Pool struct {
 	RequiredAttributes []string            `json:"requiredAttributes,omitempty"`
 	PreventEnumeration bool                `json:"preventEnumeration,omitempty"`
 	// Durée de validité du mot de passe temporaire (jours, défaut 7).
-	TemporaryPasswordValidityDays int       `json:"temporaryPasswordValidityDays,omitempty"`
-	AutoVerifiedAttributes        []string  `json:"autoVerifiedAttributes,omitempty"`
-	UsernameAttributes            []string  `json:"usernameAttributes,omitempty"`
-	CreatedAt                     time.Time `json:"createdAt"`
-	UpdatedAt                     time.Time `json:"updatedAt,omitempty"`
+	TemporaryPasswordValidityDays int      `json:"temporaryPasswordValidityDays,omitempty"`
+	AutoVerifiedAttributes        []string `json:"autoVerifiedAttributes,omitempty"`
+	UsernameAttributes            []string `json:"usernameAttributes,omitempty"`
+	// Phase 3 : schéma custom, alias, tags, appareils, SMS simulé.
+	CustomAttributes     []SchemaAttribut  `json:"customAttributes,omitempty"`
+	AliasAttributes      []string          `json:"aliasAttributes,omitempty"`
+	Tags                 map[string]string `json:"tags,omitempty"`
+	DeviceTracking       bool              `json:"deviceTracking,omitempty"`
+	DeviceChallenge      bool              `json:"deviceChallenge,omitempty"`
+	DeviceOnlyRemembered bool              `json:"deviceOnlyRemembered,omitempty"`
+	SmsMFAEnabled        bool              `json:"smsMfaEnabled,omitempty"`
+	CreatedAt            time.Time         `json:"createdAt"`
+	UpdatedAt            time.Time         `json:"updatedAt,omitempty"`
 }
 
 type Client struct {
@@ -75,6 +83,9 @@ type Client struct {
 	IDTTLMin                   int       `json:"idTtlMin"`
 	RefreshTTLD                int       `json:"refreshTtlDays"`
 	PreventUserExistenceErrors string    `json:"preventUserExistenceErrors,omitempty"`
+	RefreshTokenRotation       bool      `json:"refreshTokenRotation,omitempty"`
+	AllowedOAuthScopes         []string  `json:"allowedOAuthScopes,omitempty"`
+	SupportedIdentityProviders []string  `json:"supportedIdentityProviders,omitempty"`
 	CreatedAt                  time.Time `json:"createdAt,omitempty"`
 	UpdatedAt                  time.Time `json:"updatedAt,omitempty"`
 }
@@ -101,6 +112,8 @@ type Utilisateur struct {
 	TOTPVerified  bool              `json:"totpVerified,omitempty"`
 	TOTPEnabled   bool              `json:"totpEnabled,omitempty"`
 	TOTPPreferred bool              `json:"totpPreferred,omitempty"`
+	SMSEnabled    bool              `json:"smsEnabled,omitempty"`
+	SMSPreferred  bool              `json:"smsPreferred,omitempty"`
 	// SRP : sel et verifier chiffrés au repos (ADR-0012), jamais en clair.
 	SRPSaltEnc                 string    `json:"srpSaltEnc,omitempty"`
 	SRPVerifierEnc             string    `json:"srpVerifierEnc,omitempty"`
@@ -145,6 +158,21 @@ type SessionChallenge struct {
 	SRPA           string `json:"srpA,omitempty"`
 	SRPBPriveEnc   string `json:"srpBPriveEnc,omitempty"`
 	SRPSecretBlock string `json:"srpSecretBlock,omitempty"`
+	DeviceKey      string `json:"deviceKey,omitempty"`
+}
+
+// SchemaAttribut : attribut personnalisé custom:* d'un pool (phase 3).
+type SchemaAttribut struct {
+	Name        string  `json:"name"`               // sans le préfixe custom:
+	DataType    string  `json:"dataType,omitempty"` // String|Number|Boolean|DateTime
+	Mutable     bool    `json:"mutable"`
+	Required    bool    `json:"required,omitempty"`
+	MinLength   int     `json:"minLength,omitempty"`
+	MaxLength   int     `json:"maxLength,omitempty"`
+	MinValue    float64 `json:"minValue,omitempty"`
+	MaxValue    float64 `json:"maxValue,omitempty"`
+	HasMinValue bool    `json:"hasMinValue,omitempty"`
+	HasMaxValue bool    `json:"hasMaxValue,omitempty"`
 }
 
 type CleSignature struct {
@@ -182,6 +210,12 @@ type Stockage interface {
 	GetSession(hash string) (*SessionChallenge, error)
 	DeleteSession(hash string) error
 	ListSessions() ([]*SessionChallenge, error)
+	// Objets génériques phase 3 (appareils, jobs d'import, domaines,
+	// resource servers, identity providers) : JSON indexé par kind/clé/pool.
+	PutObjet(kind, cle, poolID string, data []byte) error
+	GetObjet(kind, cle string) ([]byte, error)
+	ListObjets(kind, poolID string) ([][]byte, error)
+	DeleteObjet(kind, cle string) error
 	PutCle(*CleSignature) error
 	GetCle(poolID string) (*CleSignature, error)
 	DeleteCle(poolID string) error

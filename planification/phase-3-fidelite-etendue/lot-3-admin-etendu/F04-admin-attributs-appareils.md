@@ -12,9 +12,9 @@ Les dernières opérations admin du cœur User Pools.
 
 ## Tâches
 
-- [ ] P3-L3-F04-T1 (Basse) — AdminDeleteUserAttributes avec effets sur les claims
-- [ ] P3-L3-F04-T2 (Basse) — AdminGetDevice, AdminListDevices, AdminForgetDevice, AdminUpdateDeviceStatus
-- [ ] P3-L3-F04-T3 (Basse) — Tests de cohérence avec les opérations client équivalentes
+- [x] P3-L3-F04-T1 (Basse) — AdminDeleteUserAttributes avec effets sur les claims
+- [x] P3-L3-F04-T2 (Basse) — AdminGetDevice, AdminListDevices, AdminForgetDevice, AdminUpdateDeviceStatus
+- [x] P3-L3-F04-T3 (Basse) — Tests de cohérence avec les opérations client équivalentes
 
 ## Critère de fin
 
