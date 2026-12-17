@@ -1,6 +1,6 @@
 # ADR-0007 — Codes livrés en local : logs, Mailpit, `/_dev` optionnel
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

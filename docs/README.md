@@ -33,9 +33,10 @@ garde-fous correspondants sont spécifiés dans
   dockerisable, objectif « mêmes fonctionnalités que Cognito », et une
   **IHM web Vue 3 intégrée au binaire final**, moderne et épurée mais
   complète et humainement compréhensible (SPEC-13, ADR-0013).
-- **Proposé, à valider** : tout le reste (nom, découpage en phases,
-  stockage SQLite, seed YAML, port 9229, périmètre User Pools d'abord).
-  Les ADR concernés portent le statut *Proposé*.
+- **Décidé par Nicolas le 2026-12-17** : nom **Gognito**, périmètre
+  User Pools d'abord, port 9229, seed YAML, endpoint dev `/_dev/codes`
+  désactivé par défaut, dépôt public sous **licence MIT**, et
+  l'ensemble des ADR-0001 à ADR-0013 (statut *Décidé*).
 
 ## Phases proposées (résumé)
 
@@ -49,13 +50,8 @@ garde-fous correspondants sont spécifiés dans
 Le détail et la matrice opération par opération sont dans
 [SPEC-11](specs/SPEC-11-couverture-api-phases.md).
 
-## Questions ouvertes pour Nicolas
+## Décisions (2026-12-17)
 
-1. Le nom **Gognito** te convient, ou autre chose ?
-2. Périmètre : User Pools d'abord (Identity Pools en phase 4), d'accord ?
-3. Port par défaut 9229 (convention cognito-local) ou autre ?
-4. Seed déclaratif YAML au démarrage : oui, ou provisioning uniquement par
-   l'API Admin ?
-5. Codes de confirmation : logs + Mailpit, ou aussi un endpoint dev
-   `/_dev/codes` lisible par les tests automatisés ?
-6. Licence et visibilité du futur dépôt (public / privé) ?
+Toutes les questions ouvertes initiales sont tranchées : nom Gognito,
+User Pools d'abord, port 9229, seed YAML, `/_dev/codes` optionnel
+désactivé par défaut, dépôt public, licence MIT.

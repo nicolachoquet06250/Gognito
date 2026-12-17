@@ -1,6 +1,6 @@
 # ADR-0006 — Seed déclaratif YAML idempotent
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

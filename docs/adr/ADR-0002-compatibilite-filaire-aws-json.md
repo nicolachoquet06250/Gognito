@@ -1,6 +1,6 @@
 # ADR-0002 — Compatibilité filaire AWS JSON 1.1 stricte
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

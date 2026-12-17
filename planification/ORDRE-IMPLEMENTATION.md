@@ -5,7 +5,7 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 
 | Rang | Fonctionnalité | Priorité | Phase / Lot | Tâches | Statut |
 |---|---|---|---|---|---|
-| 1 | [P0-L1-F01 — Validation des décisions ouvertes](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) | Critique | P0 / L1 | 0/4 | En cours |
+| 1 | [P0-L1-F01 — Validation des décisions ouvertes](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) | Critique | P0 / L1 | 4/4 | Terminé |
 | 2 | [P0-L1-F02 — Dépôt Git et conventions de travail](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) | Critique | P0 / L1 | 4/4 | Terminé |
 | 3 | [P0-L2-F01 — Squelette Go du binaire unique](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) | Critique | P0 / L2 | 4/4 | Terminé |
 | 4 | [P0-L2-F02 — Squelette Vue 3 embarqué via go:embed](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) | Critique | P0 / L2 | 3/4 | En cours |

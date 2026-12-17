@@ -1,6 +1,6 @@
 # ADR-0005 — Sessions de challenge et refresh tokens opaques révocables
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

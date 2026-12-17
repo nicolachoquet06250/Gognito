@@ -1,6 +1,6 @@
 # ADR-0011 — Architecture modulaire : protocole → domaine → stockage
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

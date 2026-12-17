@@ -1,22 +1,22 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 21/311 tâches terminées · 1 en cours · 3/83 fonctionnalités terminées**
+**Global : 25/311 tâches terminées · 0 en cours · 4/83 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
 ## Phase 0 — Cadrage et fondations
 
-21/28 tâches terminées · 1 en cours · 3/7 fonctionnalités terminées
+25/28 tâches terminées · 0 en cours · 4/7 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
   doing[En cours]
-    P0-L1-F01[P0-L1-F01 · Critique · Validation des décisions ouvertes · 4 tâches]
     P0-L2-F02[P0-L2-F02 · Critique · Squelette Vue 3 embarqué via go:embed · 4 tâches]
     P0-L1-F03[P0-L1-F03 · Haute · Maquette de l'IHM Vue 3 · 5 tâches]
     P0-L2-F03[P0-L2-F03 · Haute · CI build, tests et image Docker · 4 tâches]
   done[Terminé]
+    P0-L1-F01[P0-L1-F01 · Critique · Validation des décisions ouvertes · 4 tâches]
     P0-L1-F02[P0-L1-F02 · Critique · Dépôt Git et conventions de travail · 4 tâches]
     P0-L2-F01[P0-L2-F01 · Critique · Squelette Go du binaire unique · 4 tâches]
     P0-L2-F04[P0-L2-F04 · Moyenne · Scripts de développement · 3 tâches]
@@ -144,10 +144,14 @@ kanban
 
 ## Tâches — En cours
 
-- [P0-L1-F01-T1](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Trancher le nom du projet (Gognito ou autre) et le périmètre User Pools d'abord
+_Aucune._
 
 ## Tâches — Terminé
 
+- [P0-L1-F01-T1](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Trancher le nom du projet (Gognito ou autre) et le périmètre User Pools d'abord
+- [P0-L1-F01-T2](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Valider port 9229, seed YAML et endpoint dev /_dev/codes (activé ou non par défaut)
+- [P0-L1-F01-T3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Choisir licence et visibilité du dépôt (public/privé)
+- [P0-L1-F01-T4](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) (Critique) — Passer les ADR proposés en Décidé ou les ajuster, en traçant chaque changement
 - [P0-L1-F02-T1](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) (Critique) — Créer le dépôt Git (nom validé en P0-L1-F01) et y poser docs/ et planification/
 - [P0-L1-F02-T2](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) (Critique) — Écrire AGENTS.md : specs/ADR/kanban mis à jour dans le même changement que le code, une branche et une PR par phase, merge réservé à Nicolas
 - [P0-L1-F02-T3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) (Critique) — Écrire le README racine (but, local uniquement, démarrage rapide visé) et .gitignore (Go, Node, SQLite, .env)

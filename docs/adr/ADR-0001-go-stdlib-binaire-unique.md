@@ -1,6 +1,6 @@
 # ADR-0001 — Go, bibliothèque standard d'abord, binaire unique
 
-- **Statut** : Décidé pour Go (Nicolas, 2026-12-17) ; Proposé pour « stdlib d'abord »
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte

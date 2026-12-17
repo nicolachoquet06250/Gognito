@@ -1,6 +1,6 @@
 # ADR-0004 — JWT RS256 par pool, JWKS local, émetteur local
 
-- **Statut** : Proposé
+- **Statut** : Décidé (Nicolas, 2026-12-17)
 - **Date** : 2026-12-17
 
 ## Contexte
