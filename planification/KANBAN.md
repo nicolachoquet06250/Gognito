@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 137/311 tâches terminées · 0 en cours · 26/83 fonctionnalités terminées**
+**Global : 198/311 tâches terminées · 0 en cours · 40/83 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -63,32 +63,32 @@ kanban
 
 ## Phase 2 — Administration complète
 
-0/67 tâches terminées · 0 en cours · 0/19 fonctionnalités terminées
+61/67 tâches terminées · 0 en cours · 14/19 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
+    P2-L6-F02[P2-L6-F02 · Haute · Compatibilité Amplify sur SRP · 2 tâches]
+  doing[En cours]
+    P2-L6-F01[P2-L6-F01 · Critique · Script AWS CLI de provisioning de bout en bout · 3 tâches]
+    P2-L5-F01[P2-L5-F01 · Haute · IHM : CRUD pools et applications · 4 tâches]
+    P2-L5-F02[P2-L5-F02 · Haute · IHM : CRUD utilisateurs et groupes · 5 tâches]
+    P2-L5-F04[P2-L5-F04 · Moyenne · IHM : aide contextuelle et anglais · 3 tâches]
+  done[Terminé]
     P2-L1-F01[P2-L1-F01 · Critique · CRUD des user pools · 4 tâches]
     P2-L1-F02[P2-L1-F02 · Critique · CRUD des clients d'application · 4 tâches]
     P2-L2-F02[P2-L2-F02 · Critique · Membres des groupes et claim cognito:groups · 3 tâches]
     P2-L3-F01[P2-L3-F01 · Critique · AdminCreateUser et invitation locale · 4 tâches]
     P2-L4-F01[P2-L4-F01 · Critique · AdminInitiateAuth et NEW_PASSWORD_REQUIRED · 4 tâches]
-    P2-L6-F01[P2-L6-F01 · Critique · Script AWS CLI de provisioning de bout en bout · 3 tâches]
     P2-L1-F03[P2-L1-F03 · Haute · Configuration MFA et politique du pool · 4 tâches]
     P2-L2-F01[P2-L2-F01 · Haute · CRUD des groupes · 3 tâches]
     P2-L3-F02[P2-L3-F02 · Haute · AdminGet/Update/Delete/Disable/Enable/Confirm · 4 tâches]
     P2-L3-F03[P2-L3-F03 · Haute · AdminSetUserPassword et AdminResetUserPassword · 3 tâches]
     P2-L3-F04[P2-L3-F04 · Haute · ListUsers avec filtres et pagination · 4 tâches]
     P2-L4-F02[P2-L4-F02 · Haute · USER_SRP_AUTH et challenge PASSWORD_VERIFIER · 5 tâches]
-    P2-L5-F01[P2-L5-F01 · Haute · IHM : CRUD pools et applications · 4 tâches]
-    P2-L5-F02[P2-L5-F02 · Haute · IHM : CRUD utilisateurs et groupes · 5 tâches]
-    P2-L6-F02[P2-L6-F02 · Haute · Compatibilité Amplify sur SRP · 2 tâches]
     P2-L4-F03[P2-L4-F03 · Moyenne · AdminUserGlobalSignOut et AdminSetUserMFAPreference · 3 tâches]
     P2-L5-F03[P2-L5-F03 · Moyenne · IHM : seed exportable et réglages locaux · 3 tâches]
-    P2-L5-F04[P2-L5-F04 · Moyenne · IHM : aide contextuelle et anglais · 3 tâches]
     P2-L6-F03[P2-L6-F03 · Moyenne · Matrice SPEC-11 et documentation phase 2 · 2 tâches]
-  doing[En cours]
-  done[Terminé]
 ```
 
 ## Phase 3 — Fidélité étendue
@@ -285,3 +285,64 @@ _Aucune._
 - [P1-L7-F04-T1](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F04-doc-demarrage-rapide.md) (Moyenne) — README : compose d'exemple, seed, endpoint, IHM /ui/, codes locaux
 - [P1-L7-F04-T2](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F04-doc-demarrage-rapide.md) (Moyenne) — Limites assumées : local uniquement, SigV4 non vérifié, JWT valides jusqu'à expiration
 - [P1-L7-F04-T3](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F04-doc-demarrage-rapide.md) (Moyenne) — Exemple d'intégration .env pour une application cliente
+- [P2-L1-F01-T1](phase-2-administration-complete/lot-1-pools-et-clients-crud/F01-crud-user-pools.md) (Critique) — CreateUserPool avec politique de mot de passe, MFA, schéma d'attributs à la création
+- [P2-L1-F01-T2](phase-2-administration-complete/lot-1-pools-et-clients-crud/F01-crud-user-pools.md) (Critique) — DescribeUserPool, UpdateUserPool, DeleteUserPool, ListUserPools avec pagination
+- [P2-L1-F01-T3](phase-2-administration-complete/lot-1-pools-et-clients-crud/F01-crud-user-pools.md) (Critique) — Erreurs fidèles : pool inexistant → ResourceNotFoundException, jamais de 500
+- [P2-L1-F01-T4](phase-2-administration-complete/lot-1-pools-et-clients-crud/F01-crud-user-pools.md) (Critique) — Tests CRUD complets et isolation entre pools créés par API
+- [P2-L1-F02-T1](phase-2-administration-complete/lot-1-pools-et-clients-crud/F02-crud-clients.md) (Critique) — CreateUserPoolClient : secret optionnel affiché une fois, ExplicitAuthFlows, durées id/access/refresh
+- [P2-L1-F02-T2](phase-2-administration-complete/lot-1-pools-et-clients-crud/F02-crud-clients.md) (Critique) — Describe/Update/Delete/ListUserPoolClients
+- [P2-L1-F02-T3](phase-2-administration-complete/lot-1-pools-et-clients-crud/F02-crud-clients.md) (Critique) — Flux non autorisé refusé à la connexion comme le vrai service
+- [P2-L1-F02-T4](phase-2-administration-complete/lot-1-pools-et-clients-crud/F02-crud-clients.md) (Critique) — Tests : client avec et sans secret, SecretHash, flux interdits
+- [P2-L2-F02-T1](phase-2-administration-complete/lot-2-groupes/F02-membres-groupes.md) (Critique) — AdminAddUserToGroup, AdminRemoveUserFromGroup, ListUsersInGroup, AdminListGroupsForUser
+- [P2-L2-F02-T2](phase-2-administration-complete/lot-2-groupes/F02-membres-groupes.md) (Critique) — Claim cognito:groups à jour dans id et access tokens après ajout/retrait
+- [P2-L2-F02-T3](phase-2-administration-complete/lot-2-groupes/F02-membres-groupes.md) (Critique) — Tests : ajout super-admin → claim présent, retrait → claim absent aux nouveaux jetons
+- [P2-L3-F01-T1](phase-2-administration-complete/lot-3-utilisateurs-admin/F01-admin-create-user.md) (Critique) — AdminCreateUser : attributs, mot de passe temporaire (FORCE_CHANGE_PASSWORD) ou permanent
+- [P2-L3-F01-T2](phase-2-administration-complete/lot-3-utilisateurs-admin/F01-admin-create-user.md) (Critique) — Message d'invitation livré localement (logs/Mailpit/IHM), aucun envoi réel
+- [P2-L3-F01-T3](phase-2-administration-complete/lot-3-utilisateurs-admin/F01-admin-create-user.md) (Critique) — Doublon et politique de mot de passe : erreurs fidèles
+- [P2-L3-F01-T4](phase-2-administration-complete/lot-3-utilisateurs-admin/F01-admin-create-user.md) (Critique) — Tests création temporaire puis première connexion
+- [P2-L4-F01-T1](phase-2-administration-complete/lot-4-auth-admin-et-srp/F01-admin-initiate-auth.md) (Critique) — AdminInitiateAuth ADMIN_USER_PASSWORD_AUTH et REFRESH_TOKEN_AUTH, SigV4 accepté non vérifié
+- [P2-L4-F01-T2](phase-2-administration-complete/lot-4-auth-admin-et-srp/F01-admin-initiate-auth.md) (Critique) — AdminRespondToAuthChallenge : NEW_PASSWORD_REQUIRED, SOFTWARE_TOKEN_MFA
+- [P2-L4-F01-T3](phase-2-administration-complete/lot-4-auth-admin-et-srp/F01-admin-initiate-auth.md) (Critique) — Mot de passe temporaire expiré : comportement fidèle figé par test
+- [P2-L4-F01-T4](phase-2-administration-complete/lot-4-auth-admin-et-srp/F01-admin-initiate-auth.md) (Critique) — Tests parcours AdminCreateUser → connexion → nouveau mot de passe → jetons
+- [P2-L6-F01-T1](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) (Critique) — Script CLI : create-user-pool, create-user-pool-client, groupes, admin-create-user, list-users
+- [P2-L6-F01-T2](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) (Critique) — Même script sans --endpoint-url = script de production, aux identifiants près
+- [P2-L1-F03-T1](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) (Haute) — GetUserPoolMfaConfig / SetUserPoolMfaConfig (OFF, OPTIONAL, ON)
+- [P2-L1-F03-T2](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) (Haute) — Mise à jour de la politique de mot de passe via UpdateUserPool
+- [P2-L1-F03-T3](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) (Haute) — Effet immédiat vérifié : challenge MFA, refus de mot de passe faible
+- [P2-L1-F03-T4](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) (Haute) — Tests des transitions OFF→OPTIONAL→ON
+- [P2-L2-F01-T1](phase-2-administration-complete/lot-2-groupes/F01-crud-groupes.md) (Haute) — CreateGroup, GetGroup, UpdateGroup, DeleteGroup, ListGroups
+- [P2-L2-F01-T2](phase-2-administration-complete/lot-2-groupes/F01-crud-groupes.md) (Haute) — Précédence conservée et exposée, suppression sans casser les utilisateurs
+- [P2-L2-F01-T3](phase-2-administration-complete/lot-2-groupes/F01-crud-groupes.md) (Haute) — Tests CRUD et erreurs groupe inexistant
+- [P2-L3-F02-T1](phase-2-administration-complete/lot-3-utilisateurs-admin/F02-admin-gestion-utilisateur.md) (Haute) — AdminGetUser, AdminUpdateUserAttributes, AdminDeleteUser
+- [P2-L3-F02-T2](phase-2-administration-complete/lot-3-utilisateurs-admin/F02-admin-gestion-utilisateur.md) (Haute) — AdminDisableUser/AdminEnableUser : connexion et refresh refusés quand désactivé, données lisibles
+- [P2-L3-F02-T3](phase-2-administration-complete/lot-3-utilisateurs-admin/F02-admin-gestion-utilisateur.md) (Haute) — AdminConfirmSignUp sans code
+- [P2-L3-F02-T4](phase-2-administration-complete/lot-3-utilisateurs-admin/F02-admin-gestion-utilisateur.md) (Haute) — Tests de chaque transition et de ses effets sur la connexion
+- [P2-L3-F03-T1](phase-2-administration-complete/lot-3-utilisateurs-admin/F03-admin-mots-de-passe.md) (Haute) — AdminSetUserPassword permanent ou temporaire, politique appliquée
+- [P2-L3-F03-T2](phase-2-administration-complete/lot-3-utilisateurs-admin/F03-admin-mots-de-passe.md) (Haute) — AdminResetUserPassword : statut RESET_REQUIRED, code de reset livré localement
+- [P2-L3-F03-T3](phase-2-administration-complete/lot-3-utilisateurs-admin/F03-admin-mots-de-passe.md) (Haute) — Refresh tokens révoqués aux changements sensibles, comportement testé
+- [P2-L3-F04-T1](phase-2-administration-complete/lot-3-utilisateurs-admin/F04-list-users.md) (Haute) — ListUsers : Limit, PaginationToken, filtres email/username/status documentés
+- [P2-L3-F04-T2](phase-2-administration-complete/lot-3-utilisateurs-admin/F04-list-users.md) (Haute) — Résultats stables et triés, pagination sans doublon ni oubli
+- [P2-L3-F04-T3](phase-2-administration-complete/lot-3-utilisateurs-admin/F04-list-users.md) (Haute) — Tests sur un pool seedé de plusieurs dizaines d'utilisateurs
+- [P2-L3-F04-T4](phase-2-administration-complete/lot-3-utilisateurs-admin/F04-list-users.md) (Haute) — Cohérence ListUsers et ListUsersInGroup sur le même jeu de données
+- [P2-L4-F02-T1](phase-2-administration-complete/lot-4-auth-admin-et-srp/F02-user-srp-auth.md) (Haute) — InitiateAuth USER_SRP_AUTH : paramètres SRP du pool, challenge PASSWORD_VERIFIER
+- [P2-L4-F02-T2](phase-2-administration-complete/lot-4-auth-admin-et-srp/F02-user-srp-auth.md) (Haute) — Vérification de la preuve SRP, enchaînement MFA si requis
+- [P2-L4-F02-T3](phase-2-administration-complete/lot-4-auth-admin-et-srp/F02-user-srp-auth.md) (Haute) — SecretHash et flux client ALLOW_USER_SRP_AUTH respectés
+- [P2-L4-F02-T4](phase-2-administration-complete/lot-4-auth-admin-et-srp/F02-user-srp-auth.md) (Haute) — Test avec un client SRP réel (Amplify ou équivalent)
+- [P2-L4-F02-T5](phase-2-administration-complete/lot-4-auth-admin-et-srp/F02-user-srp-auth.md) (Haute) — Paramètres SRP propres à chaque pool, isolation vérifiée entre pools
+- [P2-L5-F01-T1](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) (Haute) — Création de pool guidée : politique de mot de passe et MFA en langage humain
+- [P2-L5-F01-T2](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) (Haute) — Création d'application : secret affiché une fois avec copier, flux en cases libellées humainement, durées de jetons
+- [P2-L5-F01-T3](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) (Haute) — Suppression de pool avec nom à retaper, erreurs traduites en phrases actionnables
+- [P2-L5-F02-T1](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Création d'utilisateur temporaire/permanent, fiche attributs éditables, groupes, MFA
+- [P2-L5-F02-T2](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Actions : confirmer, activer/désactiver, réinitialiser, déconnecter partout, supprimer
+- [P2-L5-F02-T3](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Groupes : création, précédence, membres depuis le groupe ou la fiche utilisateur
+- [P2-L5-F02-T5](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) (Haute) — Export CSV des utilisateurs filtrés depuis l'IHM
+- [P2-L4-F03-T1](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) (Moyenne) — AdminUserGlobalSignOut révoque tous les refresh de l'utilisateur
+- [P2-L4-F03-T2](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) (Moyenne) — AdminSetUserMFAPreference active/désactive le TOTP d'un utilisateur
+- [P2-L4-F03-T3](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) (Moyenne) — Effets vérifiés à la connexion suivante et dans GetUser
+- [P2-L5-F03-T1](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) (Moyenne) — État du seed appliqué au démarrage, export de l'état courant en YAML réutilisable
+- [P2-L5-F03-T2](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) (Moyenne) — Réglages : livraison des codes, endpoints dev, version, réinitialisation complète confirmée fortement
+- [P2-L5-F03-T3](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) (Moyenne) — Export vérifié en le réimportant comme seed sur base vierge
+- [P2-L5-F04-T1](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) (Moyenne) — Aide courte sur SecretHash, challenges, JWKS, précédence des groupes, flux autorisés
+- [P2-L5-F04-T2](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) (Moyenne) — Traduction anglaise complète de l'IHM, bascule FR/EN persistée
+- [P2-L6-F03-T1](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) (Moyenne) — Matrice SPEC-11 mise à jour opération par opération avec leurs tests
+- [P2-L6-F03-T2](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) (Moyenne) — Guide d'administration locale (CLI + IHM) dans la documentation

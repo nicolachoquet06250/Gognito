@@ -12,10 +12,10 @@ Le cycle de vie complet d'un utilisateur côté admin.
 
 ## Tâches
 
-- [ ] P2-L3-F02-T1 (Haute) — AdminGetUser, AdminUpdateUserAttributes, AdminDeleteUser
-- [ ] P2-L3-F02-T2 (Haute) — AdminDisableUser/AdminEnableUser : connexion et refresh refusés quand désactivé, données lisibles
-- [ ] P2-L3-F02-T3 (Haute) — AdminConfirmSignUp sans code
-- [ ] P2-L3-F02-T4 (Haute) — Tests de chaque transition et de ses effets sur la connexion
+- [x] P2-L3-F02-T1 (Haute) — AdminGetUser, AdminUpdateUserAttributes, AdminDeleteUser
+- [x] P2-L3-F02-T2 (Haute) — AdminDisableUser/AdminEnableUser : connexion et refresh refusés quand désactivé, données lisibles
+- [x] P2-L3-F02-T3 (Haute) — AdminConfirmSignUp sans code
+- [x] P2-L3-F02-T4 (Haute) — Tests de chaque transition et de ses effets sur la connexion
 
 ## Critère de fin
 

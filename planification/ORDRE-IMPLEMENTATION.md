@@ -40,25 +40,25 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 33 | [P1-L6-F05 — Codes et messages locaux dans l'IHM](phase-1-mvp-drop-in/lot-6-ihm-socle/F05-codes-locaux-ihm.md) | Haute | P1 / L6 | 2/3 | En cours |
 | 34 | [P1-L6-F06 — Testeur de connexion et décodage JWT](phase-1-mvp-drop-in/lot-6-ihm-socle/F06-testeur-connexion.md) | Haute | P1 / L6 | 4/4 | Terminé |
 | 35 | [P1-L7-F04 — Documentation de démarrage rapide et limites](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F04-doc-demarrage-rapide.md) | Moyenne | P1 / L7 | 3/3 | Terminé |
-| 36 | [P2-L1-F01 — CRUD des user pools](phase-2-administration-complete/lot-1-pools-et-clients-crud/F01-crud-user-pools.md) | Critique | P2 / L1 | 0/4 | À faire |
-| 37 | [P2-L1-F02 — CRUD des clients d'application](phase-2-administration-complete/lot-1-pools-et-clients-crud/F02-crud-clients.md) | Critique | P2 / L1 | 0/4 | À faire |
-| 38 | [P2-L2-F02 — Membres des groupes et claim cognito:groups](phase-2-administration-complete/lot-2-groupes/F02-membres-groupes.md) | Critique | P2 / L2 | 0/3 | À faire |
-| 39 | [P2-L3-F01 — AdminCreateUser et invitation locale](phase-2-administration-complete/lot-3-utilisateurs-admin/F01-admin-create-user.md) | Critique | P2 / L3 | 0/4 | À faire |
-| 40 | [P2-L4-F01 — AdminInitiateAuth et NEW_PASSWORD_REQUIRED](phase-2-administration-complete/lot-4-auth-admin-et-srp/F01-admin-initiate-auth.md) | Critique | P2 / L4 | 0/4 | À faire |
-| 41 | [P2-L6-F01 — Script AWS CLI de provisioning de bout en bout](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) | Critique | P2 / L6 | 0/3 | À faire |
-| 42 | [P2-L1-F03 — Configuration MFA et politique du pool](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) | Haute | P2 / L1 | 0/4 | À faire |
-| 43 | [P2-L2-F01 — CRUD des groupes](phase-2-administration-complete/lot-2-groupes/F01-crud-groupes.md) | Haute | P2 / L2 | 0/3 | À faire |
-| 44 | [P2-L3-F02 — AdminGet/Update/Delete/Disable/Enable/Confirm](phase-2-administration-complete/lot-3-utilisateurs-admin/F02-admin-gestion-utilisateur.md) | Haute | P2 / L3 | 0/4 | À faire |
-| 45 | [P2-L3-F03 — AdminSetUserPassword et AdminResetUserPassword](phase-2-administration-complete/lot-3-utilisateurs-admin/F03-admin-mots-de-passe.md) | Haute | P2 / L3 | 0/3 | À faire |
-| 46 | [P2-L3-F04 — ListUsers avec filtres et pagination](phase-2-administration-complete/lot-3-utilisateurs-admin/F04-list-users.md) | Haute | P2 / L3 | 0/4 | À faire |
-| 47 | [P2-L4-F02 — USER_SRP_AUTH et challenge PASSWORD_VERIFIER](phase-2-administration-complete/lot-4-auth-admin-et-srp/F02-user-srp-auth.md) | Haute | P2 / L4 | 0/5 | À faire |
-| 48 | [P2-L5-F01 — IHM : CRUD pools et applications](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) | Haute | P2 / L5 | 0/4 | À faire |
-| 49 | [P2-L5-F02 — IHM : CRUD utilisateurs et groupes](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) | Haute | P2 / L5 | 0/5 | À faire |
+| 36 | [P2-L1-F01 — CRUD des user pools](phase-2-administration-complete/lot-1-pools-et-clients-crud/F01-crud-user-pools.md) | Critique | P2 / L1 | 4/4 | Terminé |
+| 37 | [P2-L1-F02 — CRUD des clients d'application](phase-2-administration-complete/lot-1-pools-et-clients-crud/F02-crud-clients.md) | Critique | P2 / L1 | 4/4 | Terminé |
+| 38 | [P2-L2-F02 — Membres des groupes et claim cognito:groups](phase-2-administration-complete/lot-2-groupes/F02-membres-groupes.md) | Critique | P2 / L2 | 3/3 | Terminé |
+| 39 | [P2-L3-F01 — AdminCreateUser et invitation locale](phase-2-administration-complete/lot-3-utilisateurs-admin/F01-admin-create-user.md) | Critique | P2 / L3 | 4/4 | Terminé |
+| 40 | [P2-L4-F01 — AdminInitiateAuth et NEW_PASSWORD_REQUIRED](phase-2-administration-complete/lot-4-auth-admin-et-srp/F01-admin-initiate-auth.md) | Critique | P2 / L4 | 4/4 | Terminé |
+| 41 | [P2-L6-F01 — Script AWS CLI de provisioning de bout en bout](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) | Critique | P2 / L6 | 2/3 | En cours |
+| 42 | [P2-L1-F03 — Configuration MFA et politique du pool](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) | Haute | P2 / L1 | 4/4 | Terminé |
+| 43 | [P2-L2-F01 — CRUD des groupes](phase-2-administration-complete/lot-2-groupes/F01-crud-groupes.md) | Haute | P2 / L2 | 3/3 | Terminé |
+| 44 | [P2-L3-F02 — AdminGet/Update/Delete/Disable/Enable/Confirm](phase-2-administration-complete/lot-3-utilisateurs-admin/F02-admin-gestion-utilisateur.md) | Haute | P2 / L3 | 4/4 | Terminé |
+| 45 | [P2-L3-F03 — AdminSetUserPassword et AdminResetUserPassword](phase-2-administration-complete/lot-3-utilisateurs-admin/F03-admin-mots-de-passe.md) | Haute | P2 / L3 | 3/3 | Terminé |
+| 46 | [P2-L3-F04 — ListUsers avec filtres et pagination](phase-2-administration-complete/lot-3-utilisateurs-admin/F04-list-users.md) | Haute | P2 / L3 | 4/4 | Terminé |
+| 47 | [P2-L4-F02 — USER_SRP_AUTH et challenge PASSWORD_VERIFIER](phase-2-administration-complete/lot-4-auth-admin-et-srp/F02-user-srp-auth.md) | Haute | P2 / L4 | 5/5 | Terminé |
+| 48 | [P2-L5-F01 — IHM : CRUD pools et applications](phase-2-administration-complete/lot-5-ihm-complete/F01-ihm-crud-pools-clients.md) | Haute | P2 / L5 | 3/4 | En cours |
+| 49 | [P2-L5-F02 — IHM : CRUD utilisateurs et groupes](phase-2-administration-complete/lot-5-ihm-complete/F02-ihm-crud-utilisateurs-groupes.md) | Haute | P2 / L5 | 4/5 | En cours |
 | 50 | [P2-L6-F02 — Compatibilité Amplify sur SRP](phase-2-administration-complete/lot-6-conformite-phase-2/F02-compat-amplify-srp.md) | Haute | P2 / L6 | 0/2 | À faire |
-| 51 | [P2-L4-F03 — AdminUserGlobalSignOut et AdminSetUserMFAPreference](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) | Moyenne | P2 / L4 | 0/3 | À faire |
-| 52 | [P2-L5-F03 — IHM : seed exportable et réglages locaux](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) | Moyenne | P2 / L5 | 0/3 | À faire |
-| 53 | [P2-L5-F04 — IHM : aide contextuelle et anglais](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) | Moyenne | P2 / L5 | 0/3 | À faire |
-| 54 | [P2-L6-F03 — Matrice SPEC-11 et documentation phase 2](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) | Moyenne | P2 / L6 | 0/2 | À faire |
+| 51 | [P2-L4-F03 — AdminUserGlobalSignOut et AdminSetUserMFAPreference](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) | Moyenne | P2 / L4 | 3/3 | Terminé |
+| 52 | [P2-L5-F03 — IHM : seed exportable et réglages locaux](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) | Moyenne | P2 / L5 | 3/3 | Terminé |
+| 53 | [P2-L5-F04 — IHM : aide contextuelle et anglais](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) | Moyenne | P2 / L5 | 2/3 | En cours |
+| 54 | [P2-L6-F03 — Matrice SPEC-11 et documentation phase 2](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) | Moyenne | P2 / L6 | 2/2 | Terminé |
 | 55 | [P3-L1-F01 — UpdateUserAttributes et vérification d'attribut](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) | Haute | P3 / L1 | 0/4 | À faire |
 | 56 | [P3-L4-F01 — Limites de débit et erreurs restantes](phase-3-fidelite-etendue/lot-4-robustesse/F01-limites-debit-erreurs.md) | Haute | P3 / L4 | 0/3 | À faire |
 | 57 | [P3-L1-F02 — AddCustomAttributes et attributs custom:*](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F02-attributs-personnalises.md) | Moyenne | P3 / L1 | 0/3 | À faire |

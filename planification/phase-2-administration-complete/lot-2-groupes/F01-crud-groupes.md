@@ -12,9 +12,9 @@ Groupes avec description et précédence, par l'API Admin.
 
 ## Tâches
 
-- [ ] P2-L2-F01-T1 (Haute) — CreateGroup, GetGroup, UpdateGroup, DeleteGroup, ListGroups
-- [ ] P2-L2-F01-T2 (Haute) — Précédence conservée et exposée, suppression sans casser les utilisateurs
-- [ ] P2-L2-F01-T3 (Haute) — Tests CRUD et erreurs groupe inexistant
+- [x] P2-L2-F01-T1 (Haute) — CreateGroup, GetGroup, UpdateGroup, DeleteGroup, ListGroups
+- [x] P2-L2-F01-T2 (Haute) — Précédence conservée et exposée, suppression sans casser les utilisateurs
+- [x] P2-L2-F01-T3 (Haute) — Tests CRUD et erreurs groupe inexistant
 
 ## Critère de fin
 

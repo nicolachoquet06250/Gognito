@@ -1,10 +1,20 @@
 // Types de l'API interne /_ui/api/* (données réelles du binaire Go).
+export interface PasswordPolicy {
+  minimumLength: number
+  requireUppercase: boolean
+  requireLowercase: boolean
+  requireNumbers: boolean
+  requireSymbols: boolean
+}
 export interface Pool {
   id: string; name: string; region: string; users: number; groups: number
-  clients: number; mfa: 'OFF' | 'OPTIONAL' | 'ON'; passwordPolicy: string; created: string
+  clients: number; mfa: 'OFF' | 'OPTIONAL' | 'ON'; passwordPolicy: string
+  policy?: PasswordPolicy; created: string
 }
 export interface AppClient {
-  id: string; name: string; hasSecret: boolean; flows: string[]; tokenValidity: string
+  id: string; name: string; hasSecret: boolean; flows: string[]
+  rawFlows?: string[]; accessTtlMin?: number; refreshTtlDays?: number
+  tokenValidity: string
 }
 export interface User {
   sub: string; name: string; email: string; username: string
@@ -15,19 +25,9 @@ export interface Group { name: string; description: string; precedence: number; 
 export interface LocalCode {
   id: number; kind: string; email: string; code: string; expires: string; used: boolean
 }
-export const seedYaml = `pools:
-  - id: eu-west-3_ArduinoBlock
-    name: arduino-block-studio
-    region: eu-west-3
-    mfa: OPTIONAL
-    clients:
-      - id: gognito-arduino-block-web
-        name: web
-        secret: secret-local-arduino-block
-    groups: [super-admin, support, finance]
-    users:
-      - email: nicolas@exemple.fr
-        password: Owner!2026
-        groups: [super-admin]
-        confirmed: true
-        totpSecret: JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP`
+export interface VueEnsemble {
+  version: string; endpoint: string; pools: number; utilisateurs: number
+  groupes: number; codesEnAttente: number
+  activite: { quand: string; message: string }[]
+  devCodes: boolean; codeDelivery: string; db: string; seed: string
+}

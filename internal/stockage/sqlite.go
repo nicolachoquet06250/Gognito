@@ -205,3 +205,15 @@ func (s *SQLite) Reset() error {
 	return s.exec(`DELETE FROM pools; DELETE FROM clients; DELETE FROM groupes; DELETE FROM utilisateurs;
 		DELETE FROM codes; DELETE FROM refresh_tokens; DELETE FROM sessions; DELETE FROM cles`)
 }
+
+func (s *SQLite) DeletePool(id string) error   { return s.exec(`DELETE FROM pools WHERE id=?`, id) }
+func (s *SQLite) DeleteClient(id string) error { return s.exec(`DELETE FROM clients WHERE id=?`, id) }
+func (s *SQLite) GetGroupe(poolID, name string) (*domaine.Groupe, error) {
+	return lire[domaine.Groupe](s, `SELECT data FROM groupes WHERE pool_id=? AND name=?`, poolID, name)
+}
+func (s *SQLite) DeleteGroupe(poolID, name string) error {
+	return s.exec(`DELETE FROM groupes WHERE pool_id=? AND name=?`, poolID, name)
+}
+func (s *SQLite) DeleteCle(poolID string) error {
+	return s.exec(`DELETE FROM cles WHERE pool_id=?`, poolID)
+}

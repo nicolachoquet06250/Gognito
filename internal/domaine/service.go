@@ -218,10 +218,6 @@ func (s *Service) SignUp(clientID, secretHash, username, motDePasse string, attr
 	if err != nil {
 		return nil, err
 	}
-	hash, err := HacherMotDePasse(s.Alea, s.argon(), motDePasse)
-	if err != nil {
-		return nil, err
-	}
 	if attributs == nil {
 		attributs = map[string]string{}
 	}
@@ -231,7 +227,10 @@ func (s *Service) SignUp(clientID, secretHash, username, motDePasse string, attr
 	attributs["sub"] = sub
 	maintenant := s.Horloge.Maintenant()
 	u := &Utilisateur{Sub: sub, PoolID: pool.ID, Username: username, Status: "UNCONFIRMED",
-		Enabled: true, Attributes: attributs, PasswordHash: hash, CreatedAt: maintenant, UpdatedAt: maintenant}
+		Enabled: true, Attributes: attributs, CreatedAt: maintenant, UpdatedAt: maintenant}
+	if err := s.definirMotDePasse(u, motDePasse); err != nil {
+		return nil, err
+	}
 	if err := s.Stockage.PutUtilisateur(u); err != nil {
 		return nil, err
 	}
@@ -344,11 +343,9 @@ func (s *Service) ConfirmForgotPassword(clientID, secretHash, username, code, no
 	if err := s.VerifierCode(u, "reset", code); err != nil {
 		return err
 	}
-	hash, err := HacherMotDePasse(s.Alea, s.argon(), nouveau)
-	if err != nil {
+	if err := s.definirMotDePasse(u, nouveau); err != nil {
 		return err
 	}
-	u.PasswordHash = hash
 	if u.Status == "RESET_REQUIRED" {
 		u.Status = "CONFIRMED"
 	}
@@ -376,11 +373,9 @@ func (s *Service) ChangePassword(accessToken, ancien, nouveau string) error {
 	if err := ValiderPolitique(pool.PasswordPolicy, nouveau); err != nil {
 		return err
 	}
-	hash, err := HacherMotDePasse(s.Alea, s.argon(), nouveau)
-	if err != nil {
+	if err := s.definirMotDePasse(u, nouveau); err != nil {
 		return err
 	}
-	u.PasswordHash = hash
 	u.UpdatedAt = s.Horloge.Maintenant()
 	return s.Stockage.PutUtilisateur(u)
 }
@@ -450,9 +445,10 @@ func (s *Service) RevokeToken(clientID, secretHash, refresh string) error {
 // --- Authentification ---
 
 type ResultatAuth struct {
-	Jetons    *Jetons
-	Challenge string
-	Session   string
+	Jetons     *Jetons
+	Challenge  string
+	Session    string
+	Parametres map[string]string
 }
 
 func fluxAutorise(client *Client, flux string) bool {
@@ -468,19 +464,44 @@ func fluxAutorise(client *Client, flux string) bool {
 }
 
 func (s *Service) InitiateAuth(clientID, flux string, params map[string]string) (*ResultatAuth, error) {
-	s.appliquerDefauts()
 	client, pool, err := s.ClientEtPool(clientID)
 	if err != nil {
 		return nil, err
 	}
+	return s.initiateAuthInterne(client, pool, flux, params, true, "ALLOW_USER_PASSWORD_AUTH")
+}
+
+// AdminInitiateAuth : mêmes flux, sans SecretHash (SigV4 non vérifié, ADR-0009).
+func (s *Service) AdminInitiateAuth(poolID, clientID, flux string, params map[string]string) (*ResultatAuth, error) {
+	client, pool, err := s.ClientEtPool(clientID)
+	if err != nil {
+		return nil, err
+	}
+	if poolID != "" && pool.ID != poolID {
+		return nil, Err("ResourceNotFoundException", "User pool client "+clientID+" does not exist.")
+	}
+	permission := "ALLOW_USER_PASSWORD_AUTH"
+	if flux == "ADMIN_USER_PASSWORD_AUTH" {
+		// Le flux admin exige sa propre permission client, distincte du
+		// flux public (revue PR #3).
+		flux = "USER_PASSWORD_AUTH"
+		permission = "ALLOW_ADMIN_USER_PASSWORD_AUTH"
+	}
+	return s.initiateAuthInterne(client, pool, flux, params, false, permission)
+}
+
+func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, params map[string]string, verifierSecret bool, permissionMotDePasse string) (*ResultatAuth, error) {
+	s.appliquerDefauts()
 	switch flux {
 	case "USER_PASSWORD_AUTH":
-		if !fluxAutorise(client, "ALLOW_USER_PASSWORD_AUTH") {
+		if !fluxAutorise(client, permissionMotDePasse) {
 			return nil, ErrInvalidParam("USER_PASSWORD_AUTH flow not enabled for this client")
 		}
 		username := NormaliserUsername(params["USERNAME"])
-		if err := s.VerifierSecretHash(client, username, params["SECRET_HASH"]); err != nil {
-			return nil, err
+		if verifierSecret {
+			if err := s.VerifierSecretHash(client, username, params["SECRET_HASH"]); err != nil {
+				return nil, err
+			}
 		}
 		u, err := s.Stockage.GetUtilisateur(pool.ID, username)
 		if err != nil {
@@ -518,6 +539,36 @@ func (s *Service) InitiateAuth(clientID, flux string, params map[string]string) 
 			return nil, Err("PasswordResetRequiredException", "Password reset required for the user")
 		}
 		return s.apresMotDePasse(u, client, pool)
+	case "USER_SRP_AUTH":
+		if !fluxAutorise(client, "ALLOW_USER_SRP_AUTH") {
+			return nil, ErrInvalidParam("USER_SRP_AUTH flow not enabled for this client")
+		}
+		username := NormaliserUsername(params["USERNAME"])
+		if verifierSecret {
+			if err := s.VerifierSecretHash(client, username, params["SECRET_HASH"]); err != nil {
+				return nil, err
+			}
+		}
+		u, err := s.Stockage.GetUtilisateur(pool.ID, username)
+		if err != nil {
+			return nil, err
+		}
+		if u == nil {
+			if pool.PreventEnumeration {
+				return nil, ErrNotAuthorized("Incorrect username or password.")
+			}
+			return nil, ErrUserNotFound()
+		}
+		if !u.Enabled {
+			return nil, ErrNotAuthorized("User is disabled.")
+		}
+		if u.Status == "UNCONFIRMED" {
+			return nil, Err("UserNotConfirmedException", "User is not confirmed.")
+		}
+		if u.Status == "RESET_REQUIRED" {
+			return nil, Err("PasswordResetRequiredException", "Password reset required for the user")
+		}
+		return s.demarrerSRP(u, client, pool, params["SRP_A"])
 	case "REFRESH_TOKEN_AUTH", "REFRESH_TOKEN":
 		if !fluxAutorise(client, "ALLOW_REFRESH_TOKEN_AUTH") {
 			return nil, ErrInvalidParam("REFRESH_TOKEN_AUTH flow not enabled for this client")
@@ -537,8 +588,10 @@ func (s *Service) InitiateAuth(clientID, flux string, params map[string]string) 
 			return nil, ErrNotAuthorized("Invalid Refresh Token")
 		}
 		// SecretHash du refresh : calculé sur le sub côté ArduinoBlock.
-		if err := s.VerifierSecretHashRefresh(client, u, params["SECRET_HASH"]); err != nil {
-			return nil, err
+		if verifierSecret {
+			if err := s.VerifierSecretHashRefresh(client, u, params["SECRET_HASH"]); err != nil {
+				return nil, err
+			}
 		}
 		jetons, err := s.EmettreJetons(u, client, false)
 		if err != nil {
@@ -563,6 +616,14 @@ func (s *Service) VerifierSecretHashRefresh(client *Client, u *Utilisateur, four
 }
 
 func (s *Service) apresMotDePasse(u *Utilisateur, client *Client, pool *Pool) (*ResultatAuth, error) {
+	if u.Status == "FORCE_CHANGE_PASSWORD" {
+		if !u.TemporaryPasswordExpiresAt.IsZero() && s.Horloge.Maintenant().After(u.TemporaryPasswordExpiresAt) {
+			return nil, ErrNotAuthorized("Temporary password has expired and must be reset by an administrator.")
+		}
+		session, err := s.creerSession(u, client, "NEW_PASSWORD_REQUIRED")
+		return &ResultatAuth{Challenge: "NEW_PASSWORD_REQUIRED", Session: session,
+			Parametres: map[string]string{"USER_ID_FOR_SRP": u.Username, "requiredAttributes": "[]"}}, err
+	}
 	if pool.MFA == "ON" && !u.TOTPVerified {
 		session, err := s.creerSession(u, client, "MFA_SETUP")
 		return &ResultatAuth{Challenge: "MFA_SETUP", Session: session}, err
@@ -625,16 +686,31 @@ func (s *Service) sessionValide(client *Client, session, challenge string) (*Ses
 	if err != nil || u == nil {
 		return nil, nil, ErrUserNotFound()
 	}
+	if !u.Enabled {
+		// Un challenge émis avant désactivation ne doit plus aboutir
+		// à des jetons (revue PR #3).
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		return nil, nil, ErrNotAuthorized("User is disabled.")
+	}
 	return sess, u, nil
 }
 
 func (s *Service) RespondToAuthChallenge(clientID, challenge, session string, reponses map[string]string) (*ResultatAuth, error) {
+	return s.respondToAuthChallenge(clientID, challenge, session, reponses, true)
+}
+
+// AdminRespondToAuthChallenge : variante admin, sans SecretHash (AWS).
+func (s *Service) AdminRespondToAuthChallenge(clientID, challenge, session string, reponses map[string]string) (*ResultatAuth, error) {
+	return s.respondToAuthChallenge(clientID, challenge, session, reponses, false)
+}
+
+func (s *Service) respondToAuthChallenge(clientID, challenge, session string, reponses map[string]string, verifierSecret bool) (*ResultatAuth, error) {
 	client, pool, err := s.ClientEtPool(clientID)
 	if err != nil {
 		return nil, err
 	}
 	username := NormaliserUsername(reponses["USERNAME"])
-	if username != "" {
+	if verifierSecret && username != "" {
 		if err := s.VerifierSecretHash(client, username, reponses["SECRET_HASH"]); err != nil {
 			return nil, err
 		}
@@ -644,6 +720,40 @@ func (s *Service) RespondToAuthChallenge(clientID, challenge, session string, re
 		return nil, err
 	}
 	switch challenge {
+	case "PASSWORD_VERIFIER":
+		if err := s.verifierPreuveSRP(sess, u, reponses); err != nil {
+			sess.Attempts++
+			if sess.Attempts >= s.MaxTentativesCode {
+				_ = s.Stockage.DeleteSession(sess.Hash)
+				return nil, ErrLimitExceeded()
+			}
+			_ = s.Stockage.PutSession(sess)
+			return nil, err
+		}
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		u.FailedLogins = 0
+		u.LockedUntil = time.Time{}
+		_ = s.Stockage.PutUtilisateur(u)
+		return s.apresMotDePasse(u, client, pool)
+	case "NEW_PASSWORD_REQUIRED":
+		nouveau := reponses["NEW_PASSWORD"]
+		if nouveau == "" {
+			return nil, ErrInvalidParam("NEW_PASSWORD is required")
+		}
+		if err := ValiderPolitique(pool.PasswordPolicy, nouveau); err != nil {
+			return nil, err
+		}
+		if err := s.definirMotDePasse(u, nouveau); err != nil {
+			return nil, err
+		}
+		u.Status = "CONFIRMED"
+		u.TemporaryPasswordExpiresAt = time.Time{}
+		u.UpdatedAt = s.Horloge.Maintenant()
+		if err := s.Stockage.PutUtilisateur(u); err != nil {
+			return nil, err
+		}
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		return s.apresMotDePasse(u, client, pool)
 	case "SOFTWARE_TOKEN_MFA":
 		if !u.TOTPVerified || u.TOTPSecretEnc == "" {
 			return nil, ErrInvalidParam("User does not have a software token")
@@ -676,6 +786,9 @@ func (s *Service) RespondToAuthChallenge(clientID, challenge, session string, re
 		}
 		_ = s.Stockage.DeleteSession(sess.Hash)
 		_ = pool
+		u.TOTPEnabled = true
+		u.LastLoginAt = s.Horloge.Maintenant()
+		_ = s.Stockage.PutUtilisateur(u)
 		jetons, err := s.EmettreJetons(u, client, true)
 		if err != nil {
 			return nil, err
@@ -707,6 +820,9 @@ func (s *Service) utilisateurParAccessOuSession(accessToken, session string) (*U
 		u, err := s.Stockage.GetUtilisateurParSub(sess.Sub)
 		if err != nil || u == nil {
 			return nil, nil, ErrUserNotFound()
+		}
+		if !u.Enabled {
+			return nil, nil, ErrNotAuthorized("User is disabled.")
 		}
 		return u, sess, nil
 	}

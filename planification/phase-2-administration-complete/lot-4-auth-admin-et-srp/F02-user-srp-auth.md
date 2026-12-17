@@ -12,11 +12,11 @@ Compatibilité Amplify et SDK qui ne font que du SRP.
 
 ## Tâches
 
-- [ ] P2-L4-F02-T1 (Haute) — InitiateAuth USER_SRP_AUTH : paramètres SRP du pool, challenge PASSWORD_VERIFIER
-- [ ] P2-L4-F02-T2 (Haute) — Vérification de la preuve SRP, enchaînement MFA si requis
-- [ ] P2-L4-F02-T3 (Haute) — SecretHash et flux client ALLOW_USER_SRP_AUTH respectés
-- [ ] P2-L4-F02-T4 (Haute) — Test avec un client SRP réel (Amplify ou équivalent)
-- [ ] P2-L4-F02-T5 (Haute) — Paramètres SRP propres à chaque pool, isolation vérifiée entre pools
+- [x] P2-L4-F02-T1 (Haute) — InitiateAuth USER_SRP_AUTH : paramètres SRP du pool, challenge PASSWORD_VERIFIER
+- [x] P2-L4-F02-T2 (Haute) — Vérification de la preuve SRP, enchaînement MFA si requis
+- [x] P2-L4-F02-T3 (Haute) — SecretHash et flux client ALLOW_USER_SRP_AUTH respectés
+- [x] P2-L4-F02-T4 (Haute) — Test avec un client SRP réel (Amplify ou équivalent)
+- [x] P2-L4-F02-T5 (Haute) — Paramètres SRP propres à chaque pool, isolation vérifiée entre pools
 
 ## Critère de fin
 

@@ -10,15 +10,19 @@ exposer, ne pas utiliser en production (voir
 
 ## État du projet
 
-**Phase 1 — MVP drop-in** : les 14 opérations utilisées par ArduinoBlock
-Studio (`SignUp`, `ConfirmSignUp`, `ResendConfirmationCode`,
-`InitiateAuth` mot de passe + refresh, `RespondToAuthChallenge` TOTP,
-`ForgotPassword`, `ConfirmForgotPassword`, `AssociateSoftwareToken`,
-`VerifySoftwareToken`, `SetUserMFAPreference`, `ChangePassword`,
-`DeleteUser`, `GlobalSignOut`, `GetUser`, plus `RevokeToken`) au format
-AWS JSON 1.1 avec erreurs AWS fidèles, JWT RS256 par pool vérifiables via
-JWKS, TOTP réel, seed YAML idempotent, codes locaux, IHM branchée sur les
-vraies données. Administration complète et SRP : phase 2.
+**Phase 2 — Administration complète** (0.3.0) : en plus du MVP drop-in
+de la phase 1 (les 14 opérations ArduinoBlock Studio, JWT RS256/JWKS,
+TOTP réel, seed YAML idempotent, codes locaux), les opérations
+d'administration au format AWS JSON 1.1 — pools, clients, groupes et
+utilisateurs en CRUD (`CreateUserPool`, `AdminCreateUser`, `ListUsers`
+avec filtres et pagination…), `AdminInitiateAuth` et challenge
+`NEW_PASSWORD_REQUIRED`, **SRP** (`USER_SRP_AUTH` /
+`PASSWORD_VERIFIER`, compatible SDK AWS/Amplify), et une IHM complète
+(CRUD, export seed YAML, aide). Les appels admin SigV4 sont acceptés
+sans vérification de signature (local uniquement, ADR-0009).
+Provisioning d'exemple : `bash examples/provisioning.sh` (AWS CLI
+`--endpoint-url` si installée, sinon curl). Guide :
+[docs/guide-administration.md](docs/guide-administration.md).
 
 ## Démarrage rapide
 

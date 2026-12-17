@@ -12,10 +12,10 @@ Créer et configurer des pools par l'API Admin, comme dans la console AWS.
 
 ## Tâches
 
-- [ ] P2-L1-F01-T1 (Critique) — CreateUserPool avec politique de mot de passe, MFA, schéma d'attributs à la création
-- [ ] P2-L1-F01-T2 (Critique) — DescribeUserPool, UpdateUserPool, DeleteUserPool, ListUserPools avec pagination
-- [ ] P2-L1-F01-T3 (Critique) — Erreurs fidèles : pool inexistant → ResourceNotFoundException, jamais de 500
-- [ ] P2-L1-F01-T4 (Critique) — Tests CRUD complets et isolation entre pools créés par API
+- [x] P2-L1-F01-T1 (Critique) — CreateUserPool avec politique de mot de passe, MFA, schéma d'attributs à la création
+- [x] P2-L1-F01-T2 (Critique) — DescribeUserPool, UpdateUserPool, DeleteUserPool, ListUserPools avec pagination
+- [x] P2-L1-F01-T3 (Critique) — Erreurs fidèles : pool inexistant → ResourceNotFoundException, jamais de 500
+- [x] P2-L1-F01-T4 (Critique) — Tests CRUD complets et isolation entre pools créés par API
 
 ## Critère de fin
 

@@ -23,6 +23,20 @@ func (s *Serveur) apiInterne() http.Handler {
 	mux.HandleFunc("GET /_ui/api/codes", s.uiCodes)
 	mux.HandleFunc("POST /_ui/api/testeur/connexion", s.uiTesteurConnexion)
 	mux.HandleFunc("POST /_ui/api/testeur/challenge", s.uiTesteurChallenge)
+	mux.HandleFunc("POST /_ui/api/pools", s.uiCreerPool)
+	mux.HandleFunc("PUT /_ui/api/pools/{pool}", s.uiModifierPool)
+	mux.HandleFunc("DELETE /_ui/api/pools/{pool}", s.uiSupprimerPool)
+	mux.HandleFunc("POST /_ui/api/pools/{pool}/clients", s.uiCreerClient)
+	mux.HandleFunc("PUT /_ui/api/pools/{pool}/clients/{client}", s.uiModifierClient)
+	mux.HandleFunc("DELETE /_ui/api/pools/{pool}/clients/{client}", s.uiSupprimerClient)
+	mux.HandleFunc("POST /_ui/api/pools/{pool}/groupes", s.uiCreerGroupe)
+	mux.HandleFunc("PUT /_ui/api/pools/{pool}/groupes/{groupe}", s.uiModifierGroupe)
+	mux.HandleFunc("DELETE /_ui/api/pools/{pool}/groupes/{groupe}", s.uiSupprimerGroupe)
+	mux.HandleFunc("POST /_ui/api/pools/{pool}/utilisateurs", s.uiCreerUtilisateur)
+	mux.HandleFunc("PUT /_ui/api/pools/{pool}/utilisateurs/{utilisateur}", s.uiModifierUtilisateur)
+	mux.HandleFunc("POST /_ui/api/pools/{pool}/utilisateurs/{utilisateur}/action", s.uiActionUtilisateur)
+	mux.HandleFunc("GET /_ui/api/seed/export", s.uiExportSeed)
+	mux.HandleFunc("POST /_ui/api/reset", s.uiReset)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if s.Config.UIToken != "" && r.Header.Get("X-Gognito-UI-Token") != s.Config.UIToken {
 			http.Error(w, "jeton IHM requis", http.StatusUnauthorized)
@@ -86,8 +100,8 @@ func (s *Serveur) uiPools(w http.ResponseWriter, r *http.Request) {
 		sortie = append(sortie, map[string]any{
 			"id": p.ID, "name": p.Name, "region": p.Region, "mfa": p.MFA,
 			"users": len(users), "clients": len(clients), "groups": len(groupes),
-			"passwordPolicy": politiqueTexte(p.PasswordPolicy),
-			"created":        p.CreatedAt.Format("2006-01-02"),
+			"passwordPolicy": politiqueTexte(p.PasswordPolicy), "policy": p.PasswordPolicy,
+			"created": p.CreatedAt.Format("2006-01-02"),
 		})
 	}
 	jsonUI(w, map[string]any{"pools": sortie})
@@ -123,7 +137,7 @@ func (s *Serveur) uiClients(w http.ResponseWriter, r *http.Request) {
 		}
 		sortie = append(sortie, map[string]any{
 			"id": c.ID, "name": c.Name, "hasSecret": c.SecretEnc != "",
-			"flows": flux, "tokenValidity": fmt.Sprintf("Jetons %d min · session %d jours", access, refresh),
+			"flows": flux, "rawFlows": c.Flows, "accessTtlMin": access, "refreshTtlDays": refresh, "tokenValidity": fmt.Sprintf("Jetons %d min · session %d jours", access, refresh),
 		})
 	}
 	jsonUI(w, map[string]any{"clients": sortie})
@@ -202,6 +216,9 @@ func (s *Serveur) uiCodes(w http.ResponseWriter, r *http.Request) {
 		genre := "Confirmation"
 		if c.Type == "reset" {
 			genre = "Mot de passe oublié"
+		}
+		if c.Type == "invitation" {
+			genre = "Invitation (mot de passe temporaire)"
 		}
 		expire := "expiré"
 		if reste := time.Until(c.ExpiresAt); reste > 0 {
