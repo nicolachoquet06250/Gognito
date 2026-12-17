@@ -12,9 +12,9 @@ Une commande par geste courant pour Nicolas comme pour les agents.
 
 ## Tâches
 
-- [ ] P0-L2-F04-T1 (Moyenne) — Makefile ou scripts/ : dev (Go + Vite), test, build, docker, kanban
-- [ ] P0-L2-F04-T2 (Moyenne) — Script de démarrage compose local avec seed d'exemple et Mailpit
-- [ ] P0-L2-F04-T3 (Moyenne) — Documentation des commandes dans le README racine
+- [x] P0-L2-F04-T1 (Moyenne) — Makefile ou scripts/ : dev (Go + Vite), test, build, docker, kanban
+- [x] P0-L2-F04-T2 (Moyenne) — Script de démarrage compose local avec seed d'exemple et Mailpit
+- [x] P0-L2-F04-T3 (Moyenne) — Documentation des commandes dans le README racine
 
 ## Critère de fin
 

@@ -1,10 +1,10 @@
 # Clone de Cognito en Go — documentation
 
-> **Nom de travail : Gognito** (à valider par Nicolas).
+> **Nom : Gognito** (validé par Nicolas le 2026-12-17, dépôt public).
 > Clone d'Amazon Cognito codé en Go, avec les mêmes fonctionnalités,
 > **pour le développement local uniquement**, dockerisable.
-> Projet annoncé par Nicolas le 2026-12-17. Phase actuelle : **specs et
-> architecture uniquement, aucun code**.
+> Projet annoncé par Nicolas le 2026-12-17. Phase actuelle : **phase 0
+> cadrage et fondations** (squelette Go + IHM embarquée).
 
 ## Principe directeur
 

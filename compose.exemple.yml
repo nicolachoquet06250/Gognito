@@ -1,0 +1,12 @@
+# Exemple local : Gognito + Mailpit (codes de confirmation, phase 1).
+# Usage : docker compose -f compose.exemple.yml up --build
+services:
+  gognito:
+    build: .
+    ports:
+      - "9229:9229"
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025" # interface web Mailpit
+      - "1025:1025" # SMTP

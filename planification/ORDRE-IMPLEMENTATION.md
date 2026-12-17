@@ -5,13 +5,13 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 
 | Rang | Fonctionnalité | Priorité | Phase / Lot | Tâches | Statut |
 |---|---|---|---|---|---|
-| 1 | [P0-L1-F01 — Validation des décisions ouvertes](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) | Critique | P0 / L1 | 0/4 | À faire |
-| 2 | [P0-L1-F02 — Dépôt Git et conventions de travail](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) | Critique | P0 / L1 | 0/4 | À faire |
-| 3 | [P0-L2-F01 — Squelette Go du binaire unique](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) | Critique | P0 / L2 | 0/4 | À faire |
-| 4 | [P0-L2-F02 — Squelette Vue 3 embarqué via go:embed](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) | Critique | P0 / L2 | 0/4 | À faire |
-| 5 | [P0-L1-F03 — Maquette de l'IHM Vue 3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) | Haute | P0 / L1 | 0/5 | À faire |
-| 6 | [P0-L2-F03 — CI build, tests et image Docker](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) | Haute | P0 / L2 | 0/4 | À faire |
-| 7 | [P0-L2-F04 — Scripts de développement](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F04-scripts-dev.md) | Moyenne | P0 / L2 | 0/3 | À faire |
+| 1 | [P0-L1-F01 — Validation des décisions ouvertes](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F01-validation-decisions-ouvertes.md) | Critique | P0 / L1 | 0/4 | En cours |
+| 2 | [P0-L1-F02 — Dépôt Git et conventions de travail](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F02-depot-conventions.md) | Critique | P0 / L1 | 4/4 | Terminé |
+| 3 | [P0-L2-F01 — Squelette Go du binaire unique](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F01-squelette-go.md) | Critique | P0 / L2 | 4/4 | Terminé |
+| 4 | [P0-L2-F02 — Squelette Vue 3 embarqué via go:embed](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F02-squelette-vue-embed.md) | Critique | P0 / L2 | 3/4 | En cours |
+| 5 | [P0-L1-F03 — Maquette de l'IHM Vue 3](phase-0-cadrage-et-fondations/lot-1-decisions-et-depot/F03-maquette-ihm.md) | Haute | P0 / L1 | 4/5 | En cours |
+| 6 | [P0-L2-F03 — CI build, tests et image Docker](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F03-ci-build-tests.md) | Haute | P0 / L2 | 3/4 | En cours |
+| 7 | [P0-L2-F04 — Scripts de développement](phase-0-cadrage-et-fondations/lot-2-toolchain-et-qualite/F04-scripts-dev.md) | Moyenne | P0 / L2 | 3/3 | Terminé |
 | 8 | [P1-L1-F01 — Configuration, logs structurés, healthz](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F01-configuration-logs-healthz.md) | Critique | P1 / L1 | 0/4 | À faire |
 | 9 | [P1-L1-F02 — Routeur AWS JSON 1.1 et erreurs AWS](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F02-routeur-aws-json.md) | Critique | P1 / L1 | 0/6 | À faire |
 | 10 | [P1-L1-F03 — Stockage SQLite et migrations](phase-1-mvp-drop-in/lot-1-socle-serveur-protocole/F03-stockage-sqlite.md) | Critique | P1 / L1 | 0/4 | À faire |

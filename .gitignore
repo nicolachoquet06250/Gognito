@@ -1,12 +1,15 @@
 # Dépendances et builds
 node_modules/
-web/dist/
+web/dist/*
+!web/dist/index.html
 dist/
+bin/
 
-# Données locales du futur binaire
+# Données locales du binaire
 *.db
 *.db-journal
 /data/
+.env
 
 # Divers
 .DS_Store
