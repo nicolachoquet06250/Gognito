@@ -27,7 +27,7 @@ sequenceDiagram
   doublon (`UsernameExistsException`).
 - **EX-03-2** — Username = email ou nom d'utilisateur selon la
   configuration du pool ; normalisation de casse documentée et testée
-  (le client ArduinoBlock envoie l'email en minuscules).
+  (le client applicatif envoie l'email en minuscules).
 - **EX-03-3** — Code de confirmation : 6 chiffres, durée de validité
   configurable (défaut 24 h comme Cognito), nombre de tentatives limité,
   livraison locale selon SPEC-08 (logs, Mailpit, `/_dev`).
@@ -40,7 +40,7 @@ sequenceDiagram
 - **EX-03-6** — Connexion d'un utilisateur non confirmé →
   `UserNotConfirmedException`.
 - **EX-03-7** — `GetUser` (jeton d'accès) renvoie attributs, statut et
-  `UserMFASettingList` (utilisé par ArduinoBlock pour savoir si le TOTP
+  `UserMFASettingList` (utilisé par les applications clientes pour savoir si le TOTP
   est actif).
 - **EX-03-8** — Phase 3 : `UpdateUserAttributes`,
   `DeleteUserAttributes`, `GetUserAttributeVerificationCode`,

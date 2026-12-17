@@ -38,7 +38,7 @@ flowchart LR
 
 ## Alternatives écartées
 
-- **Code fixe `123456`** (mode dev actuel d'ArduinoBlock) : ne prouve
+- **Code fixe `123456`** (mode dev factice de certaines applications) : ne prouve
   rien et habitue à un comportement faux ; refusé comme défaut. Un mode
   « code fixe » explicite pour tests déterministes reste possible en
   option de configuration, jamais par défaut.

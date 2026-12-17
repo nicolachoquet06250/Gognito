@@ -53,5 +53,5 @@ sequenceDiagram
 
 - Enrôlement avec une vraie application d'authentification (ou un
   générateur TOTP de test), puis connexion complète avec challenge.
-- Le parcours super-admin d'ArduinoBlock (TOTP obligatoire pour
+- Le parcours super-admin (TOTP obligatoire pour
   l'administration) fonctionne contre le clone.

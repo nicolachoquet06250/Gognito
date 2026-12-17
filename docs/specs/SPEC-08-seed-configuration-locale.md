@@ -7,15 +7,16 @@
 
 Démarrer le clone déjà provisionné (pool, client, groupes, utilisateurs
 de test) depuis un fichier versionné avec le projet client, pour que
-`docker compose up` suffise. C'est ce qui remplace le mode dev factice
-d'ArduinoBlock Studio (comptes de démonstration codés en dur).
+`docker compose up` suffise. C'est ce qui remplace les modes dev
+factices des applications clientes (comptes de démonstration codés
+en dur).
 
 ## 2. Exemple de seed (format proposé, ADR-0006)
 
 ```yaml
 # cognito-seed.yaml — développement local uniquement
 pools:
-  - name: arduino-block-studio
+  - name: application-exemple
     region: eu-west-3
     passwordPolicy: { minimumLength: 8, requireUppercase: true,
                       requireLowercase: true, requireNumbers: true }

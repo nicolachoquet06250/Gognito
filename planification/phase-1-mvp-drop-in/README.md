@@ -1,8 +1,8 @@
 # Phase 1 — MVP drop-in
 
-Les 14 opérations ArduinoBlock + JWKS + seed YAML + Docker + socle IHM : ArduinoBlock Studio SaaS tourne en local contre le clone, sans mode dev factice.
+Les 14 opérations du MVP + JWKS + seed YAML + Docker + socle IHM : reproduire le cœur de Cognito User Pools en local, pour n'importe quelle application cliente.
 
-**7 lots · 28 fonctionnalités · 123 tâches**
+**7 lots · 27 fonctionnalités · 119 tâches** (+ 1 fonctionnalité retirée)
 
 ## Lot 1 — [Socle serveur et protocole](lot-1-socle-serveur-protocole/README.md)
 
@@ -46,9 +46,9 @@ Les 14 opérations ArduinoBlock + JWKS + seed YAML + Docker + socle IHM : Arduin
 - [P1-L6-F05 — Codes et messages locaux dans l'IHM](lot-6-ihm-socle/F05-codes-locaux-ihm.md) · Haute · n°33/83 · 3 tâches
 - [P1-L6-F06 — Testeur de connexion et décodage JWT](lot-6-ihm-socle/F06-testeur-connexion.md) · Haute · n°34/83 · 4 tâches
 
-## Lot 7 — [Docker et acceptation MVP](lot-7-docker-et-acceptation-mvp/README.md)
+## Lot 7 — [Docker et conformité MVP](lot-7-docker-et-acceptation-mvp/README.md)
 
 - [P1-L7-F01 — Image Docker scratch et compose d'exemple](lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) · Critique · n°24/83 · 5 tâches
 - [P1-L7-F02 — Tests de conformité du MVP](lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) · Critique · n°25/83 · 4 tâches
-- [P1-L7-F03 — Acceptation ArduinoBlock Studio sans mode dev](lot-7-docker-et-acceptation-mvp/F03-acceptation-arduinoblock.md) · Critique · n°26/83 · 4 tâches
+- [P1-L7-F03 — Acceptation applicative (retirée le 2026-12-17, projet autonome)](lot-7-docker-et-acceptation-mvp/F03-acceptation-arduinoblock.md) · ne compte plus au kanban
 - [P1-L7-F04 — Documentation de démarrage rapide et limites](lot-7-docker-et-acceptation-mvp/F04-doc-demarrage-rapide.md) · Moyenne · n°35/83 · 3 tâches

@@ -18,4 +18,4 @@ L'appartenance aux groupes reflétée dans les jetons émis ensuite.
 
 ## Critère de fin
 
-Les rôles ArduinoBlock se pilotent par API admin locale.
+Les rôles applicatifs se pilotent par API admin locale.

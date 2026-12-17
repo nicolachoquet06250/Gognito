@@ -21,4 +21,4 @@ Inscription fidèle : statut UNCONFIRMED, attributs, doublons et secret client v
 
 ## Critère de fin
 
-SignUp ArduinoBlock fonctionne tel quel contre le clone.
+SignUp d'un client Cognito typique fonctionne tel quel contre le clone.

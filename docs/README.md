@@ -10,7 +10,7 @@
 
 Le produit est un **émulateur local fidèle** de Cognito User Pools : une
 application qui parle au vrai Cognito (SDK AWS, ou appels HTTP bruts comme
-le client Nuxt d'ArduinoBlock Studio) doit pouvoir pointer son endpoint
+un client HTTP maison) doit pouvoir pointer son endpoint
 vers ce service local **sans changer son code**, et observer les mêmes
 réponses, les mêmes erreurs, les mêmes jetons JWT vérifiables via JWKS,
 les mêmes challenges MFA.
@@ -29,7 +29,7 @@ garde-fous correspondants sont spécifiés dans
 - Guides : [administration](guide-administration.md),
   [fidélité étendue](guide-fidelite-etendue.md),
   [extensions](guide-extensions.md), [Docker](guide-docker.md),
-  [acceptation ArduinoBlock](guide-acceptation-arduinoblock.md).
+  [intégration locale d'une application cliente](guide-integration-locale.md).
 
 ## Statuts
 
@@ -46,7 +46,7 @@ garde-fous correspondants sont spécifiés dans
 
 | Phase | Contenu | Critère de sortie |
 |---|---|---|
-| 1 — MVP drop-in | Les 14 opérations utilisées par ArduinoBlock Studio + JWKS + seed + Docker + socle IHM Vue 3 | ArduinoBlock Studio SaaS fonctionne en local contre le clone, sans mode dev factice |
+| 1 — MVP drop-in | Les 14 opérations du MVP + JWKS + seed + Docker + socle IHM Vue 3 | Parcours Cognito cœur prouvé en local par les tests de conformité |
 | 2 — Administration complète | Admin* , groupes, clients, pools (CRUD complet), `USER_SRP_AUTH`, `NEW_PASSWORD_REQUIRED`, IHM complète | Un script AWS CLI / SDK provisionne et administre tout localement, l'IHM aussi |
 | 3 — Fidélité étendue | Attributs, appareils, politiques, import utilisateurs, tags, domaines (simulation locale) | Matrice de couverture SPEC-11 sans trou sur User Pools « cœur » |
 | 4 — Extensions | Hosted UI / OAuth2-OIDC local, fédération simulée, triggers en webhooks, Identity Pools | Livrée (0.5.0) |

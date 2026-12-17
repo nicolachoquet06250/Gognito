@@ -20,4 +20,4 @@ Connexion par mot de passe avec états de compte et flux autorisés par client.
 
 ## Critère de fin
 
-Connexion ArduinoBlock sans MFA fonctionnelle contre le clone.
+Connexion sans MFA fonctionnelle contre le clone.

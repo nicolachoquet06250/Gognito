@@ -45,7 +45,7 @@ sequenceDiagram
 
 ## Conséquences
 
-- Le client ArduinoBlock doit rendre son URL d'émetteur/JWKS
+- Le client applicatif doit rendre son URL d'émetteur/JWKS
   configurable par environnement (aujourd'hui construite depuis la
   région) : petit changement côté application, à faire quand la phase 1
   démarre, utile aussi pour d'autres environnements.

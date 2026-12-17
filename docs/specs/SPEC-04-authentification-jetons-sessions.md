@@ -75,7 +75,7 @@ flowchart TD
 ## 4. Critères d'acceptation
 
 - Un client vérifie l'id token via le JWKS local (bibliothèque `jose`
-  côté ArduinoBlock) sans code spécifique au clone.
+  côté application cliente) sans code spécifique au clone.
 - Après `GlobalSignOut`, `REFRESH_TOKEN_AUTH` échoue ; avant, il réussit.
 - Un utilisateur des groupes `super-admin` reçoit le claim
   `cognito:groups` dans les deux jetons.

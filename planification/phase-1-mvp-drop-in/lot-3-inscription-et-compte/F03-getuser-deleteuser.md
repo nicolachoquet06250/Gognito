@@ -19,4 +19,4 @@ Lire son compte avec le jeton d'accès, le supprimer proprement.
 
 ## Critère de fin
 
-ArduinoBlock lit l'état TOTP via GetUser comme en production.
+L'état TOTP se lit via GetUser comme en production.

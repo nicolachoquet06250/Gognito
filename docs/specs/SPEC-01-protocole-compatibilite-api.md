@@ -55,7 +55,7 @@ en changeant uniquement l'endpoint.
 
 ## 3. Critères d'acceptation
 
-- Le client HTTP brut d'ArduinoBlock Studio fonctionne sans modification
+- Le client HTTP brut d'une application cliente fonctionne sans modification
   de code, endpoint seul changé.
 - Un appel AWS SDK Go v2 et un appel AWS CLI contre le clone réussissent
   pour chaque opération de la phase 1.

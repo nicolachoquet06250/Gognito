@@ -68,7 +68,7 @@ erDiagram
 - **EX-02-8** — Groupes : nom, description, précédence ; appartenance
   reflétée dans le claim `cognito:groups` des jetons émis après
   l'ajout (SPEC-04). Cas de référence : `super-admin`, `support`,
-  `finance` d'ArduinoBlock Studio.
+  `finance` du seed d'exemple.
 - **EX-02-9** — Opérations phase 2 : `CreateUserPool`,
   `DescribeUserPool`, `UpdateUserPool`, `DeleteUserPool`,
   `ListUserPools`, `CreateUserPoolClient`, `DescribeUserPoolClient`,

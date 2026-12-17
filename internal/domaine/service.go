@@ -714,7 +714,7 @@ func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, p
 		if err != nil || u == nil || !u.Enabled {
 			return nil, ErrNotAuthorized("Invalid Refresh Token")
 		}
-		// SecretHash du refresh : calculé sur le sub côté ArduinoBlock.
+		// SecretHash du refresh : calculé sur le sub côté application cliente.
 		if verifierSecret {
 			if err := s.VerifierSecretHashRefresh(client, u, params["SECRET_HASH"]); err != nil {
 				return nil, err

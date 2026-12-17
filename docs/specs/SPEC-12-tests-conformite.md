@@ -16,14 +16,13 @@ non modifié fonctionne contre le clone.
   passe, TOTP, codes, challenges, révocation) et tests d'intégration
   HTTP sur le protocole (formes de réponses et d'erreurs, EX-01-3).
 - **EX-12-2** — Tests de compatibilité SDK : au minimum AWS SDK Go v2 et
-  un client HTTP brut reproduisant les appels d'ArduinoBlock Studio
+  un client HTTP brut reproduisant les appels d'un client Cognito typique
   (mêmes en-têtes, même parsing d'erreurs `__type`, vérification JWKS
   avec une bibliothèque JWT standard).
-- **EX-12-3** — Test d'acceptation phase 1 (EX-00-4) : ArduinoBlock
-  Studio SaaS en local, endpoint pointé sur le clone, mode dev factice
-  désactivé — inscription, confirmation par code local, connexion,
-  enrôlement TOTP, challenge à la connexion suivante, accès dashboard,
-  accès admin du compte `super-admin`, refresh, déconnexion globale.
+- **EX-12-3** — Parcours de conformité phase 1 (EX-00-4), contre le
+  binaire réel : inscription, confirmation par code local, connexion,
+  enrôlement TOTP, challenge à la connexion suivante, jetons vérifiés
+  via JWKS, refresh, déconnexion globale.
 - **EX-12-4** — Chaque erreur de la liste EX-01-3 a un test dédié ;
   chaque écart délibéré par rapport à AWS (SPEC-10) a un test qui le
   documente comme voulu.

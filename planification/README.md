@@ -7,12 +7,12 @@
 
 ## Synthèse
 
-**7 phases (0 à 6) · 27 lots · 87 fonctionnalités · 324 tâches**
+**7 phases (0 à 6) · 27 lots · 86 fonctionnalités · 320 tâches** (1 fonctionnalité d'acceptation applicative retirée le 2026-12-17 : projet autonome, sans lien avec une application particulière)
 
 | Phase | Lots | Fonctionnalités | Tâches | Objectif |
 |---|---|---|---|---|
 | [0 — Cadrage et fondations](phase-0-cadrage-et-fondations/README.md) | 2 | 7 | 28 | Valider les décisions ouvertes et poser le dépôt, la maquette IHM et la toolchain avant tout code produit. |
-| [1 — MVP drop-in](phase-1-mvp-drop-in/README.md) | 7 | 28 | 123 | Les 14 opérations ArduinoBlock + JWKS + seed YAML + Docker + socle IHM : ArduinoBlock Studio SaaS tourne en local contre le clone, sans mode dev factice. |
+| [1 — MVP drop-in](phase-1-mvp-drop-in/README.md) | 7 | 27 | 119 | Les 14 opérations du MVP + JWKS + seed YAML + Docker + socle IHM : reproduire le cœur de Cognito User Pools en local. |
 | [2 — Administration complète](phase-2-administration-complete/README.md) | 6 | 19 | 67 | Admin* complet, SRP, NEW_PASSWORD_REQUIRED et IHM complète : provisionner et administrer tout localement, par script comme par IHM. |
 | [3 — Fidélité étendue](phase-3-fidelite-etendue/README.md) | 4 | 14 | 48 | Attributs, appareils, import, tags et robustesse : plus de trou sur le User Pools cœur. |
 | [4 — Extensions](phase-4-extensions/README.md) | 5 | 15 | 45 | À décider après la phase 2 : Hosted UI/OIDC, fédération simulée, triggers webhooks, Identity Pools, passwordless et WebAuthn. |
@@ -23,9 +23,10 @@ Priorités des fonctionnalités : Critique 29 · Haute 21 · Moyenne 23 · Basse
 Priorités des tâches : Critique 126 · Haute 82 · Moyenne 74 · Basse 29.
 
 Le **MVP** est la phase 1 (après le cadrage de la phase 0) : les
-14 opérations utilisées par ArduinoBlock Studio, JWKS, seed YAML,
-Docker et socle IHM — critère de sortie : ArduinoBlock Studio SaaS
-fonctionne en local contre le clone, sans mode dev factice.
+14 opérations du MVP, JWKS, seed YAML,
+Docker et socle IHM — critère de sortie : le parcours Cognito cœur
+(inscription, confirmation, connexion, TOTP, JWKS) passe en local,
+prouvé par les tests de conformité.
 La phase 5 (consolidation, 2026-12-17) regroupe les tâches restantes
 sans en créer de nouvelles.
 

@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 318/324 tâches terminées · 0 en cours · 84/87 fonctionnalités terminées**
+**Global : 318/320 tâches terminées · 0 en cours · 84/86 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -24,12 +24,11 @@ kanban
 
 ## Phase 1 — MVP drop-in
 
-119/123 tâches terminées · 0 en cours · 27/28 fonctionnalités terminées
+119/119 tâches terminées · 0 en cours · 27/27 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
-    P1-L7-F03[P1-L7-F03 · Critique · Acceptation ArduinoBlock Studio sans mode dev · 4 tâches]
   doing[En cours]
   done[Terminé]
     P1-L1-F01[P1-L1-F01 · Critique · Configuration, logs structurés, healthz · 4 tâches]
@@ -212,7 +211,7 @@ _Aucune._
 - [P1-L2-F01-T1](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) (Critique) — Parsing et validation stricte du YAML : pools, clients, groupes, utilisateurs, TOTP pré-enrôlé
 - [P1-L2-F01-T2](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) (Critique) — Application idempotente : créer le manquant, préserver l'existant, reset:true explicite
 - [P1-L2-F01-T3](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) (Critique) — IDs de pool/client imposables pour un .env client stable
-- [P1-L2-F01-T4](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) (Critique) — Seed d'exemple ArduinoBlock : super-admin/support/finance, nicolas@exemple.fr avec TOTP
+- [P1-L2-F01-T4](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) (Critique) — Seed d'exemple générique : super-admin/support/finance, nicolas@exemple.fr avec TOTP
 - [P1-L2-F01-T5](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) (Critique) — Tests : double démarrage sans doublon, seed invalide refusé avec message clair
 - [P1-L2-F01-T6](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F01-seed-yaml.md) (Critique) — Valider le seed contre le schéma d'attributs et la politique du pool avant application
 - [P1-L2-F02-T1](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F02-codes-confirmation-reset.md) (Critique) — Génération 6 chiffres, stockage haché, expiration configurable par type de code
@@ -261,7 +260,7 @@ _Aucune._
 - [P1-L5-F03-T1](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) (Critique) — Connexion TOTP actif → challenge SOFTWARE_TOKEN_MFA + Session
 - [P1-L5-F03-T2](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) (Critique) — RespondToAuthChallenge SOFTWARE_TOKEN_MFA_CODE : jetons si code valide, erreur fidèle sinon
 - [P1-L5-F03-T3](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) (Critique) — Pool MFA ON sans facteur enrôlé → challenge MFA_SETUP avec AssociateSoftwareToken par Session
-- [P1-L5-F03-T4](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) (Critique) — Tests : bon code, mauvais code, session expirée, parcours super-admin ArduinoBlock
+- [P1-L5-F03-T4](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) (Critique) — Tests : bon code, mauvais code, session expirée, parcours super-admin
 - [P1-L6-F01-T1](phase-1-mvp-drop-in/lot-6-ihm-socle/F01-api-interne-ihm.md) (Critique) — Endpoints /_ui/api/* : vue d'ensemble, pools, clients, groupes, utilisateurs, codes, testeur
 - [P1-L6-F01-T2](phase-1-mvp-drop-in/lot-6-ihm-socle/F01-api-interne-ihm.md) (Critique) — Aucun secret réaffiché après création ; jetons seulement via le testeur à la demande
 - [P1-L6-F01-T3](phase-1-mvp-drop-in/lot-6-ihm-socle/F01-api-interne-ihm.md) (Critique) — COGNITO_LOCAL_UI=off désactive IHM et API interne ; jeton d'accès optionnel par environnement
@@ -273,7 +272,7 @@ _Aucune._
 - [P1-L7-F01-T5](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) (Critique) — Taille d'image mesurée et gardée sous un budget fixé en CI
 - [P1-L7-F02-T1](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Tests d'intégration HTTP des 14 opérations P1, formes de réponses et d'erreurs
 - [P1-L7-F02-T2](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Test SDK AWS Go v2 contre le clone (endpoint seul changé)
-- [P1-L7-F02-T3](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Test client HTTP brut reproduisant les appels ArduinoBlock, vérification JWKS incluse
+- [P1-L7-F02-T3](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Test client HTTP brut reproduisant les appels d'un client Cognito typique, vérification JWKS incluse
 - [P1-L7-F02-T4](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Matrice SPEC-11 : chaque opération P1 couverte par au moins un test
 - [P1-L2-F03-T1](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F03-livraison-locale-codes.md) (Haute) — Codes toujours dans les logs structurés (utilisateur, type, expiration)
 - [P1-L2-F03-T2](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F03-livraison-locale-codes.md) (Haute) — Envoi SMTP optionnel vers Mailpit avec email de confirmation/reset lisible

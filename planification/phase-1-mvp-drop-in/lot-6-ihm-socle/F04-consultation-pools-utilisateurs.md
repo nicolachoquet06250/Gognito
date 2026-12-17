@@ -19,4 +19,4 @@ Voir tout ce que le seed a créé, en langage humain.
 
 ## Critère de fin
 
-Le pool seedé ArduinoBlock est entièrement lisible dans l'IHM.
+Le pool seedé d'exemple est entièrement lisible dans l'IHM.

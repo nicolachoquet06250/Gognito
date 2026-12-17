@@ -8,9 +8,8 @@ workflow, tag `v1.0.0`, release GitHub, image GHCR) reste la décision
 et le geste de Nicolas.
 
 **3 lots · 4 fonctionnalités · 13 tâches** (nouvelles : totaux portés
-à 87 fonctionnalités et 324 tâches). Les 9 tâches restantes des
-phases 0-5 (Docker/CI, acceptation ArduinoBlock, libellés) restent
-ouvertes, inchangées.
+à 87 fonctionnalités et 324 tâches à l'époque ; l'acceptation
+applicative a été retirée le 2026-12-17, totaux actuels 86/320).
 
 - [Packaging](lot-1-packaging/README.md)
 - [Publication](lot-2-publication/README.md)

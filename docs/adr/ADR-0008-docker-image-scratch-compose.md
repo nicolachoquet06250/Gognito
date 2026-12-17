@@ -23,7 +23,7 @@ Mailpit, démarré en une commande.
 ```mermaid
 flowchart TB
     subgraph Compose["docker compose du projet client"]
-        App["Application cliente<br/>(ex. Nuxt ArduinoBlock)"]
+        App["Application cliente<br/>(SDK AWS, Amplify, HTTP maison)"]
         Clone["Clone Cognito<br/>:9229 — image scratch"]
         Mail["Mailpit<br/>:8025 / :1025"]
         Seed["cognito-seed.yaml<br/>(lecture seule)"]

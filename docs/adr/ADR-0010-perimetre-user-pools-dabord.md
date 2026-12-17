@@ -10,8 +10,8 @@ authentification, JWT), **Identity Pools** (credentials AWS temporaires
 pour des identités fédérées), **Hosted UI / managed login** (pages
 hébergées OAuth2/OIDC), fédération d'identité, Lambda triggers.
 « Mêmes fonctionnalités » est l'objectif, mais tout livrer d'un coup
-retarderait le premier usage réel (ArduinoBlock Studio n'utilise que
-User Pools).
+retarderait le premier usage réel : le cœur de Cognito, ce sont les
+User Pools.
 
 ## Décision
 
