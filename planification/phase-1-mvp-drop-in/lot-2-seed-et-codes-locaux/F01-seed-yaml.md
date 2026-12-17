@@ -15,7 +15,7 @@ Démarrer déjà provisionné depuis un fichier versionné avec le projet client
 - [x] P1-L2-F01-T1 (Critique) — Parsing et validation stricte du YAML : pools, clients, groupes, utilisateurs, TOTP pré-enrôlé
 - [x] P1-L2-F01-T2 (Critique) — Application idempotente : créer le manquant, préserver l'existant, reset:true explicite
 - [x] P1-L2-F01-T3 (Critique) — IDs de pool/client imposables pour un .env client stable
-- [x] P1-L2-F01-T4 (Critique) — Seed d'exemple ArduinoBlock : super-admin/support/finance, nicolas@exemple.fr avec TOTP
+- [x] P1-L2-F01-T4 (Critique) — Seed d'exemple générique : super-admin/support/finance, nicolas@exemple.fr avec TOTP
 - [x] P1-L2-F01-T5 (Critique) — Tests : double démarrage sans doublon, seed invalide refusé avec message clair
 - [x] P1-L2-F01-T6 (Critique) — Valider le seed contre le schéma d'attributs et la politique du pool avant application
 

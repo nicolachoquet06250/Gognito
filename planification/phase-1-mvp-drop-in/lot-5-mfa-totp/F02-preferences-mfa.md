@@ -19,4 +19,4 @@ Activer/désactiver le TOTP et le facteur préféré, état lisible par le clien
 
 ## Critère de fin
 
-ArduinoBlock voit et pilote l'état TOTP comme en production.
+L'état TOTP se voit et se pilote comme en production.

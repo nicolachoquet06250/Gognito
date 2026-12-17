@@ -1,10 +1,9 @@
-# Lot — Acceptation ArduinoBlock
+# Lot — Acceptation applicative (retirée)
 
-Phase 5 (consolidation) : tâches d'origine regroupées ici.
-
-- P1-L7-F03-T1..T4 — branchement local du SaaS ArduinoBlock Studio
-
-Côté Gognito seulement : profil/seed prêt et
-[guide d'acceptation](../../../docs/guide-acceptation-arduinoblock.md).
-Le branchement côté application se fait dans l'autre fil ; les tâches
-d'acceptation ne sont cochées qu'une fois le parcours prouvé dans l'app.
+Retiré le 2026-12-17 à la demande de Nicolas : Gognito est un projet
+utilitaire autonome qui reproduit les fonctionnalités d'Amazon
+Cognito, sans lien avec une application cliente particulière. Les
+tâches P1-L7-F03-T1..T4 ne comptent plus au kanban ; le branchement
+d'une application se fait avec le
+[guide d'intégration locale](../../../docs/guide-integration-locale.md),
+hors feuille de route de Gognito.
