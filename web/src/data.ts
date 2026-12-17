@@ -1,10 +1,10 @@
 // Types de l'API interne /_ui/api/* (données réelles du binaire Go).
 export interface PasswordPolicy {
-  MinimumLength: number
-  RequireUppercase: boolean
-  RequireLowercase: boolean
-  RequireNumbers: boolean
-  RequireSymbols: boolean
+  minimumLength: number
+  requireUppercase: boolean
+  requireLowercase: boolean
+  requireNumbers: boolean
+  requireSymbols: boolean
 }
 export interface Pool {
   id: string; name: string; region: string; users: number; groups: number

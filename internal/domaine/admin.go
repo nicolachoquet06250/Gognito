@@ -636,6 +636,14 @@ func (s *Service) AdminDisableUser(poolID, username string) error {
 	if err := s.Stockage.PutUtilisateur(u); err != nil {
 		return err
 	}
+	// Invalider aussi les challenges en attente (revue PR #3).
+	if sessions, err := s.Stockage.ListSessions(); err == nil {
+		for _, sess := range sessions {
+			if sess.Sub == u.Sub {
+				_ = s.Stockage.DeleteSession(sess.Hash)
+			}
+		}
+	}
 	return s.RevoquerTousRefresh(u.Sub)
 }
 

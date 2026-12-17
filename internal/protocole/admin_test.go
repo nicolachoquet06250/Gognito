@@ -704,3 +704,76 @@ func TestUIAdminCRUD(t *testing.T) {
 		t.Fatalf("UI supprimer pool %d %v", statut, corps)
 	}
 }
+
+// Régressions revue PR #3.
+
+func TestFluxAdminPermissionDistincte(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	poolID, _, _ := creerPoolClient(t, env, "app-flux", false)
+	// Client admin uniquement.
+	statut, corps := env.appel(t, "CreateUserPoolClient", map[string]any{
+		"UserPoolId": poolID, "ClientName": "admin-seul",
+		"ExplicitAuthFlows": []string{"ALLOW_ADMIN_USER_PASSWORD_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"},
+	})
+	if statut != 200 {
+		t.Fatalf("CreateUserPoolClient %d %v", statut, corps)
+	}
+	clientAdmin := corps["UserPoolClient"].(map[string]any)["ClientId"].(string)
+	env.appel(t, "AdminCreateUser", map[string]any{
+		"UserPoolId": poolID, "Username": "flux@exemple.fr", "MessageAction": "SUPPRESS",
+		"TemporaryPassword": "Tempo!2026",
+	})
+	// AdminInitiateAuth doit passer avec la seule permission admin.
+	statut, corps = env.appel(t, "AdminInitiateAuth", map[string]any{
+		"UserPoolId": poolID, "ClientId": clientAdmin, "AuthFlow": "ADMIN_USER_PASSWORD_AUTH",
+		"AuthParameters": map[string]string{"USERNAME": "flux@exemple.fr", "PASSWORD": "Tempo!2026"},
+	})
+	if statut != 200 || corps["ChallengeName"] != "NEW_PASSWORD_REQUIRED" {
+		t.Fatalf("flux admin attendu : %d %v", statut, corps)
+	}
+	// Le flux public doit être refusé sur ce client.
+	statut, corps = env.appel(t, "InitiateAuth", map[string]any{
+		"ClientId": clientAdmin, "AuthFlow": "USER_PASSWORD_AUTH",
+		"AuthParameters": map[string]string{"USERNAME": "flux@exemple.fr", "PASSWORD": "Tempo!2026"},
+	})
+	verifierType(t, statut, corps, "InvalidParameterException")
+	// Et inversement : client public uniquement, flux admin refusé.
+	statut, corps = env.appel(t, "CreateUserPoolClient", map[string]any{
+		"UserPoolId": poolID, "ClientName": "public-seul",
+		"ExplicitAuthFlows": []string{"ALLOW_USER_PASSWORD_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"},
+	})
+	clientPublic := corps["UserPoolClient"].(map[string]any)["ClientId"].(string)
+	statut, corps = env.appel(t, "AdminInitiateAuth", map[string]any{
+		"UserPoolId": poolID, "ClientId": clientPublic, "AuthFlow": "ADMIN_USER_PASSWORD_AUTH",
+		"AuthParameters": map[string]string{"USERNAME": "flux@exemple.fr", "PASSWORD": "Tempo!2026"},
+	})
+	verifierType(t, statut, corps, "InvalidParameterException")
+}
+
+func TestDesactivationInvalideChallengeEnAttente(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	poolID, clientID, _ := creerPoolClient(t, env, "app-desact", false)
+	env.appel(t, "AdminCreateUser", map[string]any{
+		"UserPoolId": poolID, "Username": "bloque@exemple.fr", "MessageAction": "SUPPRESS",
+		"TemporaryPassword": "Tempo!2026",
+	})
+	statut, corps := env.appel(t, "AdminInitiateAuth", map[string]any{
+		"UserPoolId": poolID, "ClientId": clientID, "AuthFlow": "ADMIN_USER_PASSWORD_AUTH",
+		"AuthParameters": map[string]string{"USERNAME": "bloque@exemple.fr", "PASSWORD": "Tempo!2026"},
+	})
+	if statut != 200 || corps["ChallengeName"] != "NEW_PASSWORD_REQUIRED" {
+		t.Fatalf("challenge attendu : %d %v", statut, corps)
+	}
+	session := corps["Session"].(string)
+	// Désactivation pendant le challenge : la session ne doit plus aboutir.
+	env.appel(t, "AdminDisableUser", map[string]any{"UserPoolId": poolID, "Username": "bloque@exemple.fr"})
+	statut, corps = env.appel(t, "AdminRespondToAuthChallenge", map[string]any{
+		"UserPoolId": poolID, "ClientId": clientID, "ChallengeName": "NEW_PASSWORD_REQUIRED",
+		"Session": session,
+		"ChallengeResponses": map[string]string{
+			"USERNAME": "bloque@exemple.fr", "NEW_PASSWORD": "Nouveau!2026"},
+	})
+	if statut == 200 || corps["AuthenticationResult"] != nil {
+		t.Fatalf("jetons émis pour un compte désactivé : %d %v", statut, corps)
+	}
+}

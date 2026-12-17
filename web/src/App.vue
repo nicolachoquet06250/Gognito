@@ -535,11 +535,11 @@ function openCreatePool() {
 function openEditPool(pool: Pool) {
   poolForm.value = {
     id: pool.id, name: pool.name, mfa: pool.mfa,
-    minimumLength: pool.policy?.MinimumLength ?? 8,
-    requireUppercase: pool.policy?.RequireUppercase ?? true,
-    requireLowercase: pool.policy?.RequireLowercase ?? true,
-    requireNumbers: pool.policy?.RequireNumbers ?? true,
-    requireSymbols: pool.policy?.RequireSymbols ?? false,
+    minimumLength: pool.policy?.minimumLength ?? 8,
+    requireUppercase: pool.policy?.requireUppercase ?? true,
+    requireLowercase: pool.policy?.requireLowercase ?? true,
+    requireNumbers: pool.policy?.requireNumbers ?? true,
+    requireSymbols: pool.policy?.requireSymbols ?? false,
     error: '', busy: false,
   }
 }

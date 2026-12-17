@@ -468,7 +468,7 @@ func (s *Service) InitiateAuth(clientID, flux string, params map[string]string) 
 	if err != nil {
 		return nil, err
 	}
-	return s.initiateAuthInterne(client, pool, flux, params, true)
+	return s.initiateAuthInterne(client, pool, flux, params, true, "ALLOW_USER_PASSWORD_AUTH")
 }
 
 // AdminInitiateAuth : mêmes flux, sans SecretHash (SigV4 non vérifié, ADR-0009).
@@ -480,17 +480,21 @@ func (s *Service) AdminInitiateAuth(poolID, clientID, flux string, params map[st
 	if poolID != "" && pool.ID != poolID {
 		return nil, Err("ResourceNotFoundException", "User pool client "+clientID+" does not exist.")
 	}
+	permission := "ALLOW_USER_PASSWORD_AUTH"
 	if flux == "ADMIN_USER_PASSWORD_AUTH" {
+		// Le flux admin exige sa propre permission client, distincte du
+		// flux public (revue PR #3).
 		flux = "USER_PASSWORD_AUTH"
+		permission = "ALLOW_ADMIN_USER_PASSWORD_AUTH"
 	}
-	return s.initiateAuthInterne(client, pool, flux, params, false)
+	return s.initiateAuthInterne(client, pool, flux, params, false, permission)
 }
 
-func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, params map[string]string, verifierSecret bool) (*ResultatAuth, error) {
+func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, params map[string]string, verifierSecret bool, permissionMotDePasse string) (*ResultatAuth, error) {
 	s.appliquerDefauts()
 	switch flux {
 	case "USER_PASSWORD_AUTH":
-		if !fluxAutorise(client, "ALLOW_USER_PASSWORD_AUTH") {
+		if !fluxAutorise(client, permissionMotDePasse) {
 			return nil, ErrInvalidParam("USER_PASSWORD_AUTH flow not enabled for this client")
 		}
 		username := NormaliserUsername(params["USERNAME"])
@@ -682,6 +686,12 @@ func (s *Service) sessionValide(client *Client, session, challenge string) (*Ses
 	if err != nil || u == nil {
 		return nil, nil, ErrUserNotFound()
 	}
+	if !u.Enabled {
+		// Un challenge émis avant désactivation ne doit plus aboutir
+		// à des jetons (revue PR #3).
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		return nil, nil, ErrNotAuthorized("User is disabled.")
+	}
 	return sess, u, nil
 }
 
@@ -810,6 +820,9 @@ func (s *Service) utilisateurParAccessOuSession(accessToken, session string) (*U
 		u, err := s.Stockage.GetUtilisateurParSub(sess.Sub)
 		if err != nil || u == nil {
 			return nil, nil, ErrUserNotFound()
+		}
+		if !u.Enabled {
+			return nil, nil, ErrNotAuthorized("User is disabled.")
 		}
 		return u, sess, nil
 	}
