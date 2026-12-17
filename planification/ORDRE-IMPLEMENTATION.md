@@ -73,18 +73,18 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 66 | [P3-L4-F04 — IHM : écrans de la fidélité étendue](phase-3-fidelite-etendue/lot-4-robustesse/F04-ihm-phase-3.md) | Moyenne | P3 / L4 | 3/3 | Terminé |
 | 67 | [P3-L3-F02 — Tags de ressources](phase-3-fidelite-etendue/lot-3-admin-etendu/F02-tags.md) | Basse | P3 / L3 | 3/3 | Terminé |
 | 68 | [P3-L3-F04 — AdminDeleteUserAttributes et appareils admin](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) | Basse | P3 / L3 | 3/3 | Terminé |
-| 69 | [P4-L1-F01 — Pages de connexion hébergées](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) | Moyenne | P4 / L1 | 0/3 | À faire |
-| 70 | [P4-L1-F02 — OAuth2 authorization code, PKCE, userinfo, logout](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) | Moyenne | P4 / L1 | 0/4 | À faire |
-| 71 | [P4-L2-F01 — Fournisseur d'identité OIDC simulé](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) | Moyenne | P4 / L2 | 0/3 | À faire |
-| 72 | [P4-L3-F01 — Webhooks pre-signup, post-confirmation, pre/post-auth](phase-4-extensions/lot-3-triggers-webhooks/F01-webhooks-cycle-vie.md) | Moyenne | P4 / L3 | 0/3 | À faire |
-| 73 | [P4-L4-F01 — GetId et GetOpenIdToken](phase-4-extensions/lot-4-identity-pools-simules/F01-getid-openid.md) | Moyenne | P4 / L4 | 0/3 | À faire |
-| 74 | [P4-L5-F01 — Connexion par code email/SMS (USER_AUTH)](phase-4-extensions/lot-5-passwordless-webauthn/F01-otp-email-sms.md) | Moyenne | P4 / L5 | 0/3 | À faire |
-| 75 | [P4-L5-F02 — WebAuthn et passkeys](phase-4-extensions/lot-5-passwordless-webauthn/F02-webauthn-passkeys.md) | Moyenne | P4 / L5 | 0/3 | À faire |
-| 76 | [P4-L1-F03 — Clients OAuth, scopes et consentement](phase-4-extensions/lot-1-hosted-ui-oidc/F03-clients-oauth-scopes.md) | Basse | P4 / L1 | 0/3 | À faire |
-| 77 | [P4-L2-F02 — Liaison de comptes fédérés](phase-4-extensions/lot-2-federation-simulee/F02-liaison-comptes.md) | Basse | P4 / L2 | 0/3 | À faire |
-| 78 | [P4-L2-F03 — SAML simulé](phase-4-extensions/lot-2-federation-simulee/F03-saml-simule.md) | Basse | P4 / L2 | 0/3 | À faire |
-| 79 | [P4-L3-F02 — Challenge personnalisé via webhook](phase-4-extensions/lot-3-triggers-webhooks/F02-custom-challenge.md) | Basse | P4 / L3 | 0/3 | À faire |
-| 80 | [P4-L3-F03 — Custom message et migration d'utilisateur](phase-4-extensions/lot-3-triggers-webhooks/F03-custom-message-migration.md) | Basse | P4 / L3 | 0/3 | À faire |
-| 81 | [P4-L4-F02 — GetCredentialsForIdentity simulé](phase-4-extensions/lot-4-identity-pools-simules/F02-credentials-temporaires.md) | Basse | P4 / L4 | 0/3 | À faire |
-| 82 | [P4-L4-F03 — Rôles simulés par groupe et claim](phase-4-extensions/lot-4-identity-pools-simules/F03-roles-simules.md) | Basse | P4 / L4 | 0/2 | À faire |
-| 83 | [P4-L5-F03 — Choix et préférences de facteurs modernes](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) | Basse | P4 / L5 | 0/3 | À faire |
+| 69 | [P4-L1-F01 — Pages de connexion hébergées](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) | Moyenne | P4 / L1 | 2/3 | En cours |
+| 70 | [P4-L1-F02 — OAuth2 authorization code, PKCE, userinfo, logout](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) | Moyenne | P4 / L1 | 3/4 | En cours |
+| 71 | [P4-L2-F01 — Fournisseur d'identité OIDC simulé](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) | Moyenne | P4 / L2 | 3/3 | Terminé |
+| 72 | [P4-L3-F01 — Webhooks pre-signup, post-confirmation, pre/post-auth](phase-4-extensions/lot-3-triggers-webhooks/F01-webhooks-cycle-vie.md) | Moyenne | P4 / L3 | 3/3 | Terminé |
+| 73 | [P4-L4-F01 — GetId et GetOpenIdToken](phase-4-extensions/lot-4-identity-pools-simules/F01-getid-openid.md) | Moyenne | P4 / L4 | 3/3 | Terminé |
+| 74 | [P4-L5-F01 — Connexion par code email/SMS (USER_AUTH)](phase-4-extensions/lot-5-passwordless-webauthn/F01-otp-email-sms.md) | Moyenne | P4 / L5 | 3/3 | Terminé |
+| 75 | [P4-L5-F02 — WebAuthn et passkeys](phase-4-extensions/lot-5-passwordless-webauthn/F02-webauthn-passkeys.md) | Moyenne | P4 / L5 | 3/3 | Terminé |
+| 76 | [P4-L1-F03 — Clients OAuth, scopes et consentement](phase-4-extensions/lot-1-hosted-ui-oidc/F03-clients-oauth-scopes.md) | Basse | P4 / L1 | 3/3 | Terminé |
+| 77 | [P4-L2-F02 — Liaison de comptes fédérés](phase-4-extensions/lot-2-federation-simulee/F02-liaison-comptes.md) | Basse | P4 / L2 | 3/3 | Terminé |
+| 78 | [P4-L2-F03 — SAML simulé](phase-4-extensions/lot-2-federation-simulee/F03-saml-simule.md) | Basse | P4 / L2 | 3/3 | Terminé |
+| 79 | [P4-L3-F02 — Challenge personnalisé via webhook](phase-4-extensions/lot-3-triggers-webhooks/F02-custom-challenge.md) | Basse | P4 / L3 | 3/3 | Terminé |
+| 80 | [P4-L3-F03 — Custom message et migration d'utilisateur](phase-4-extensions/lot-3-triggers-webhooks/F03-custom-message-migration.md) | Basse | P4 / L3 | 3/3 | Terminé |
+| 81 | [P4-L4-F02 — GetCredentialsForIdentity simulé](phase-4-extensions/lot-4-identity-pools-simules/F02-credentials-temporaires.md) | Basse | P4 / L4 | 3/3 | Terminé |
+| 82 | [P4-L4-F03 — Rôles simulés par groupe et claim](phase-4-extensions/lot-4-identity-pools-simules/F03-roles-simules.md) | Basse | P4 / L4 | 2/2 | Terminé |
+| 83 | [P4-L5-F03 — Choix et préférences de facteurs modernes](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) | Basse | P4 / L5 | 3/3 | Terminé |

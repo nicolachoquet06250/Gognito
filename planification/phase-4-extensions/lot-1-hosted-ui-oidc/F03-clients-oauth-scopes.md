@@ -12,9 +12,9 @@ URLs de callback, scopes autorisés et écran de consentement simulé.
 
 ## Tâches
 
-- [ ] P4-L1-F03-T1 (Basse) — Callback/logout URLs validées strictement, erreurs OAuth fidèles
-- [ ] P4-L1-F03-T2 (Basse) — Scopes personnalisés des resource servers dans les jetons
-- [ ] P4-L1-F03-T3 (Basse) — Écran de consentement local désactivable pour les tests
+- [x] P4-L1-F03-T1 (Basse) — Callback/logout URLs validées strictement, erreurs OAuth fidèles
+- [x] P4-L1-F03-T2 (Basse) — Scopes personnalisés des resource servers dans les jetons
+- [x] P4-L1-F03-T3 (Basse) — Écran de consentement local désactivable pour les tests
 
 ## Critère de fin
 

@@ -10,6 +10,19 @@ exposer, ne pas utiliser en production (voir
 
 ## État du projet
 
+**Phase 4 — Extensions** (0.5.0) : Hosted UI locale (`/login`,
+`/signup`, `/forgotPassword`) et OAuth2/OIDC par pool (discovery,
+authorization code + PKCE, implicit, `client_credentials` avec scopes
+resource server, userInfo, logout, consentement simulé), fédération
+simulée (IdP OIDC intégré avec utilisateurs de test, liaison de
+comptes, SAML simulé non signé), triggers `LambdaConfig` simulés par
+webhooks locaux (pre/post, custom message, user migration, challenge
+personnalisé `CUSTOM_CHALLENGE`), identity pools simulés (`GetId`,
+`GetOpenIdToken`, credentials temporaires factices, rôles par
+groupe/claim), passwordless `USER_AUTH` (`EMAIL_OTP`/`SMS_OTP`) et
+**WebAuthn réel** (attestation/assertion vérifiées, stdlib). Écran IHM
+« Extensions ». Guide : [docs/guide-extensions.md](docs/guide-extensions.md).
+
 **Phase 3 — Fidélité étendue** (0.4.0) : attributs et alias
 (`UpdateUserAttributes`, vérification email/téléphone par code local,
 `custom:*` avec schéma, alias email/téléphone, prévention

@@ -103,6 +103,21 @@ func optionsPool(req map[string]any) domaine.OptionsPool {
 	if req["SmsConfiguration"] != nil {
 		o.SmsMFAEnabled = true
 	}
+	// LambdaConfig simulée par webhooks locaux (phase 4) : les valeurs
+	// sont des URL http://localhost/... au lieu d'ARN Lambda.
+	if lambda, ok := req["LambdaConfig"].(map[string]any); ok {
+		o.LambdaWebhooks = map[string]string{}
+		for cle, v := range lambda {
+			if url, ok := v.(string); ok && url != "" {
+				o.LambdaWebhooks[cle] = url
+			}
+		}
+	}
+	if v := nombre(req, "WebhookTimeoutMs"); v > 0 {
+		o.WebhookTimeoutMs = v
+	}
+	o.HostedUILogoURL = chaine(req, "HostedUILogoURL")
+	o.HostedUICouleur = chaine(req, "HostedUICouleur")
 	if policies, ok := req["Policies"].(map[string]any); ok {
 		if pp, ok := policies["PasswordPolicy"].(map[string]any); ok {
 			o.TemporaryPasswordValidityDays = nombre(pp, "TemporaryPasswordValidityDays")
@@ -138,6 +153,7 @@ func reponsePool(p *domaine.Pool, utilisateurs int) map[string]any {
 		"AliasAttributes":        p.AliasAttributes,
 		"UserPoolTags":           p.Tags,
 		"UsernameConfiguration":  map[string]any{"CaseSensitive": false},
+		"LambdaConfig":           p.LambdaWebhooks,
 	}
 }
 
@@ -174,6 +190,20 @@ func reponseClient(c *domaine.Client, secret string) map[string]any {
 	if len(c.SupportedIdentityProviders) > 0 {
 		reponse["SupportedIdentityProviders"] = c.SupportedIdentityProviders
 	}
+	if len(c.CallbackURLs) > 0 {
+		reponse["CallbackURLs"] = c.CallbackURLs
+	}
+	if len(c.LogoutURLs) > 0 {
+		reponse["LogoutURLs"] = c.LogoutURLs
+	}
+	if len(c.AllowedOAuthFlows) > 0 {
+		reponse["AllowedOAuthFlows"] = c.AllowedOAuthFlows
+		reponse["AllowedOAuthFlowsUserPoolClient"] = true
+	}
+	if c.OAuthConsentement {
+		// Extension locale : consentement simulé activé.
+		reponse["OAuthConsentement"] = true
+	}
 	if secret != "" {
 		reponse["ClientSecret"] = secret
 	}
@@ -190,6 +220,12 @@ func optionsClient(req map[string]any) domaine.OptionsClient {
 		PreventUserExistenceErrors: chaine(req, "PreventUserExistenceErrors"),
 		AllowedOAuthScopes:         listeChaines(req, "AllowedOAuthScopes"),
 		SupportedIdentityProviders: listeChaines(req, "SupportedIdentityProviders"),
+		CallbackURLs:               listeChaines(req, "CallbackURLs"),
+		LogoutURLs:                 listeChaines(req, "LogoutURLs"),
+		AllowedOAuthFlows:          listeChaines(req, "AllowedOAuthFlows"),
+	}
+	if v, ok := req["OAuthConsentement"].(bool); ok {
+		o.OAuthConsentement = &v
 	}
 	if rotation, ok := req["RefreshTokenRotation"].(map[string]any); ok {
 		active := chaine(rotation, "Feature") == "ENABLED"

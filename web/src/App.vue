@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { Pool, AppClient, User, Group, LocalCode, VueEnsemble } from './data'
 
-type View = 'dashboard' | 'pools' | 'users' | 'groups' | 'codes' | 'testeur' | 'avance' | 'seed' | 'reglages' | 'aide'
+type View = 'dashboard' | 'pools' | 'users' | 'groups' | 'codes' | 'testeur' | 'avance' | 'extensions' | 'seed' | 'reglages' | 'aide'
 type Lang = 'fr' | 'en'
 
 const messages: Record<Lang, Record<string, string>> = {
@@ -32,6 +32,16 @@ const messages: Record<Lang, Record<string, string>> = {
     avance_domain: 'Domaine', avance_rs: 'Resource server (identifiant, nom, scopes séparés par des virgules)',
     avance_idp: 'Identity provider (nom, type)', avance_sms_note: 'SMS MFA simulé : les codes SMS apparaissent dans « Codes locaux », aucun envoi réel.',
     avance_saved: 'Enregistré', avance_import_done: 'Import terminé : {n} importé(s)',
+    nav_extensions: 'Extensions', nav_extensions_sub: 'Hosted UI, OIDC, fédération, passkeys',
+    title_extensions: 'Extensions', desc_extensions: 'Pages hébergées, OAuth2/OIDC, fournisseurs simulés, webhooks triggers, identity pools et passkeys — tout en local.',
+    ext_oidc: 'Hosted UI et OIDC', ext_oidc_desc: 'Discovery, authorize, token, userInfo et pages de connexion hébergées du groupe actif.',
+    ext_clients: 'Clients OAuth', ext_idp: 'Fournisseurs d’identité simulés', ext_webhooks: 'Webhooks triggers (LambdaConfig simulée)',
+    ext_webhooks_desc: 'Une ligne trigger=URL par webhook (pre-signup, post-confirmation, pre-authentication, post-authentication, custom-message, user-migration, define-auth-challenge, create-auth-challenge, verify-auth-challenge).',
+    ext_save_webhooks: 'Enregistrer les webhooks', ext_identity: 'Identity pools simulés',
+    ext_identity_desc: 'GetId, GetOpenIdToken et credentials temporaires factices (jamais acceptées par AWS), rôles par groupe/claim.',
+    ext_identity_name: 'Nom du nouvel identity pool', ext_allow_guest: 'Identités invitées autorisées',
+    ext_passkeys: 'Passkeys et identités fédérées', ext_no_passkey: 'Aucune passkey ni identité fédérée pour le moment.',
+    ext_simulated_note: 'Simulations locales : SAML sans signature XML, credentials factices, aucun appel externe.',
     title_dashboard: 'Vue d’ensemble', desc_dashboard: 'Votre Cognito local, en un coup d’œil.',
     title_pools: 'Groupes d’utilisateurs', desc_pools: 'Chaque groupe (user pool) est un annuaire isolé, avec ses applications, ses utilisateurs et ses clés de signature.',
     title_users: 'Utilisateurs', desc_users: 'Les comptes du groupe sélectionné, leur statut et leurs groupes.',
@@ -212,6 +222,16 @@ const messages: Record<Lang, Record<string, string>> = {
     avance_domain: 'Domain', avance_rs: 'Resource server (identifier, name, comma-separated scopes)',
     avance_idp: 'Identity provider (name, type)', avance_sms_note: 'Simulated SMS MFA: SMS codes appear in Local codes, nothing is really sent.',
     avance_saved: 'Saved', avance_import_done: 'Import done: {n} imported',
+    nav_extensions: 'Extensions', nav_extensions_sub: 'Hosted UI, OIDC, federation, passkeys',
+    title_extensions: 'Extensions', desc_extensions: 'Hosted pages, OAuth2/OIDC, simulated providers, trigger webhooks, identity pools and passkeys — all local.',
+    ext_oidc: 'Hosted UI and OIDC', ext_oidc_desc: 'Discovery, authorize, token, userInfo and hosted sign-in pages for the active pool.',
+    ext_clients: 'OAuth clients', ext_idp: 'Simulated identity providers', ext_webhooks: 'Trigger webhooks (simulated LambdaConfig)',
+    ext_webhooks_desc: 'One trigger=URL line per webhook (pre-signup, post-confirmation, pre-authentication, post-authentication, custom-message, user-migration, define-auth-challenge, create-auth-challenge, verify-auth-challenge).',
+    ext_save_webhooks: 'Save webhooks', ext_identity: 'Simulated identity pools',
+    ext_identity_desc: 'GetId, GetOpenIdToken and fake temporary credentials (never accepted by AWS), roles by group/claim.',
+    ext_identity_name: 'New identity pool name', ext_allow_guest: 'Guest identities allowed',
+    ext_passkeys: 'Passkeys and federated identities', ext_no_passkey: 'No passkey or federated identity yet.',
+    ext_simulated_note: 'Local simulations: unsigned SAML, fake credentials, no external calls.',
     title_dashboard: 'Overview', desc_dashboard: 'Your local Cognito, at a glance.',
     title_pools: 'User pools', desc_pools: 'Each user pool is an isolated directory, with its own apps, users and signing keys.',
     title_users: 'Users', desc_users: 'Accounts in the selected pool, their status and groups.',
@@ -491,6 +511,7 @@ const nav = computed<{ id: View; label: string; sub: string; icon: string }[]>((
   { id: 'codes', label: t('nav_codes'), sub: t('nav_codes_sub'), icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
   { id: 'testeur', label: t('nav_testeur'), sub: t('nav_testeur_sub'), icon: 'M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3' },
   { id: 'avance', label: t('nav_avance'), sub: t('nav_avance_sub'), icon: 'M12 2l2.4 7.2H22l-6 4.4 2.3 7.4-6.3-4.6-6.3 4.6L8 13.6 2 9.2h7.6z' },
+  { id: 'extensions', label: t('nav_extensions'), sub: t('nav_extensions_sub'), icon: 'M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3' },
   { id: 'seed', label: t('nav_seed'), sub: t('nav_seed_sub'), icon: 'M12 22V10M12 10C12 6 9 3 5 3c0 4 3 7 7 7zM12 13c0-4 3-7 7-7 0 4-3 7-7 7z' },
   { id: 'reglages', label: t('nav_reglages'), sub: t('nav_reglages_sub'), icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z' },
   { id: 'aide', label: t('nav_aide'), sub: t('nav_aide_sub'), icon: 'M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z' },
@@ -886,6 +907,34 @@ async function oublierAppareil(deviceKey: string) {
 const creerDomaine = () => avanceAction(() => apiJson(`${poolPath()}/domaines`, 'POST', { domain: domaineForm.value }), t('avance_saved'))
 const creerRS = () => avanceAction(() => apiJson(`${poolPath()}/resource-servers`, 'POST', rsForm.value), t('avance_saved'))
 const creerIdP = () => avanceAction(() => apiJson(`${poolPath()}/identity-providers`, 'POST', idpForm.value), t('avance_saved'))
+const extensions = ref<any>(null)
+const extensionsError = ref('')
+const webhooksTexte = ref('')
+const identityPoolForm = ref({ name: '', allowUnauthenticated: true })
+async function chargerExtensions() {
+  if (!selectedPool.value) return
+  try {
+    extensions.value = await api(`${poolPath()}/extensions`)
+    webhooksTexte.value = Object.entries(extensions.value.webhooks ?? {}).map(([k, v]) => `${k}=${v}`).join('\n')
+    extensionsError.value = ''
+  } catch (e: any) { extensionsError.value = erreurMessage(e) }
+}
+watch(view, (v) => { if (v === 'extensions') chargerExtensions() })
+watch(selectedPool, () => { if (view.value === 'extensions') chargerExtensions() })
+async function extensionsAction(run: () => Promise<any>) {
+  try { await run(); await chargerExtensions(); notify(t('avance_saved')) }
+  catch (e: any) { extensionsError.value = erreurMessage(e) }
+}
+const sauverWebhooks = () => extensionsAction(() => {
+  const webhooks: Record<string, string> = {}
+  for (const ligne of webhooksTexte.value.split('\n')) {
+    const i = ligne.indexOf('=')
+    if (i > 0) webhooks[ligne.slice(0, i).trim()] = ligne.slice(i + 1).trim()
+  }
+  return apiJson(`${poolPath()}/webhooks`, 'PUT', { webhooks })
+})
+const creerIdentityPool = () => extensionsAction(() => apiJson('/_ui/api/identity-pools', 'POST', identityPoolForm.value))
+const supprimerIdentityPool = (id: string) => extensionsAction(() => apiJson(`/_ui/api/identity-pools/${encodeURIComponent(id)}`, 'DELETE'))
 
 async function testLogin() {
   testError.value = ''
@@ -1297,6 +1346,70 @@ async function testMfa() {
             </div>
           </div>
         </article>
+      </section>
+
+      <section v-if="view === 'extensions'" class="stack">
+        <p v-if="extensionsError" class="card error">{{ extensionsError }}</p>
+        <p class="card hint">{{ t('ext_simulated_note') }}</p>
+        <div class="grid two">
+          <article class="card">
+            <h2>{{ t('ext_oidc') }}</h2>
+            <p class="muted">{{ t('ext_oidc_desc') }}</p>
+            <ul class="mono">
+              <li>discovery : {{ extensions?.discoveryUrl }}</li>
+              <li>authorize : {{ extensions?.authorizeUrl }}</li>
+              <li>token : {{ extensions?.tokenUrl }}</li>
+              <li>userInfo : {{ extensions?.userInfoUrl }}</li>
+              <li>logout : {{ extensions?.logoutUrl }}</li>
+            </ul>
+            <h3>{{ t('ext_clients') }}</h3>
+            <ul>
+              <li v-for="c in extensions?.clients ?? []" :key="c.id">
+                <b>{{ c.name }}</b> <span class="mono muted">{{ c.id }}</span>
+                <span v-if="c.callbackUrls?.length" class="mono"> · {{ c.callbackUrls.join(', ') }}</span>
+                <a :href="c.loginUrl" target="_blank" rel="noopener">Hosted UI</a>
+              </li>
+            </ul>
+            <h3>{{ t('ext_idp') }}</h3>
+            <ul>
+              <li v-for="idp in extensions?.identityProviders ?? []" :key="idp.name" class="mono">
+                {{ idp.name }} · {{ idp.type }} · {{ idp.issuer || idp.metadataUrl }}
+              </li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>{{ t('ext_webhooks') }}</h2>
+            <p class="muted">{{ t('ext_webhooks_desc') }}</p>
+            <label><textarea v-model="webhooksTexte" rows="6" placeholder="pre-signup=http://localhost:4000/pre-signup"></textarea></label>
+            <button class="primary" @click="sauverWebhooks">{{ t('ext_save_webhooks') }}</button>
+          </article>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h2>{{ t('ext_identity') }}</h2>
+            <p class="muted">{{ t('ext_identity_desc') }}</p>
+            <ul>
+              <li v-for="ip in extensions?.identityPools ?? []" :key="ip.id">
+                <b>{{ ip.name }}</b> <span class="mono muted">{{ ip.id }}</span>
+                <span class="mono"> · {{ ip.authenticatedRole }}</span>
+                <span v-for="r in ip.roleRules ?? []" :key="r.claim + r.value" class="mono"> · {{ r.claim }}={{ r.value }} → {{ r.role }}</span>
+                <button class="link" @click="supprimerIdentityPool(ip.id)">{{ t('avance_forget') }}</button>
+              </li>
+            </ul>
+            <label>{{ t('ext_identity_name') }}<input v-model="identityPoolForm.name" placeholder="mon-app-identity" /></label>
+            <label class="check"><input type="checkbox" v-model="identityPoolForm.allowUnauthenticated" /> {{ t('ext_allow_guest') }}</label>
+            <button class="primary" @click="creerIdentityPool">{{ t('create') }}</button>
+          </article>
+          <article class="card">
+            <h2>{{ t('ext_passkeys') }}</h2>
+            <ul v-if="extensions?.passkeys?.length">
+              <li v-for="(p, i) in extensions.passkeys" :key="i" class="mono">
+                {{ p.username }} · {{ p.credentialId || p.federated }}
+              </li>
+            </ul>
+            <p v-else class="muted">{{ t('ext_no_passkey') }}</p>
+          </article>
+        </div>
       </section>
 
       <!-- Aide -->

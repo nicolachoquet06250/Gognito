@@ -44,6 +44,10 @@ func (s *Serveur) apiInterne() http.Handler {
 	mux.HandleFunc("POST /_ui/api/pools/{pool}/domaines", s.uiCreerDomaine)
 	mux.HandleFunc("POST /_ui/api/pools/{pool}/resource-servers", s.uiCreerResourceServer)
 	mux.HandleFunc("POST /_ui/api/pools/{pool}/identity-providers", s.uiCreerIdP)
+	mux.HandleFunc("GET /_ui/api/pools/{pool}/extensions", s.uiExtensions)
+	mux.HandleFunc("PUT /_ui/api/pools/{pool}/webhooks", s.uiWebhooks)
+	mux.HandleFunc("POST /_ui/api/identity-pools", s.uiCreerIdentityPool)
+	mux.HandleFunc("DELETE /_ui/api/identity-pools/{id}", s.uiSupprimerIdentityPool)
 	mux.HandleFunc("GET /_ui/api/seed/export", s.uiExportSeed)
 	mux.HandleFunc("POST /_ui/api/reset", s.uiReset)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -12,9 +12,9 @@ Un IdP de test intégré pour simuler Google/Apple sans réseau.
 
 ## Tâches
 
-- [ ] P4-L2-F01-T1 (Moyenne) — IdP OIDC local avec utilisateurs de test configurables
-- [ ] P4-L2-F01-T2 (Moyenne) — Connexion fédérée vers un pool : création/liaison automatique selon règles du pool
-- [ ] P4-L2-F01-T3 (Moyenne) — Claims mappés vers les attributs du pool
+- [x] P4-L2-F01-T1 (Moyenne) — IdP OIDC local avec utilisateurs de test configurables
+- [x] P4-L2-F01-T2 (Moyenne) — Connexion fédérée vers un pool : création/liaison automatique selon règles du pool
+- [x] P4-L2-F01-T3 (Moyenne) — Claims mappés vers les attributs du pool
 
 ## Critère de fin
 

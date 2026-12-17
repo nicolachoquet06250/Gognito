@@ -11,8 +11,27 @@ import (
 
 // Seed déclaratif YAML (ADR-0006, SPEC-08).
 type Seed struct {
-	Reset bool       `yaml:"reset"`
-	Pools []SeedPool `yaml:"pools"`
+	Reset         bool               `yaml:"reset"`
+	Pools         []SeedPool         `yaml:"pools"`
+	IdentityPools []SeedIdentityPool `yaml:"identityPools"`
+}
+type SeedIdentityPool struct {
+	Name                 string         `yaml:"name"`
+	AllowUnauthenticated bool           `yaml:"allowUnauthenticated"`
+	AuthenticatedRole    string         `yaml:"authenticatedRole"`
+	UnauthenticatedRole  string         `yaml:"unauthenticatedRole"`
+	RoleRules            []SeedRoleRule `yaml:"roleRules"`
+}
+type SeedRoleRule struct {
+	Claim string `yaml:"claim"`
+	Value string `yaml:"value"`
+	Role  string `yaml:"role"`
+}
+type SeedIdP struct {
+	Name             string            `yaml:"name"`
+	Type             string            `yaml:"type"`
+	Details          map[string]string `yaml:"details"`
+	AttributeMapping map[string]string `yaml:"attributeMapping"`
 }
 type SeedPool struct {
 	ID                 string            `yaml:"id"`
@@ -28,6 +47,10 @@ type SeedPool struct {
 	DeviceTracking     bool              `yaml:"deviceTracking"`
 	DeviceChallenge    bool              `yaml:"deviceChallenge"`
 	SmsMFA             bool              `yaml:"smsMfa"`
+	LambdaWebhooks     map[string]string `yaml:"lambdaWebhooks"`
+	HostedUICouleur    string            `yaml:"hostedUiCouleur"`
+	HostedUILogoURL    string            `yaml:"hostedUiLogoUrl"`
+	IdentityProviders  []SeedIdP         `yaml:"identityProviders"`
 	Clients            []SeedClient      `yaml:"clients"`
 	Groups             []SeedGroup       `yaml:"groups"`
 	Users              []SeedUser        `yaml:"users"`
@@ -47,14 +70,20 @@ type SeedPolicy struct {
 	RequireSymbols   bool `yaml:"requireSymbols"`
 }
 type SeedClient struct {
-	ID                       string   `yaml:"id"`
-	Name                     string   `yaml:"name"`
-	Secret                   string   `yaml:"secret"`
-	GenerateSecret           bool     `yaml:"generateSecret"`
-	ExplicitAuthFlows        []string `yaml:"explicitAuthFlows"`
-	AccessTokenValidityMin   int      `yaml:"accessTokenValidityMinutes"`
-	IDTokenValidityMin       int      `yaml:"idTokenValidityMinutes"`
-	RefreshTokenValidityDays int      `yaml:"refreshTokenValidityDays"`
+	ID                         string   `yaml:"id"`
+	Name                       string   `yaml:"name"`
+	Secret                     string   `yaml:"secret"`
+	GenerateSecret             bool     `yaml:"generateSecret"`
+	ExplicitAuthFlows          []string `yaml:"explicitAuthFlows"`
+	AccessTokenValidityMin     int      `yaml:"accessTokenValidityMinutes"`
+	IDTokenValidityMin         int      `yaml:"idTokenValidityMinutes"`
+	RefreshTokenValidityDays   int      `yaml:"refreshTokenValidityDays"`
+	CallbackURLs               []string `yaml:"callbackUrls"`
+	LogoutURLs                 []string `yaml:"logoutUrls"`
+	AllowedOAuthFlows          []string `yaml:"allowedOAuthFlows"`
+	AllowedOAuthScopes         []string `yaml:"allowedOAuthScopes"`
+	SupportedIdentityProviders []string `yaml:"supportedIdentityProviders"`
+	OAuthConsentement          bool     `yaml:"oauthConsentement"`
 }
 
 // Un groupe seedé peut être une simple chaîne ou un objet.
@@ -171,7 +200,9 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 				PreventEnumeration: sp.PreventEnumeration,
 				AliasAttributes:    sp.AliasAttributes, Tags: sp.Tags,
 				DeviceTracking: sp.DeviceTracking, DeviceChallenge: sp.DeviceChallenge,
-				SmsMFAEnabled: sp.SmsMFA, CreatedAt: s.Horloge.Maintenant()}
+				SmsMFAEnabled: sp.SmsMFA, LambdaWebhooks: sp.LambdaWebhooks,
+				HostedUICouleur: sp.HostedUICouleur, HostedUILogoURL: sp.HostedUILogoURL,
+				CreatedAt: s.Horloge.Maintenant()}
 			for _, ca := range sp.CustomAttributes {
 				mutable := true
 				if ca.Mutable != nil {
@@ -219,7 +250,11 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 			}
 			client = &Client{ID: clientID, PoolID: pool.ID, Name: sc.Name, Flows: flows,
 				AccessTTLMin: sc.AccessTokenValidityMin, IDTTLMin: sc.IDTokenValidityMin,
-				RefreshTTLD: sc.RefreshTokenValidityDays}
+				RefreshTTLD:  sc.RefreshTokenValidityDays,
+				CallbackURLs: sc.CallbackURLs, LogoutURLs: sc.LogoutURLs,
+				AllowedOAuthFlows: sc.AllowedOAuthFlows, AllowedOAuthScopes: sc.AllowedOAuthScopes,
+				SupportedIdentityProviders: sc.SupportedIdentityProviders,
+				OAuthConsentement:          sc.OAuthConsentement}
 			secret := sc.Secret
 			if secret == "" && sc.GenerateSecret {
 				genere, err := s.identifiant(36)
@@ -351,6 +386,41 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 				return nil, err
 			}
 			resultat.Utilisateurs++
+		}
+		for _, sidp := range sp.IdentityProviders {
+			if existant, _ := s.DescribeIdentityProvider(pool.ID, sidp.Name); existant == nil {
+				typ := sidp.Type
+				if typ == "" {
+					typ = "OIDC"
+				}
+				if _, err := s.CreateIdentityProvider(pool.ID, sidp.Name, typ,
+					sidp.Details, sidp.AttributeMapping, nil); err != nil {
+					return nil, err
+				}
+			}
+		}
+	}
+	for _, sip := range seed.IdentityPools {
+		existants, _, _ := s.ListIdentityPools(60, "")
+		trouve := false
+		for _, ip := range existants {
+			if ip.Name == sip.Name {
+				trouve = true
+			}
+		}
+		if trouve {
+			continue
+		}
+		ip, err := s.CreateIdentityPool(sip.Name, sip.AllowUnauthenticated, nil)
+		if err != nil {
+			return nil, err
+		}
+		var regles []RegleRole
+		for _, r := range sip.RoleRules {
+			regles = append(regles, RegleRole{Claim: r.Claim, Value: r.Value, Role: r.Role})
+		}
+		if _, err := s.SetIdentityPoolRoles(ip.ID, sip.AuthenticatedRole, sip.UnauthenticatedRole, regles); err != nil {
+			return nil, err
 		}
 	}
 	return resultat, nil

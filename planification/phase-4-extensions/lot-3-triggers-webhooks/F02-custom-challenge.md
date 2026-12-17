@@ -12,9 +12,9 @@ CUSTOM_AUTH : Define/Create/VerifyAuthChallenge en webhooks.
 
 ## Tâches
 
-- [ ] P4-L3-F02-T1 (Basse) — InitiateAuth CUSTOM_AUTH et enchaînement de challenges piloté par webhook
-- [ ] P4-L3-F02-T2 (Basse) — Sessions de challenge réutilisées, limite de rounds
-- [ ] P4-L3-F02-T3 (Basse) — Exemple de challenge question/réponse fourni et testé
+- [x] P4-L3-F02-T1 (Basse) — InitiateAuth CUSTOM_AUTH et enchaînement de challenges piloté par webhook
+- [x] P4-L3-F02-T2 (Basse) — Sessions de challenge réutilisées, limite de rounds
+- [x] P4-L3-F02-T3 (Basse) — Exemple de challenge question/réponse fourni et testé
 
 ## Critère de fin
 

@@ -67,6 +67,18 @@ func (s *Serveur) Handler() http.Handler {
 	// Dépôt CSV sur l'URL pré-signée simulée des jobs d'import (local).
 	mux.HandleFunc("PUT /_local/import-upload/", s.depotImport)
 	mux.HandleFunc("OPTIONS /{$}", s.corsPreflight)
+	// Phase 4 : Hosted UI / OAuth2 / IdP simulé / SAML simulé (POST).
+	mux.HandleFunc("POST /oauth2/token", s.postToken)
+	mux.HandleFunc("POST /oauth2/authorize", s.postAuthorizeConsent)
+	mux.HandleFunc("POST /oauth2/userInfo", s.userInfo)
+	mux.HandleFunc("POST /login", s.postLogin)
+	mux.HandleFunc("POST /login/challenge", s.postLoginChallenge)
+	mux.HandleFunc("POST /signup", s.postSignup)
+	mux.HandleFunc("POST /signup/confirm", s.postSignupConfirm)
+	mux.HandleFunc("POST /forgotPassword", s.postForgot)
+	mux.HandleFunc("POST /forgotPassword/confirm", s.postForgotConfirm)
+	mux.HandleFunc("POST /idp/", func(w http.ResponseWriter, r *http.Request) { s.routeIdP(w, r) })
+	mux.HandleFunc("POST /saml/", func(w http.ResponseWriter, r *http.Request) { s.routeSAML(w, r) })
 	if s.Config.DevCodes {
 		mux.HandleFunc("GET /_dev/codes", s.devCodes)
 	}
@@ -85,6 +97,9 @@ func (s *Serveur) Handler() http.Handler {
 	}
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		chemin := r.URL.Path
+		if s.routePhase4GET(w, r) {
+			return
+		}
 		if strings.HasSuffix(chemin, "/.well-known/jwks.json") {
 			pool := strings.TrimSuffix(strings.TrimPrefix(chemin, "/"), "/.well-known/jwks.json")
 			if pool != "" && !strings.Contains(pool, "/") {
@@ -270,6 +285,9 @@ func init() {
 	for op := range operationsPhase3 {
 		operationsConnues[op] = true
 	}
+	for op := range operationsPhase4 {
+		operationsConnues[op] = true
+	}
 }
 
 // debitAutorise : fenêtre glissante d'une minute par opération et IP.
@@ -387,6 +405,9 @@ func reponseAuth(res *domaine.ResultatAuth) map[string]any {
 
 func (s *Serveur) executer(operation string, req map[string]any) (map[string]any, error) {
 	svc := s.Service
+	if operationsPhase4[operation] {
+		return s.executerPhase4(operation, req)
+	}
 	if operationsPhase3[operation] {
 		return s.executerPhase3(operation, req)
 	}
@@ -497,6 +518,18 @@ func (s *Serveur) executer(operation string, req map[string]any) (map[string]any
 			"UserAttributes": listeAttributs(u),
 			"UserStatus":     u.Status,
 			"Enabled":        u.Enabled,
+		}
+		if len(u.Identities) > 0 {
+			ids := []map[string]any{}
+			for _, id := range u.Identities {
+				ids = append(ids, map[string]any{
+					"userId": id.UserID, "providerName": id.ProviderName,
+					"providerType": id.ProviderType, "issuer": id.Issuer,
+					"primary": id.Primary, "dateCreated": id.DateCreated.UnixMilli()})
+			}
+			brut, _ := json.Marshal(ids)
+			reponse["UserAttributes"] = append(listeAttributs(u),
+				map[string]string{"Name": "identities", "Value": string(brut)})
 		}
 		if liste, prefere := domaine.FacteursMFA(u); len(liste) > 0 {
 			reponse["UserMFASettingList"] = liste

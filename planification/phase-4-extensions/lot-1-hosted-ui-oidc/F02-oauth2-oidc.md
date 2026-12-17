@@ -12,10 +12,10 @@ Le protocole OIDC complet sur les mêmes pools et jetons.
 
 ## Tâches
 
-- [ ] P4-L1-F02-T1 (Moyenne) — Endpoints /oauth2/authorize, /oauth2/token, /oauth2/userInfo, /logout, découverte OIDC
-- [ ] P4-L1-F02-T2 (Moyenne) — Authorization code + PKCE, clients publics et confidentiels, scopes et resource servers
+- [x] P4-L1-F02-T1 (Moyenne) — Endpoints /oauth2/authorize, /oauth2/token, /oauth2/userInfo, /logout, découverte OIDC
+- [x] P4-L1-F02-T2 (Moyenne) — Authorization code + PKCE, clients publics et confidentiels, scopes et resource servers
 - [ ] P4-L1-F02-T3 (Moyenne) — Tests avec une bibliothèque OIDC cliente standard
-- [ ] P4-L1-F02-T4 (Moyenne) — Refresh token OAuth : émission, rotation et révocation testées
+- [x] P4-L1-F02-T4 (Moyenne) — Refresh token OAuth : émission, rotation et révocation testées
 
 ## Critère de fin
 

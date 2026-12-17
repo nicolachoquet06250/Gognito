@@ -12,9 +12,9 @@ L'entrée Identity Pools : identités locales liées aux jetons User Pools.
 
 ## Tâches
 
-- [ ] P4-L4-F01-T1 (Moyenne) — Identity pools locaux configurables, GetId avec logins (jeton du clone)
-- [ ] P4-L4-F01-T2 (Moyenne) — GetOpenIdToken signé et vérifiable localement
-- [ ] P4-L4-F01-T3 (Moyenne) — Identités invitées configurables
+- [x] P4-L4-F01-T1 (Moyenne) — Identity pools locaux configurables, GetId avec logins (jeton du clone)
+- [x] P4-L4-F01-T2 (Moyenne) — GetOpenIdToken signé et vérifiable localement
+- [x] P4-L4-F01-T3 (Moyenne) — Identités invitées configurables
 
 ## Critère de fin
 

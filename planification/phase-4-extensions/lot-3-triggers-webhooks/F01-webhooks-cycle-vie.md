@@ -12,9 +12,9 @@ Les Lambda triggers remplacés par des webhooks HTTP locaux.
 
 ## Tâches
 
-- [ ] P4-L3-F01-T1 (Moyenne) — Configuration des webhooks par pool, payloads au format des triggers Cognito
-- [ ] P4-L3-F01-T2 (Moyenne) — Pre-signup pouvant refuser ou auto-confirmer, post-confirmation, pre/post-authentication
-- [ ] P4-L3-F01-T3 (Moyenne) — Timeouts et erreurs de webhook : comportement documenté et testé
+- [x] P4-L3-F01-T1 (Moyenne) — Configuration des webhooks par pool, payloads au format des triggers Cognito
+- [x] P4-L3-F01-T2 (Moyenne) — Pre-signup pouvant refuser ou auto-confirmer, post-confirmation, pre/post-authentication
+- [x] P4-L3-F01-T3 (Moyenne) — Timeouts et erreurs de webhook : comportement documenté et testé
 
 ## Critère de fin
 
