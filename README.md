@@ -33,9 +33,9 @@ alphanumériques incompatibles SRP/Amplify. Docker multi-arch et tests
 conteneur ([guide](docs/guide-docker.md)) validés en CI le
 2026-12-17 par le tag `v1.0.0` : workflows Release et Docker verts,
 image publique `ghcr.io/nicolachoquet06250/gognito:1.0.0`,
-[guide d'acceptation ArduinoBlock](docs/guide-acceptation-arduinoblock.md).
-Restent ouverts, honnêtement : acceptation dans l'application
-ArduinoBlock, relecture des libellés, e2e CI du script de provisioning.
+[guide d'intégration locale](docs/guide-integration-locale.md).
+Restent ouverts, honnêtement : relecture des libellés, e2e CI du
+script de provisioning.
 
 **Phase 4 — Extensions** (0.5.0) : Hosted UI locale (`/login`,
 `/signup`, `/forgotPassword`) et OAuth2/OIDC par pool (discovery,
@@ -64,7 +64,7 @@ protocole et écran IHM « Fidélité étendue ». Guide :
 [docs/guide-fidelite-etendue.md](docs/guide-fidelite-etendue.md).
 
 **Phase 2 — Administration complète** (0.3.0) : en plus du MVP drop-in
-de la phase 1 (les 14 opérations ArduinoBlock Studio, JWT RS256/JWKS,
+de la phase 1 (les 14 opérations du MVP, JWT RS256/JWKS,
 TOTP réel, seed YAML idempotent, codes locaux), les opérations
 d'administration au format AWS JSON 1.1 — pools, clients, groupes et
 utilisateurs en CRUD (`CreateUserPool`, `AdminCreateUser`, `ListUsers`
@@ -120,10 +120,10 @@ Changez uniquement l'endpoint ; le code Cognito reste le même :
 
 ```env
 COGNITO_ENDPOINT=http://localhost:9229
-COGNITO_USER_POOL_ID=eu-west-3_ArduinoBlock
-COGNITO_CLIENT_ID=gognito-arduino-block-web
-COGNITO_CLIENT_SECRET=secret-local-arduino-block
-# Émetteur/JWKS local : http://localhost:9229/eu-west-3_ArduinoBlock/.well-known/jwks.json
+COGNITO_USER_POOL_ID=eu-west-3_Exemple
+COGNITO_CLIENT_ID=gognito-exemple-web
+COGNITO_CLIENT_SECRET=secret-local-exemple
+# Émetteur/JWKS local : http://localhost:9229/eu-west-3_Exemple/.well-known/jwks.json
 ```
 
 ## Configuration (`COGNITO_LOCAL_*`)

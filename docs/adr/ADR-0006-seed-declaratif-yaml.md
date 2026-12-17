@@ -8,7 +8,7 @@
 En local, on veut démarrer avec pool, client, groupes et utilisateurs de
 test déjà en place, versionnés avec le projet client — sans script de
 provisioning à rejouer, et sans comptes de démonstration codés en dur
-dans l'application (le mode dev factice actuel d'ArduinoBlock).
+dans l'application (mode dev factice).
 
 ## Décision
 

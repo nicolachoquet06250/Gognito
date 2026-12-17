@@ -6,7 +6,7 @@
 ## Contexte
 
 La valeur du clone est le **drop-in** : SDK AWS, AWS CLI et clients HTTP
-bruts (ArduinoBlock Studio) doivent fonctionner en changeant uniquement
+bruts doivent fonctionner en changeant uniquement
 l'endpoint. Toute « API REST propre » à nous casserait cette promesse.
 
 ## Décision

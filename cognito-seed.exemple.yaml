@@ -1,8 +1,8 @@
 # Seed d'exemple Gognito — développement local uniquement.
 # Mots de passe de test manifestes : ne jamais y mettre de vrais identifiants.
 pools:
-  - id: eu-west-3_ArduinoBlock
-    name: arduino-block-studio
+  - id: eu-west-3_Exemple
+    name: application-exemple
     region: eu-west-3
     mfa: OPTIONAL
     passwordPolicy:
@@ -12,9 +12,9 @@ pools:
       requireNumbers: true
     requiredAttributes: [email]
     clients:
-      - id: gognito-arduino-block-web
+      - id: gognito-exemple-web
         name: web
-        secret: secret-local-arduino-block
+        secret: secret-local-exemple
         explicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH, ALLOW_ADMIN_USER_PASSWORD_AUTH, ALLOW_USER_SRP_AUTH, ALLOW_USER_AUTH, ALLOW_CUSTOM_AUTH]
         callbackUrls: ["http://localhost:3000/callback"]
         logoutUrls: ["http://localhost:3000/"]
@@ -54,7 +54,7 @@ pools:
           linkByEmail: "true"
           testUsers: '[{"sub":"google-123","email":"marie@exemple.fr","name":"Marie Dupont"}]'
 identityPools:
-  - name: arduino-block-identity
+  - name: exemple-identity
     allowUnauthenticated: true
     roleRules:
       - { claim: "cognito:groups", value: "super-admin", role: "arn:aws:iam::000000000000:role/gognito-super-admin" }

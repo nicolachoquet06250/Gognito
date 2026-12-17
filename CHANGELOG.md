@@ -4,12 +4,22 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
+## [Non publié]
+
+### Modifié
+- Découplage complet d'ArduinoBlock Studio : Gognito est un projet
+  utilitaire autonome qui reproduit les fonctionnalités d'Amazon
+  Cognito, sans lien avec une application cliente particulière.
+  Tâches d'acceptation applicative retirées du kanban (318/320),
+  guide d'acceptation remplacé par un guide d'intégration locale
+  générique, seed d'exemple renommé en valeurs génériques
+  (`eu-west-3_Exemple`, `gognito-exemple-web`).
+
 ## [1.0.0] — 2026-12-17
 
 Première release publique. Le périmètre planifié (phases 0 à 5) est
 livré et prouvé contre de vraies bibliothèques clientes ; ce qui reste
-ouvert dépend de la CI, de Docker ou de l'acceptation dans
-l'application ArduinoBlock (voir « Limites connues »).
+ouvert dépend de la CI ou de Docker (voir « Limites connues »).
 
 ### Ajouté
 - Packaging release : `scripts/release.sh` (linux/amd64+arm64,
@@ -93,7 +103,5 @@ l'application ArduinoBlock (voir « Limites connues »).
   (ADR-0009).
 - Fédération et SMS simulés, credentials Identity Pools factices,
   import CSV sans S3 réel : rien ne parle à AWS.
-- Docker multi-arch et e2e CI scriptés mais à valider en CI
-  (jobs dans `ci/`, copie manuelle dans `.github/workflows/`).
-- Acceptation dans l'application ArduinoBlock Studio à faire
-  (guide prêt, `docs/guide-acceptation-arduinoblock.md`).
+- Docker multi-arch validé en CI le 2026-12-17 (image GHCR publique) ;
+  e2e CI du script de provisioning encore à activer.
