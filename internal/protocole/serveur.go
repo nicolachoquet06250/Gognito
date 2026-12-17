@@ -71,6 +71,11 @@ func (s *Serveur) Handler() http.Handler {
 	// Routage manuel pour JWKS/IHM/API interne : les motifs ServeMux
 	// /{pool}/... et /_ui/... entrent en conflit.
 	interne := s.apiInterne()
+	if s.Config.UI {
+		// Préfixe indépendant du handler GET : les POST du testeur
+		// (/_ui/api/testeur/...) doivent atteindre apiInterne (revue PR #2).
+		mux.Handle("POST /_ui/api/", interne)
+	}
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		chemin := r.URL.Path
 		if strings.HasSuffix(chemin, "/.well-known/jwks.json") {

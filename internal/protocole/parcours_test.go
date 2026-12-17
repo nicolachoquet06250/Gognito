@@ -572,3 +572,110 @@ func TestUIDesactiveeEtJeton(t *testing.T) {
 	}
 	reponse.Body.Close()
 }
+
+// Régressions revue PR #2 (3 findings P1 Codex).
+
+func TestTesteurUIPostRoute(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	seed, err := domaine.ParserSeed([]byte(`
+pools:
+  - id: eu-west-3_Autre
+    name: autre
+    mfa: ON
+    clients:
+      - id: client-autre
+        name: web
+    users:
+      - email: marie@exemple.fr
+        password: Autre!2026
+        confirmed: true
+`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := env.service.AppliquerSeed(seed); err != nil {
+		t.Fatal(err)
+	}
+	corps, _ := json.Marshal(map[string]string{
+		"clientId": "client-autre", "email": "marie@exemple.fr", "password": "Autre!2026",
+	})
+	reponse, err := http.Post(env.serveur.URL+"/_ui/api/testeur/connexion", "application/json", bytes.NewReader(corps))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reponse.Body.Close()
+	var sortie map[string]any
+	_ = json.NewDecoder(reponse.Body).Decode(&sortie)
+	if reponse.StatusCode != 200 {
+		t.Fatalf("POST testeur = %d %v (405 = routage cassé)", reponse.StatusCode, sortie)
+	}
+}
+
+func TestMFAOnExigeTOTPConnexionsSuivantes(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	seed, err := domaine.ParserSeed([]byte(`
+pools:
+  - id: eu-west-3_Autre
+    name: autre
+    mfa: ON
+    clients:
+      - id: client-autre
+        name: web
+    users:
+      - email: marie@exemple.fr
+        password: Autre!2026
+        confirmed: true
+`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := env.service.AppliquerSeed(seed); err != nil {
+		t.Fatal(err)
+	}
+	connexion := func() (int, map[string]any) {
+		return env.appel(t, "InitiateAuth", map[string]any{
+			"ClientId": "client-autre", "AuthFlow": "USER_PASSWORD_AUTH",
+			"AuthParameters": map[string]string{"USERNAME": "marie@exemple.fr", "PASSWORD": "Autre!2026"},
+		})
+	}
+	statut, corps := connexion()
+	if statut != 200 || corps["ChallengeName"] != "MFA_SETUP" {
+		t.Fatalf("MFA_SETUP attendu : %d %v", statut, corps)
+	}
+	statut, corps = env.appel(t, "AssociateSoftwareToken", map[string]any{"Session": corps["Session"]})
+	secret := corps["SecretCode"].(string)
+	code, _ := domaine.CodeTOTP(secret, env.horloge.Maintenant())
+	statut, corps = env.appel(t, "VerifySoftwareToken", map[string]any{"Session": corps["Session"], "UserCode": code})
+	statut, corps = env.appel(t, "RespondToAuthChallenge", map[string]any{
+		"ClientId": "client-autre", "ChallengeName": "MFA_SETUP", "Session": corps["Session"],
+		"ChallengeResponses": map[string]string{"USERNAME": "marie@exemple.fr"},
+	})
+	if statut != 200 || corps["AuthenticationResult"] == nil {
+		t.Fatalf("fin MFA_SETUP = %d %v", statut, corps)
+	}
+	// Connexion suivante : le TOTP doit être exigé, pas de jetons directs.
+	statut, corps = connexion()
+	if statut != 200 || corps["ChallengeName"] != "SOFTWARE_TOKEN_MFA" || corps["AuthenticationResult"] != nil {
+		t.Fatalf("SOFTWARE_TOKEN_MFA attendu à la reconnexion : %d %v", statut, corps)
+	}
+}
+
+func TestSessionMFARefuseRemplacementFacteur(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	// nicolas a un TOTP actif (seed) : login -> session SOFTWARE_TOKEN_MFA.
+	statut, corps := env.appel(t, "InitiateAuth", map[string]any{
+		"ClientId": "client-test", "AuthFlow": "USER_PASSWORD_AUTH",
+		"AuthParameters": map[string]string{
+			"USERNAME": "nicolas@exemple.fr", "PASSWORD": "Owner!2026",
+			"SECRET_HASH": secretHash("nicolas@exemple.fr"),
+		},
+	})
+	if statut != 200 || corps["ChallengeName"] != "SOFTWARE_TOKEN_MFA" {
+		t.Fatalf("challenge TOTP attendu : %d %v", statut, corps)
+	}
+	session := corps["Session"].(string)
+	statut, corps = env.appel(t, "AssociateSoftwareToken", map[string]any{"Session": session})
+	verifierType(t, statut, corps, "NotAuthorizedException")
+	statut, corps = env.appel(t, "VerifySoftwareToken", map[string]any{"Session": session, "UserCode": "123456"})
+	verifierType(t, statut, corps, "NotAuthorizedException")
+}

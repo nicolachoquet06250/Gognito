@@ -567,7 +567,7 @@ func (s *Service) apresMotDePasse(u *Utilisateur, client *Client, pool *Pool) (*
 		session, err := s.creerSession(u, client, "MFA_SETUP")
 		return &ResultatAuth{Challenge: "MFA_SETUP", Session: session}, err
 	}
-	if u.TOTPEnabled && u.TOTPVerified && pool.MFA != "OFF" {
+	if u.TOTPVerified && pool.MFA != "OFF" && (u.TOTPEnabled || pool.MFA == "ON") {
 		session, err := s.creerSession(u, client, "SOFTWARE_TOKEN_MFA")
 		return &ResultatAuth{Challenge: "SOFTWARE_TOKEN_MFA", Session: session}, err
 	}
@@ -696,6 +696,12 @@ func (s *Service) utilisateurParAccessOuSession(accessToken, session string) (*U
 	if session != "" {
 		sess, err := s.Stockage.GetSession(HashSHA256(session))
 		if err != nil || sess == nil || s.Horloge.Maintenant().After(sess.ExpiresAt) {
+			return nil, nil, ErrNotAuthorized("Invalid session for the user, session is expired.")
+		}
+		// Une session ne peut enrôler/remplacer un facteur que pendant
+		// MFA_SETUP : un challenge SOFTWARE_TOKEN_MFA ne doit pas
+		// autoriser le remplacement du facteur qu'il vérifie (revue PR #2).
+		if sess.Challenge != "MFA_SETUP" {
 			return nil, nil, ErrNotAuthorized("Invalid session for the user, session is expired.")
 		}
 		u, err := s.Stockage.GetUtilisateurParSub(sess.Sub)
