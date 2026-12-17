@@ -12,8 +12,8 @@ Comprendre chaque concept sur place, dans les deux langues.
 
 ## Tâches
 
-- [ ] P2-L5-F04-T1 (Moyenne) — Aide courte sur SecretHash, challenges, JWKS, précédence des groupes, flux autorisés
-- [ ] P2-L5-F04-T2 (Moyenne) — Traduction anglaise complète de l'IHM, bascule FR/EN persistée
+- [x] P2-L5-F04-T1 (Moyenne) — Aide courte sur SecretHash, challenges, JWKS, précédence des groupes, flux autorisés
+- [x] P2-L5-F04-T2 (Moyenne) — Traduction anglaise complète de l'IHM, bascule FR/EN persistée
 - [ ] P2-L5-F04-T3 (Moyenne) — Relecture des libellés humains avec Nicolas
 
 ## Critère de fin

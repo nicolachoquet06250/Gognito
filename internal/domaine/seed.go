@@ -188,7 +188,7 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 			}
 			flows := sc.ExplicitAuthFlows
 			if len(flows) == 0 {
-				flows = []string{"ALLOW_USER_PASSWORD_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"}
+				flows = []string{"ALLOW_USER_PASSWORD_AUTH", "ALLOW_REFRESH_TOKEN_AUTH", "ALLOW_USER_SRP_AUTH", "ALLOW_ADMIN_USER_PASSWORD_AUTH"}
 			}
 			client = &Client{ID: clientID, PoolID: pool.ID, Name: sc.Name, Flows: flows,
 				AccessTTLMin: sc.AccessTokenValidityMin, IDTTLMin: sc.IDTokenValidityMin,
@@ -258,10 +258,6 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 			if err != nil {
 				return nil, err
 			}
-			hash, err := HacherMotDePasse(s.Alea, s.argon(), su.Password)
-			if err != nil {
-				return nil, err
-			}
 			attributs := map[string]string{}
 			for k, v := range su.Attributes {
 				attributs[k] = v
@@ -292,8 +288,11 @@ func (s *Service) AppliquerSeed(seed *Seed) (*ResultatSeed, error) {
 			}
 			maintenant := s.Horloge.Maintenant()
 			u := &Utilisateur{Sub: sub, PoolID: pool.ID, Username: username, Status: statut,
-				Enabled: active, Attributes: attributs, PasswordHash: hash, Groups: su.Groups,
+				Enabled: active, Attributes: attributs, Groups: su.Groups,
 				CreatedAt: maintenant, UpdatedAt: maintenant}
+			if err := s.definirMotDePasse(u, su.Password); err != nil {
+				return nil, err
+			}
 			if su.TOTP || su.TOTPSecret != "" {
 				secret := su.TOTPSecret
 				if secret == "" {

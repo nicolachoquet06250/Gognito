@@ -12,9 +12,9 @@ L'appartenance aux groupes reflétée dans les jetons émis ensuite.
 
 ## Tâches
 
-- [ ] P2-L2-F02-T1 (Critique) — AdminAddUserToGroup, AdminRemoveUserFromGroup, ListUsersInGroup, AdminListGroupsForUser
-- [ ] P2-L2-F02-T2 (Critique) — Claim cognito:groups à jour dans id et access tokens après ajout/retrait
-- [ ] P2-L2-F02-T3 (Critique) — Tests : ajout super-admin → claim présent, retrait → claim absent aux nouveaux jetons
+- [x] P2-L2-F02-T1 (Critique) — AdminAddUserToGroup, AdminRemoveUserFromGroup, ListUsersInGroup, AdminListGroupsForUser
+- [x] P2-L2-F02-T2 (Critique) — Claim cognito:groups à jour dans id et access tokens après ajout/retrait
+- [x] P2-L2-F02-T3 (Critique) — Tests : ajout super-admin → claim présent, retrait → claim absent aux nouveaux jetons
 
 ## Critère de fin
 

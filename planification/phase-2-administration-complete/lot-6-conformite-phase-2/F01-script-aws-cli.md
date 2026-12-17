@@ -12,8 +12,8 @@ Le même script qu'en production, endpoint local en plus.
 
 ## Tâches
 
-- [ ] P2-L6-F01-T1 (Critique) — Script CLI : create-user-pool, create-user-pool-client, groupes, admin-create-user, list-users
-- [ ] P2-L6-F01-T2 (Critique) — Même script sans --endpoint-url = script de production, aux identifiants près
+- [x] P2-L6-F01-T1 (Critique) — Script CLI : create-user-pool, create-user-pool-client, groupes, admin-create-user, list-users
+- [x] P2-L6-F01-T2 (Critique) — Même script sans --endpoint-url = script de production, aux identifiants près
 - [ ] P2-L6-F01-T3 (Critique) — Intégration du script en test e2e CI
 
 ## Critère de fin

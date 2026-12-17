@@ -12,9 +12,9 @@ Voir, exporter et réinitialiser l'état local depuis l'IHM.
 
 ## Tâches
 
-- [ ] P2-L5-F03-T1 (Moyenne) — État du seed appliqué au démarrage, export de l'état courant en YAML réutilisable
-- [ ] P2-L5-F03-T2 (Moyenne) — Réglages : livraison des codes, endpoints dev, version, réinitialisation complète confirmée fortement
-- [ ] P2-L5-F03-T3 (Moyenne) — Export vérifié en le réimportant comme seed sur base vierge
+- [x] P2-L5-F03-T1 (Moyenne) — État du seed appliqué au démarrage, export de l'état courant en YAML réutilisable
+- [x] P2-L5-F03-T2 (Moyenne) — Réglages : livraison des codes, endpoints dev, version, réinitialisation complète confirmée fortement
+- [x] P2-L5-F03-T3 (Moyenne) — Export vérifié en le réimportant comme seed sur base vierge
 
 ## Critère de fin
 

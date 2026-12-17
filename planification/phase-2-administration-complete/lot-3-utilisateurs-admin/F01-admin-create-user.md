@@ -12,10 +12,10 @@ Créer des utilisateurs par l'admin, mot de passe temporaire ou permanent.
 
 ## Tâches
 
-- [ ] P2-L3-F01-T1 (Critique) — AdminCreateUser : attributs, mot de passe temporaire (FORCE_CHANGE_PASSWORD) ou permanent
-- [ ] P2-L3-F01-T2 (Critique) — Message d'invitation livré localement (logs/Mailpit/IHM), aucun envoi réel
-- [ ] P2-L3-F01-T3 (Critique) — Doublon et politique de mot de passe : erreurs fidèles
-- [ ] P2-L3-F01-T4 (Critique) — Tests création temporaire puis première connexion
+- [x] P2-L3-F01-T1 (Critique) — AdminCreateUser : attributs, mot de passe temporaire (FORCE_CHANGE_PASSWORD) ou permanent
+- [x] P2-L3-F01-T2 (Critique) — Message d'invitation livré localement (logs/Mailpit/IHM), aucun envoi réel
+- [x] P2-L3-F01-T3 (Critique) — Doublon et politique de mot de passe : erreurs fidèles
+- [x] P2-L3-F01-T4 (Critique) — Tests création temporaire puis première connexion
 
 ## Critère de fin
 

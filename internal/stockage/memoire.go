@@ -230,5 +230,35 @@ func (m *Memoire) GetCle(poolID string) (*domaine.CleSignature, error) {
 	return cloner(m.cles[poolID]), nil
 }
 
+func (m *Memoire) DeletePool(id string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	delete(m.pools, id)
+	return nil
+}
+func (m *Memoire) DeleteClient(id string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	delete(m.clients, id)
+	return nil
+}
+func (m *Memoire) GetGroupe(poolID, name string) (*domaine.Groupe, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return cloner(m.groupes[poolID+"|"+name]), nil
+}
+func (m *Memoire) DeleteGroupe(poolID, name string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	delete(m.groupes, poolID+"|"+name)
+	return nil
+}
+func (m *Memoire) DeleteCle(poolID string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	delete(m.cles, poolID)
+	return nil
+}
+
 var _ domaine.Stockage = (*Memoire)(nil)
 var _ domaine.Stockage = (*SQLite)(nil)

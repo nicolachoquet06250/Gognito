@@ -12,8 +12,8 @@ La couverture déclarée égale la couverture testée.
 
 ## Tâches
 
-- [ ] P2-L6-F03-T1 (Moyenne) — Matrice SPEC-11 mise à jour opération par opération avec leurs tests
-- [ ] P2-L6-F03-T2 (Moyenne) — Guide d'administration locale (CLI + IHM) dans la documentation
+- [x] P2-L6-F03-T1 (Moyenne) — Matrice SPEC-11 mise à jour opération par opération avec leurs tests
+- [x] P2-L6-F03-T2 (Moyenne) — Guide d'administration locale (CLI + IHM) dans la documentation
 
 ## Critère de fin
 

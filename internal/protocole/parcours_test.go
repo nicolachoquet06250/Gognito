@@ -439,9 +439,9 @@ func TestSeedInvalide(t *testing.T) {
 
 func TestOperationInconnueEtCORS(t *testing.T) {
 	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
-	statut, corps := env.appel(t, "AdminCreateUser", map[string]any{})
+	statut, corps := env.appel(t, "CreateUserImportJob", map[string]any{})
 	verifierType(t, statut, corps, "UnknownOperationException")
-	if !strings.Contains(corps["message"].(string), "AdminCreateUser") {
+	if !strings.Contains(corps["message"].(string), "CreateUserImportJob") {
 		t.Fatalf("message = %v", corps["message"])
 	}
 	reponse, err := http.Get(env.serveur.URL + "/healthz")

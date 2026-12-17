@@ -12,10 +12,10 @@ Régler MFA et politique de mot de passe d'un pool existant.
 
 ## Tâches
 
-- [ ] P2-L1-F03-T1 (Haute) — GetUserPoolMfaConfig / SetUserPoolMfaConfig (OFF, OPTIONAL, ON)
-- [ ] P2-L1-F03-T2 (Haute) — Mise à jour de la politique de mot de passe via UpdateUserPool
-- [ ] P2-L1-F03-T3 (Haute) — Effet immédiat vérifié : challenge MFA, refus de mot de passe faible
-- [ ] P2-L1-F03-T4 (Haute) — Tests des transitions OFF→OPTIONAL→ON
+- [x] P2-L1-F03-T1 (Haute) — GetUserPoolMfaConfig / SetUserPoolMfaConfig (OFF, OPTIONAL, ON)
+- [x] P2-L1-F03-T2 (Haute) — Mise à jour de la politique de mot de passe via UpdateUserPool
+- [x] P2-L1-F03-T3 (Haute) — Effet immédiat vérifié : challenge MFA, refus de mot de passe faible
+- [x] P2-L1-F03-T4 (Haute) — Tests des transitions OFF→OPTIONAL→ON
 
 ## Critère de fin
 

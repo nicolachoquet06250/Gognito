@@ -57,25 +57,35 @@ type Pool struct {
 	PasswordPolicy     PolitiqueMotDePasse `json:"passwordPolicy"`
 	RequiredAttributes []string            `json:"requiredAttributes,omitempty"`
 	PreventEnumeration bool                `json:"preventEnumeration,omitempty"`
-	CreatedAt          time.Time           `json:"createdAt"`
+	// Durée de validité du mot de passe temporaire (jours, défaut 7).
+	TemporaryPasswordValidityDays int       `json:"temporaryPasswordValidityDays,omitempty"`
+	AutoVerifiedAttributes        []string  `json:"autoVerifiedAttributes,omitempty"`
+	UsernameAttributes            []string  `json:"usernameAttributes,omitempty"`
+	CreatedAt                     time.Time `json:"createdAt"`
+	UpdatedAt                     time.Time `json:"updatedAt,omitempty"`
 }
 
 type Client struct {
-	ID           string   `json:"id"`
-	PoolID       string   `json:"poolId"`
-	Name         string   `json:"name"`
-	SecretEnc    string   `json:"secretEnc,omitempty"`
-	Flows        []string `json:"flows"`
-	AccessTTLMin int      `json:"accessTtlMin"`
-	IDTTLMin     int      `json:"idTtlMin"`
-	RefreshTTLD  int      `json:"refreshTtlDays"`
+	ID                         string    `json:"id"`
+	PoolID                     string    `json:"poolId"`
+	Name                       string    `json:"name"`
+	SecretEnc                  string    `json:"secretEnc,omitempty"`
+	Flows                      []string  `json:"flows"`
+	AccessTTLMin               int       `json:"accessTtlMin"`
+	IDTTLMin                   int       `json:"idTtlMin"`
+	RefreshTTLD                int       `json:"refreshTtlDays"`
+	PreventUserExistenceErrors string    `json:"preventUserExistenceErrors,omitempty"`
+	CreatedAt                  time.Time `json:"createdAt,omitempty"`
+	UpdatedAt                  time.Time `json:"updatedAt,omitempty"`
 }
 
 type Groupe struct {
-	PoolID      string `json:"poolId"`
-	Name        string `json:"name"`
-	Description string `json:"description,omitempty"`
-	Precedence  int    `json:"precedence"`
+	PoolID      string    `json:"poolId"`
+	Name        string    `json:"name"`
+	Description string    `json:"description,omitempty"`
+	Precedence  int       `json:"precedence"`
+	CreatedAt   time.Time `json:"createdAt,omitempty"`
+	UpdatedAt   time.Time `json:"updatedAt,omitempty"`
 }
 
 type Utilisateur struct {
@@ -91,11 +101,15 @@ type Utilisateur struct {
 	TOTPVerified  bool              `json:"totpVerified,omitempty"`
 	TOTPEnabled   bool              `json:"totpEnabled,omitempty"`
 	TOTPPreferred bool              `json:"totpPreferred,omitempty"`
-	FailedLogins  int               `json:"failedLogins,omitempty"`
-	LockedUntil   time.Time         `json:"lockedUntil,omitempty"`
-	CreatedAt     time.Time         `json:"createdAt"`
-	UpdatedAt     time.Time         `json:"updatedAt"`
-	LastLoginAt   time.Time         `json:"lastLoginAt,omitempty"`
+	// SRP : sel et verifier chiffrés au repos (ADR-0012), jamais en clair.
+	SRPSaltEnc                 string    `json:"srpSaltEnc,omitempty"`
+	SRPVerifierEnc             string    `json:"srpVerifierEnc,omitempty"`
+	TemporaryPasswordExpiresAt time.Time `json:"temporaryPasswordExpiresAt,omitempty"`
+	FailedLogins               int       `json:"failedLogins,omitempty"`
+	LockedUntil                time.Time `json:"lockedUntil,omitempty"`
+	CreatedAt                  time.Time `json:"createdAt"`
+	UpdatedAt                  time.Time `json:"updatedAt"`
+	LastLoginAt                time.Time `json:"lastLoginAt,omitempty"`
 }
 
 type Code struct {
@@ -127,6 +141,10 @@ type SessionChallenge struct {
 	ExpiresAt time.Time `json:"expiresAt"`
 	Attempts  int       `json:"attempts"`
 	CreatedAt time.Time `json:"createdAt"`
+	// État SRP du challenge PASSWORD_VERIFIER (b chiffré, bloc secret).
+	SRPA           string `json:"srpA,omitempty"`
+	SRPBPriveEnc   string `json:"srpBPriveEnc,omitempty"`
+	SRPSecretBlock string `json:"srpSecretBlock,omitempty"`
 }
 
 type CleSignature struct {
@@ -140,11 +158,15 @@ type Stockage interface {
 	PutPool(*Pool) error
 	GetPool(id string) (*Pool, error)
 	ListPools() ([]*Pool, error)
+	DeletePool(id string) error
 	PutClient(*Client) error
 	GetClient(id string) (*Client, error)
 	ListClients(poolID string) ([]*Client, error)
+	DeleteClient(id string) error
 	PutGroupe(*Groupe) error
+	GetGroupe(poolID, name string) (*Groupe, error)
 	ListGroupes(poolID string) ([]*Groupe, error)
+	DeleteGroupe(poolID, name string) error
 	PutUtilisateur(*Utilisateur) error
 	GetUtilisateur(poolID, username string) (*Utilisateur, error)
 	GetUtilisateurParSub(sub string) (*Utilisateur, error)
@@ -162,5 +184,6 @@ type Stockage interface {
 	ListSessions() ([]*SessionChallenge, error)
 	PutCle(*CleSignature) error
 	GetCle(poolID string) (*CleSignature, error)
+	DeleteCle(poolID string) error
 	Reset() error
 }

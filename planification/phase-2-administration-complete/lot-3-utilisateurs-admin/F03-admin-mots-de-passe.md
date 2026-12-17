@@ -12,9 +12,9 @@ Mots de passe posés ou réinitialisés par l'admin, statuts fidèles.
 
 ## Tâches
 
-- [ ] P2-L3-F03-T1 (Haute) — AdminSetUserPassword permanent ou temporaire, politique appliquée
-- [ ] P2-L3-F03-T2 (Haute) — AdminResetUserPassword : statut RESET_REQUIRED, code de reset livré localement
-- [ ] P2-L3-F03-T3 (Haute) — Refresh tokens révoqués aux changements sensibles, comportement testé
+- [x] P2-L3-F03-T1 (Haute) — AdminSetUserPassword permanent ou temporaire, politique appliquée
+- [x] P2-L3-F03-T2 (Haute) — AdminResetUserPassword : statut RESET_REQUIRED, code de reset livré localement
+- [x] P2-L3-F03-T3 (Haute) — Refresh tokens révoqués aux changements sensibles, comportement testé
 
 ## Critère de fin
 

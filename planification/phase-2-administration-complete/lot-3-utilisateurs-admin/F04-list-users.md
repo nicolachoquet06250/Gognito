@@ -12,10 +12,10 @@ Retrouver des utilisateurs comme avec l'AWS CLI.
 
 ## Tâches
 
-- [ ] P2-L3-F04-T1 (Haute) — ListUsers : Limit, PaginationToken, filtres email/username/status documentés
-- [ ] P2-L3-F04-T2 (Haute) — Résultats stables et triés, pagination sans doublon ni oubli
-- [ ] P2-L3-F04-T3 (Haute) — Tests sur un pool seedé de plusieurs dizaines d'utilisateurs
-- [ ] P2-L3-F04-T4 (Haute) — Cohérence ListUsers et ListUsersInGroup sur le même jeu de données
+- [x] P2-L3-F04-T1 (Haute) — ListUsers : Limit, PaginationToken, filtres email/username/status documentés
+- [x] P2-L3-F04-T2 (Haute) — Résultats stables et triés, pagination sans doublon ni oubli
+- [x] P2-L3-F04-T3 (Haute) — Tests sur un pool seedé de plusieurs dizaines d'utilisateurs
+- [x] P2-L3-F04-T4 (Haute) — Cohérence ListUsers et ListUsersInGroup sur le même jeu de données
 
 ## Critère de fin
 

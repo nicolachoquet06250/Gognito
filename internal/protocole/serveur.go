@@ -75,6 +75,8 @@ func (s *Serveur) Handler() http.Handler {
 		// Préfixe indépendant du handler GET : les POST du testeur
 		// (/_ui/api/testeur/...) doivent atteindre apiInterne (revue PR #2).
 		mux.Handle("POST /_ui/api/", interne)
+		mux.Handle("PUT /_ui/api/", interne)
+		mux.Handle("DELETE /_ui/api/", interne)
 	}
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		chemin := r.URL.Path
@@ -244,6 +246,12 @@ var operationsConnues = map[string]bool{
 	"RevokeToken": true,
 }
 
+func init() {
+	for op := range operationsAdmin {
+		operationsConnues[op] = true
+	}
+}
+
 func operationInconnue(w http.ResponseWriter, operation string) {
 	message := "Opération non implémentée dans cette version de Gognito."
 	if operation != "" {
@@ -282,10 +290,14 @@ func listeAttributs(u *domaine.Utilisateur) []map[string]string {
 
 func reponseAuth(res *domaine.ResultatAuth) map[string]any {
 	if res.Challenge != "" {
+		params := res.Parametres
+		if params == nil {
+			params = map[string]string{}
+		}
 		return map[string]any{
 			"ChallengeName":       res.Challenge,
 			"Session":             res.Session,
-			"ChallengeParameters": map[string]string{},
+			"ChallengeParameters": params,
 		}
 	}
 	resultat := map[string]any{
@@ -302,6 +314,9 @@ func reponseAuth(res *domaine.ResultatAuth) map[string]any {
 
 func (s *Serveur) executer(operation string, req map[string]any) (map[string]any, error) {
 	svc := s.Service
+	if operationsAdmin[operation] {
+		return s.executerAdmin(operation, req)
+	}
 	switch operation {
 	case "SignUp":
 		insc, err := svc.SignUp(chaine(req, "ClientId"), chaine(req, "SecretHash"),
@@ -443,20 +458,25 @@ func (s *Serveur) devCodes(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(map[string]any{"codes": sortie})
 }
 
-func (s *Serveur) devReset(w http.ResponseWriter, r *http.Request) {
+func (s *Serveur) reinitialiser() error {
 	if err := s.Service.Stockage.Reset(); err != nil {
-		http.Error(w, "reset impossible", http.StatusInternalServerError)
-		return
+		return err
 	}
 	s.mu.Lock()
 	s.codes = nil
-	s.noterActivite("Base réinitialisée via /_dev/reset")
+	s.noterActivite("Base réinitialisée")
 	s.mu.Unlock()
 	if s.Seed != nil {
-		if _, err := s.Service.AppliquerSeed(s.Seed); err != nil {
-			http.Error(w, "seed : "+err.Error(), http.StatusInternalServerError)
-			return
-		}
+		_, err := s.Service.AppliquerSeed(s.Seed)
+		return err
+	}
+	return nil
+}
+
+func (s *Serveur) devReset(w http.ResponseWriter, r *http.Request) {
+	if err := s.reinitialiser(); err != nil {
+		http.Error(w, "reset impossible : "+err.Error(), http.StatusInternalServerError)
+		return
 	}
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]any{"reset": true})
