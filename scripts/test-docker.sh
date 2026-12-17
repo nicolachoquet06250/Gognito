@@ -75,7 +75,7 @@ trap nettoyer EXIT
 # (secret client + mot de passe de marie@exemple.fr : valeurs de test
 # manifestes du seed, jamais de vrais identifiants ; on les lit dans le
 # fichier plutôt que de les dupliquer ici.)
-CLIENT_ID="${GOGNITO_TEST_CLIENT_ID:-gognito-arduino-block-web}"
+CLIENT_ID="${GOGNITO_TEST_CLIENT_ID:-gognito-exemple-web}"
 UTILISATEUR_SEEDE="${GOGNITO_TEST_USER:-marie@exemple.fr}"
 read -r CLIENT_SECRET MDP_SEEDE <<EOF
 $(python3 - "$SEED" "$UTILISATEUR_SEEDE" <<'PY'

@@ -26,6 +26,8 @@ def load_features(plan_dir):
     features = []
     for path in sorted(plan_dir.glob("phase-*/lot-*/F*.md")):
         text = path.read_text(encoding="utf-8")
+        if "- **Statut** : Retirée" in text:
+            continue  # fonctionnalité retirée : ni tâche ni fonctionnalité au kanban
         feat = {"path": path, "rel": path.relative_to(plan_dir), "tasks": []}
         for line in text.splitlines():
             if m := TITLE_RE.match(line):
@@ -116,6 +118,8 @@ def write_order(plan_dir, features):
 def set_task_mark(plan_dir, task_id, new_mark):
     for path in sorted(plan_dir.glob("phase-*/lot-*/F*.md")):
         text = path.read_text(encoding="utf-8")
+        if "- **Statut** : Retirée" in text:
+            continue  # fonctionnalité retirée : ni tâche ni fonctionnalité au kanban
         pattern = re.compile(r"^- \[[ ~x]\] " + re.escape(task_id) + r" ", re.M)
         if pattern.search(text):
             path.write_text(pattern.sub(f"- [{new_mark}] {task_id} ", text, count=1), encoding="utf-8")

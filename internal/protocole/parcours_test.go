@@ -281,7 +281,7 @@ func TestParcoursComplet(t *testing.T) {
 	statut, corps = env.appel(t, "GetUser", map[string]any{"AccessToken": "nimporte.quoi.ici"})
 	verifierType(t, statut, corps, "NotAuthorizedException")
 
-	// Refresh (SecretHash sur le sub, comme ArduinoBlock)
+	// Refresh (SecretHash sur le sub, comme certains clients)
 	sub := claims["sub"].(string)
 	statut, corps = env.appel(t, "InitiateAuth", map[string]any{
 		"ClientId": "client-test", "AuthFlow": "REFRESH_TOKEN_AUTH",
