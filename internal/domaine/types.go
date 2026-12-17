@@ -69,25 +69,36 @@ type Pool struct {
 	DeviceChallenge      bool              `json:"deviceChallenge,omitempty"`
 	DeviceOnlyRemembered bool              `json:"deviceOnlyRemembered,omitempty"`
 	SmsMFAEnabled        bool              `json:"smsMfaEnabled,omitempty"`
-	CreatedAt            time.Time         `json:"createdAt"`
-	UpdatedAt            time.Time         `json:"updatedAt,omitempty"`
+	// Phase 4 : triggers webhooks (LambdaConfig simulée), marque
+	// Hosted UI, consentement OAuth par défaut.
+	LambdaWebhooks   map[string]string `json:"lambdaWebhooks,omitempty"`
+	WebhookTimeoutMs int               `json:"webhookTimeoutMs,omitempty"`
+	HostedUILogoURL  string            `json:"hostedUiLogoUrl,omitempty"`
+	HostedUICouleur  string            `json:"hostedUiCouleur,omitempty"`
+	CreatedAt        time.Time         `json:"createdAt"`
+	UpdatedAt        time.Time         `json:"updatedAt,omitempty"`
 }
 
 type Client struct {
-	ID                         string    `json:"id"`
-	PoolID                     string    `json:"poolId"`
-	Name                       string    `json:"name"`
-	SecretEnc                  string    `json:"secretEnc,omitempty"`
-	Flows                      []string  `json:"flows"`
-	AccessTTLMin               int       `json:"accessTtlMin"`
-	IDTTLMin                   int       `json:"idTtlMin"`
-	RefreshTTLD                int       `json:"refreshTtlDays"`
-	PreventUserExistenceErrors string    `json:"preventUserExistenceErrors,omitempty"`
-	RefreshTokenRotation       bool      `json:"refreshTokenRotation,omitempty"`
-	AllowedOAuthScopes         []string  `json:"allowedOAuthScopes,omitempty"`
-	SupportedIdentityProviders []string  `json:"supportedIdentityProviders,omitempty"`
-	CreatedAt                  time.Time `json:"createdAt,omitempty"`
-	UpdatedAt                  time.Time `json:"updatedAt,omitempty"`
+	ID                         string   `json:"id"`
+	PoolID                     string   `json:"poolId"`
+	Name                       string   `json:"name"`
+	SecretEnc                  string   `json:"secretEnc,omitempty"`
+	Flows                      []string `json:"flows"`
+	AccessTTLMin               int      `json:"accessTtlMin"`
+	IDTTLMin                   int      `json:"idTtlMin"`
+	RefreshTTLD                int      `json:"refreshTtlDays"`
+	PreventUserExistenceErrors string   `json:"preventUserExistenceErrors,omitempty"`
+	RefreshTokenRotation       bool     `json:"refreshTokenRotation,omitempty"`
+	AllowedOAuthScopes         []string `json:"allowedOAuthScopes,omitempty"`
+	SupportedIdentityProviders []string `json:"supportedIdentityProviders,omitempty"`
+	// Phase 4 : OAuth2/OIDC hébergé.
+	CallbackURLs      []string  `json:"callbackUrls,omitempty"`
+	LogoutURLs        []string  `json:"logoutUrls,omitempty"`
+	AllowedOAuthFlows []string  `json:"allowedOAuthFlows,omitempty"` // code|implicit|client_credentials
+	OAuthConsentement bool      `json:"oauthConsentement,omitempty"`
+	CreatedAt         time.Time `json:"createdAt,omitempty"`
+	UpdatedAt         time.Time `json:"updatedAt,omitempty"`
 }
 
 type Groupe struct {
@@ -118,11 +129,14 @@ type Utilisateur struct {
 	SRPSaltEnc                 string    `json:"srpSaltEnc,omitempty"`
 	SRPVerifierEnc             string    `json:"srpVerifierEnc,omitempty"`
 	TemporaryPasswordExpiresAt time.Time `json:"temporaryPasswordExpiresAt,omitempty"`
-	FailedLogins               int       `json:"failedLogins,omitempty"`
-	LockedUntil                time.Time `json:"lockedUntil,omitempty"`
-	CreatedAt                  time.Time `json:"createdAt"`
-	UpdatedAt                  time.Time `json:"updatedAt"`
-	LastLoginAt                time.Time `json:"lastLoginAt,omitempty"`
+	// Phase 4 : identités fédérées liées, facteur préféré (USER_AUTH).
+	Identities     []IdentiteLiee `json:"identities,omitempty"`
+	FacteurPrefere string         `json:"facteurPrefere,omitempty"`
+	FailedLogins   int            `json:"failedLogins,omitempty"`
+	LockedUntil    time.Time      `json:"lockedUntil,omitempty"`
+	CreatedAt      time.Time      `json:"createdAt"`
+	UpdatedAt      time.Time      `json:"updatedAt"`
+	LastLoginAt    time.Time      `json:"lastLoginAt,omitempty"`
 }
 
 type Code struct {
@@ -142,6 +156,7 @@ type RefreshToken struct {
 	ClientID  string    `json:"clientId"`
 	ExpiresAt time.Time `json:"expiresAt"`
 	Revoked   bool      `json:"revoked,omitempty"`
+	Scope     string    `json:"scope,omitempty"` // scope OAuth d'origine (phase 4)
 	CreatedAt time.Time `json:"createdAt"`
 }
 
@@ -159,6 +174,19 @@ type SessionChallenge struct {
 	SRPBPriveEnc   string `json:"srpBPriveEnc,omitempty"`
 	SRPSecretBlock string `json:"srpSecretBlock,omitempty"`
 	DeviceKey      string `json:"deviceKey,omitempty"`
+	// Phase 4 : état libre du challenge (custom, OTP, WebAuthn).
+	Etat   map[string]string `json:"etat,omitempty"`
+	Rounds int               `json:"rounds,omitempty"`
+}
+
+// IdentiteLiee : identité externe fédérée rattachée à un utilisateur.
+type IdentiteLiee struct {
+	ProviderName string    `json:"providerName"`
+	ProviderType string    `json:"providerType,omitempty"`
+	UserID       string    `json:"userId"`
+	Issuer       string    `json:"issuer,omitempty"`
+	Primary      bool      `json:"primary,omitempty"`
+	DateCreated  time.Time `json:"dateCreated,omitempty"`
 }
 
 // SchemaAttribut : attribut personnalisé custom:* d'un pool (phase 3).

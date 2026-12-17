@@ -12,9 +12,9 @@ Le minimum SAML pour les applications d'entreprise, en simulation locale.
 
 ## Tâches
 
-- [ ] P4-L2-F03-T1 (Basse) — Métadonnées SAML locales et réponse d'authentification simulée
-- [ ] P4-L2-F03-T2 (Basse) — Mapping d'attributs SAML vers le pool
-- [ ] P4-L2-F03-T3 (Basse) — Documentation explicite des limites de la simulation
+- [x] P4-L2-F03-T1 (Basse) — Métadonnées SAML locales et réponse d'authentification simulée
+- [x] P4-L2-F03-T2 (Basse) — Mapping d'attributs SAML vers le pool
+- [x] P4-L2-F03-T3 (Basse) — Documentation explicite des limites de la simulation
 
 ## Critère de fin
 

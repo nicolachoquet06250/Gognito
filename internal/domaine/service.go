@@ -3,6 +3,7 @@ package domaine
 import (
 	"encoding/base64"
 	"fmt"
+	"net/http"
 	"sort"
 	"strings"
 	"time"
@@ -11,7 +12,9 @@ import (
 // LivraisonCode est appelée à chaque émission de code local (logs/SMTP/UI).
 type LivraisonCode struct {
 	PoolID, Username, Type, Code, Destination string
-	ExpiresAt                                 time.Time
+	// Message personnalisé par le webhook CustomMessage (phase 4).
+	Message   string
+	ExpiresAt time.Time
 }
 
 type Service struct {
@@ -29,6 +32,8 @@ type Service struct {
 	MaxEchecsConnexion  int           // défaut 10, 0 = désactivé
 	DureeVerrouillage   time.Duration // défaut 5 min
 	LivrerCode          func(LivraisonCode)
+	// Client HTTP des webhooks triggers (phase 4, injectable en test).
+	WebhookClient *http.Client
 }
 
 func (s *Service) appliquerDefauts() {
@@ -136,7 +141,7 @@ func (s *Service) EmettreCode(u *Utilisateur, typ string) (map[string]any, error
 	n := (uint32(brut[0])<<24 | uint32(brut[1])<<16 | uint32(brut[2])<<8 | uint32(brut[3])) % 1_000_000
 	code := fmt.Sprintf("%06d", n)
 	ttl := s.CodeConfirmationTTL
-	if typ == "reset" || typ == "sms" || strings.HasPrefix(typ, "verify:") {
+	if typ == "reset" || typ == "sms" || typ == "email-otp" || typ == "sms-otp" || strings.HasPrefix(typ, "verify:") {
 		ttl = s.CodeResetTTL
 	}
 	maintenant := s.Horloge.Maintenant()
@@ -147,16 +152,20 @@ func (s *Service) EmettreCode(u *Utilisateur, typ string) (map[string]any, error
 		return nil, err
 	}
 	attribut, medium := "email", "EMAIL"
-	if typ == "sms" || typ == "verify:phone_number" {
+	if typ == "sms" || typ == "sms-otp" || typ == "verify:phone_number" {
 		attribut, medium = "phone_number", "SMS"
 	}
 	destination := u.Attributes[attribut]
 	if destination == "" {
 		destination = u.Username
 	}
+	message := ""
+	if pool, err := s.Stockage.GetPool(u.PoolID); err == nil && pool != nil {
+		message = s.webhookCustomMessage(pool, u, typ, code)
+	}
 	if s.LivrerCode != nil {
 		s.LivrerCode(LivraisonCode{PoolID: u.PoolID, Username: u.Username, Type: typ,
-			Code: code, Destination: destination, ExpiresAt: enreg.ExpiresAt})
+			Code: code, Destination: destination, Message: message, ExpiresAt: enreg.ExpiresAt})
 	}
 	return map[string]any{
 		"Destination": destination, "DeliveryMedium": medium, "AttributeName": attribut,
@@ -199,6 +208,15 @@ type Inscription struct {
 }
 
 func (s *Service) SignUp(clientID, secretHash, username, motDePasse string, attributs map[string]string) (*Inscription, error) {
+	return s.signUpInterne(clientID, secretHash, username, motDePasse, attributs, true)
+}
+
+// SignUpHotee : inscription depuis les pages hébergées (serveur appelant).
+func (s *Service) SignUpHotee(clientID, username, motDePasse string, attributs map[string]string) (*Inscription, error) {
+	return s.signUpInterne(clientID, "", username, motDePasse, attributs, false)
+}
+
+func (s *Service) signUpInterne(clientID, secretHash, username, motDePasse string, attributs map[string]string, verifierSecret bool) (*Inscription, error) {
 	client, pool, err := s.ClientEtPool(clientID)
 	if err != nil {
 		return nil, err
@@ -207,8 +225,10 @@ func (s *Service) SignUp(clientID, secretHash, username, motDePasse string, attr
 	if username == "" || motDePasse == "" {
 		return nil, ErrInvalidParam("Username and Password are required")
 	}
-	if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
-		return nil, err
+	if verifierSecret {
+		if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
+			return nil, err
+		}
 	}
 	if err := ValiderPolitique(pool.PasswordPolicy, motDePasse); err != nil {
 		return nil, err
@@ -235,6 +255,12 @@ func (s *Service) SignUp(clientID, secretHash, username, motDePasse string, attr
 		}
 		return nil, Err("UsernameExistsException", "User already exists")
 	}
+	// Trigger pre-signup (phase 4) : refus bloquant, auto-confirmation.
+	reponseTrigger, err := s.webhookPreSignUp(pool, clientID, username, attributs)
+	if err != nil {
+		return nil, err
+	}
+	autoConfirme := reponseTrigger != nil && reponseTrigger["autoConfirmUser"] == true
 	sub, err := s.uuid()
 	if err != nil {
 		return nil, err
@@ -242,18 +268,33 @@ func (s *Service) SignUp(clientID, secretHash, username, motDePasse string, attr
 	if attributs == nil {
 		attributs = map[string]string{}
 	}
+	if reponseTrigger != nil && reponseTrigger["autoVerifyEmail"] == true && attributs["email"] != "" {
+		attributs["email_verified"] = "true"
+	}
+	if reponseTrigger != nil && reponseTrigger["autoVerifyPhone"] == true && attributs["phone_number"] != "" {
+		attributs["phone_number_verified"] = "true"
+	}
 	if attributs["email"] == "" && strings.Contains(username, "@") {
 		attributs["email"] = username
 	}
 	attributs["sub"] = sub
 	maintenant := s.Horloge.Maintenant()
-	u := &Utilisateur{Sub: sub, PoolID: pool.ID, Username: username, Status: "UNCONFIRMED",
+	statut := "UNCONFIRMED"
+	if autoConfirme {
+		statut = "CONFIRMED"
+	}
+	u := &Utilisateur{Sub: sub, PoolID: pool.ID, Username: username, Status: statut,
 		Enabled: true, Attributes: attributs, CreatedAt: maintenant, UpdatedAt: maintenant}
 	if err := s.definirMotDePasse(u, motDePasse); err != nil {
 		return nil, err
 	}
 	if err := s.Stockage.PutUtilisateur(u); err != nil {
 		return nil, err
+	}
+	if autoConfirme {
+		s.webhookPostConfirmation(pool, clientID, u)
+		return &Inscription{Sub: sub, Confirmed: true, Livraison: map[string]any{
+			"Destination": username, "DeliveryMedium": "EMAIL", "AttributeName": "email"}}, nil
 	}
 	livraison, err := s.EmettreCode(u, "confirmation")
 	if err != nil {
@@ -268,13 +309,21 @@ func (s *Service) argon() ParamsArgon {
 }
 
 func (s *Service) ConfirmSignUp(clientID, secretHash, username, code string) error {
+	return s.confirmSignUpInterne(clientID, secretHash, username, code, true)
+}
+func (s *Service) ConfirmSignUpHotee(clientID, username, code string) error {
+	return s.confirmSignUpInterne(clientID, "", username, code, false)
+}
+func (s *Service) confirmSignUpInterne(clientID, secretHash, username, code string, verifierSecret bool) error {
 	client, pool, err := s.ClientEtPool(clientID)
 	if err != nil {
 		return err
 	}
 	username = NormaliserUsername(username)
-	if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
-		return err
+	if verifierSecret {
+		if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
+			return err
+		}
 	}
 	u, err := s.utilisateur(pool.ID, username)
 	if err != nil {
@@ -291,7 +340,11 @@ func (s *Service) ConfirmSignUp(clientID, secretHash, username, code string) err
 		u.Attributes["email_verified"] = "true"
 	}
 	u.UpdatedAt = s.Horloge.Maintenant()
-	return s.Stockage.PutUtilisateur(u)
+	if err := s.Stockage.PutUtilisateur(u); err != nil {
+		return err
+	}
+	s.webhookPostConfirmation(pool, clientID, u)
+	return nil
 }
 
 func (s *Service) ResendConfirmationCode(clientID, secretHash, username string) (map[string]any, error) {
@@ -320,24 +373,39 @@ func (s *Service) ResendConfirmationCode(clientID, secretHash, username string) 
 }
 
 func (s *Service) ForgotPassword(clientID, secretHash, username string) (map[string]any, error) {
+	return s.forgotPasswordInterne(clientID, secretHash, username, true)
+}
+func (s *Service) ForgotPasswordHotee(clientID, username string) (map[string]any, error) {
+	return s.forgotPasswordInterne(clientID, "", username, false)
+}
+func (s *Service) forgotPasswordInterne(clientID, secretHash, username string, verifierSecret bool) (map[string]any, error) {
 	client, pool, err := s.ClientEtPool(clientID)
 	if err != nil {
 		return nil, err
 	}
 	username = NormaliserUsername(username)
-	if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
-		return nil, err
+	if verifierSecret {
+		if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
+			return nil, err
+		}
 	}
 	u, err := s.resoudreIdentifiant(pool, username)
 	if err != nil {
 		return nil, err
 	}
 	if u == nil {
-		if preventEnumeration(client, pool) {
-			// Réponse indistinguable, aucun code émis.
-			return map[string]any{"Destination": username, "DeliveryMedium": "EMAIL", "AttributeName": "email"}, nil
+		migre, err := s.migrerUtilisateur(pool, client.ID, username, "", "UserMigration_ForgotPassword")
+		if err != nil {
+			return nil, err
 		}
-		return nil, ErrUserNotFound()
+		if migre == nil {
+			if preventEnumeration(client, pool) {
+				// Réponse indistinguable, aucun code émis.
+				return map[string]any{"Destination": username, "DeliveryMedium": "EMAIL", "AttributeName": "email"}, nil
+			}
+			return nil, ErrUserNotFound()
+		}
+		u = migre
 	}
 	if u.Status == "UNCONFIRMED" {
 		return nil, ErrInvalidParam("Cannot reset password for the user as there is no registered/verified email or phone_number")
@@ -346,13 +414,21 @@ func (s *Service) ForgotPassword(clientID, secretHash, username string) (map[str
 }
 
 func (s *Service) ConfirmForgotPassword(clientID, secretHash, username, code, nouveau string) error {
+	return s.confirmForgotPasswordInterne(clientID, secretHash, username, code, nouveau, true)
+}
+func (s *Service) ConfirmForgotPasswordHotee(clientID, username, code, nouveau string) error {
+	return s.confirmForgotPasswordInterne(clientID, "", username, code, nouveau, false)
+}
+func (s *Service) confirmForgotPasswordInterne(clientID, secretHash, username, code, nouveau string, verifierSecret bool) error {
 	client, pool, err := s.ClientEtPool(clientID)
 	if err != nil {
 		return err
 	}
 	username = NormaliserUsername(username)
-	if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
-		return err
+	if verifierSecret {
+		if err := s.VerifierSecretHash(client, username, secretHash); err != nil {
+			return err
+		}
 	}
 	u, err := s.utilisateur(pool.ID, username)
 	if err != nil {
@@ -531,10 +607,19 @@ func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, p
 			return nil, err
 		}
 		if u == nil {
-			if preventEnumeration(client, pool) {
-				return nil, ErrNotAuthorized("Incorrect username or password.")
+			// Migration progressive (phase 4) : le webhook vérifie le
+			// mot de passe à l'extérieur et crée le compte local.
+			migre, err := s.migrerUtilisateur(pool, client.ID, username, params["PASSWORD"], "UserMigration_Authentication")
+			if err != nil {
+				return nil, err
 			}
-			return nil, ErrUserNotFound()
+			if migre == nil {
+				if preventEnumeration(client, pool) {
+					return nil, ErrNotAuthorized("Incorrect username or password.")
+				}
+				return nil, ErrUserNotFound()
+			}
+			u = migre
 		}
 		maintenant := s.Horloge.Maintenant()
 		if s.MaxEchecsConnexion > 0 && maintenant.Before(u.LockedUntil) {
@@ -560,6 +645,9 @@ func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, p
 		}
 		if u.Status == "RESET_REQUIRED" {
 			return nil, Err("PasswordResetRequiredException", "Password reset required for the user")
+		}
+		if err := s.webhookPreAuth(pool, client.ID, u); err != nil {
+			return nil, err
 		}
 		return s.apresMotDePasse(u, client, pool, params["DEVICE_KEY"])
 	case "USER_SRP_AUTH":
@@ -628,6 +716,22 @@ func (s *Service) initiateAuthInterne(client *Client, pool *Pool, flux string, p
 			return nil, err
 		}
 		return &ResultatAuth{Jetons: jetons}, nil
+	case "USER_AUTH":
+		username := NormaliserUsername(params["USERNAME"])
+		if verifierSecret {
+			if err := s.VerifierSecretHash(client, username, params["SECRET_HASH"]); err != nil {
+				return nil, err
+			}
+		}
+		return s.demarrerUSERAuth(client, pool, params)
+	case "CUSTOM_AUTH":
+		username := NormaliserUsername(params["USERNAME"])
+		if verifierSecret {
+			if err := s.VerifierSecretHash(client, username, params["SECRET_HASH"]); err != nil {
+				return nil, err
+			}
+		}
+		return s.demarrerCustomAuth(client, pool, params)
 	default:
 		return nil, ErrInvalidParam("Invalid AuthFlow: " + flux)
 	}
@@ -716,6 +820,7 @@ func (s *Service) challengeSMS(u *Utilisateur, client *Client) (*ResultatAuth, e
 // emettreApresAuth émet les jetons et, si le suivi d'appareil est actif
 // sans appareil connu, enregistre un nouvel appareil à confirmer.
 func (s *Service) emettreApresAuth(u *Utilisateur, client *Client, pool *Pool, deviceKey string) (*ResultatAuth, error) {
+	s.webhookPostAuth(pool, client.ID, u)
 	u.LastLoginAt = s.Horloge.Maintenant()
 	_ = s.Stockage.PutUtilisateur(u)
 	jetons, err := s.EmettreJetons(u, client, true)
@@ -732,6 +837,10 @@ func (s *Service) emettreApresAuth(u *Utilisateur, client *Client, pool *Pool, d
 }
 
 func (s *Service) creerSession(u *Utilisateur, client *Client, challenge string) (string, error) {
+	return s.creerSessionEtat(u, client, challenge, nil, 0)
+}
+
+func (s *Service) creerSessionEtat(u *Utilisateur, client *Client, challenge string, etat map[string]string, rounds int) (string, error) {
 	s.appliquerDefauts()
 	// Nettoyage opportuniste des sessions expirées.
 	if sessions, err := s.Stockage.ListSessions(); err == nil {
@@ -749,6 +858,7 @@ func (s *Service) creerSession(u *Utilisateur, client *Client, challenge string)
 	err = s.Stockage.PutSession(&SessionChallenge{
 		Hash: HashSHA256(brut), PoolID: u.PoolID, Sub: u.Sub, ClientID: client.ID,
 		Challenge: challenge, ExpiresAt: maintenant.Add(s.SessionTTL), CreatedAt: maintenant,
+		Etat: etat, Rounds: rounds,
 	})
 	return brut, err
 }
@@ -927,6 +1037,74 @@ func (s *Service) respondToAuthChallenge(clientID, challenge, session string, re
 		u.TOTPEnabled = true
 		_ = s.Stockage.PutUtilisateur(u)
 		return s.emettreApresAuth(u, client, pool, reponses["DEVICE_KEY"])
+	case "SELECT_CHALLENGE":
+		choix := reponses["ANSWER"]
+		if choix == "" {
+			choix = reponses["CHALLENGE"]
+		}
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		disponibles := s.FacteursDisponibles(u)
+		for _, f := range disponibles {
+			if f == choix {
+				return s.demarrerFacteur(u, client, pool, choix)
+			}
+		}
+		return nil, ErrInvalidParam("Challenge " + choix + " is not available for this user")
+	case "EMAIL_OTP", "SMS_OTP":
+		typ, cle := "email-otp", "EMAIL_OTP_CODE"
+		if challenge == "SMS_OTP" {
+			typ, cle = "sms-otp", "SMS_OTP_CODE"
+		}
+		code := reponses[cle]
+		if code == "" {
+			code = reponses["ANSWER"]
+		}
+		if err := s.VerifierCode(u, typ, code); err != nil {
+			sess.Attempts++
+			if sess.Attempts >= s.MaxTentativesCode {
+				_ = s.Stockage.DeleteSession(sess.Hash)
+				return nil, ErrLimitExceeded()
+			}
+			_ = s.Stockage.PutSession(sess)
+			return nil, err
+		}
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		if err := s.webhookPreAuth(pool, client.ID, u); err != nil {
+			return nil, err
+		}
+		return s.emettreApresAuth(u, client, pool, reponses["DEVICE_KEY"])
+	case "PASSWORD":
+		if !VerifierMotDePasse(reponses["PASSWORD"], u.PasswordHash) {
+			sess.Attempts++
+			if sess.Attempts >= s.MaxTentativesCode {
+				_ = s.Stockage.DeleteSession(sess.Hash)
+				return nil, ErrLimitExceeded()
+			}
+			_ = s.Stockage.PutSession(sess)
+			return nil, ErrNotAuthorized("Incorrect username or password.")
+		}
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		if err := s.webhookPreAuth(pool, client.ID, u); err != nil {
+			return nil, err
+		}
+		return s.apresMotDePasse(u, client, pool, reponses["DEVICE_KEY"])
+	case "WEB_AUTHN":
+		if err := s.verifierAssertionWebAuthn(sess, u, reponses); err != nil {
+			sess.Attempts++
+			if sess.Attempts >= s.MaxTentativesCode {
+				_ = s.Stockage.DeleteSession(sess.Hash)
+				return nil, ErrLimitExceeded()
+			}
+			_ = s.Stockage.PutSession(sess)
+			return nil, err
+		}
+		_ = s.Stockage.DeleteSession(sess.Hash)
+		if err := s.webhookPreAuth(pool, client.ID, u); err != nil {
+			return nil, err
+		}
+		return s.emettreApresAuth(u, client, pool, reponses["DEVICE_KEY"])
+	case "CUSTOM_CHALLENGE":
+		return s.repondreCustom(sess, u, client, pool, reponses)
 	default:
 		return nil, ErrInvalidParam("Unsupported challenge: " + challenge)
 	}

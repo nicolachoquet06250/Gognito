@@ -12,9 +12,9 @@ Personnaliser les codes et migrer des utilisateurs à la connexion.
 
 ## Tâches
 
-- [ ] P4-L3-F03-T1 (Basse) — Webhook CustomMessage pour les codes de confirmation/reset
-- [ ] P4-L3-F03-T2 (Basse) — Webhook UserMigration : mot de passe vérifié à l'extérieur puis compte créé localement
-- [ ] P4-L3-F03-T3 (Basse) — Tests migration réussie, refusée, utilisateur déjà présent
+- [x] P4-L3-F03-T1 (Basse) — Webhook CustomMessage pour les codes de confirmation/reset
+- [x] P4-L3-F03-T2 (Basse) — Webhook UserMigration : mot de passe vérifié à l'extérieur puis compte créé localement
+- [x] P4-L3-F03-T3 (Basse) — Tests migration réussie, refusée, utilisateur déjà présent
 
 ## Critère de fin
 

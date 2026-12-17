@@ -12,9 +12,9 @@ Credentials AWS temporaires factices mais bien formés pour les tests.
 
 ## Tâches
 
-- [ ] P4-L4-F02-T1 (Basse) — Credentials temporaires locaux avec expiration, jamais acceptés par AWS
-- [ ] P4-L4-F02-T2 (Basse) — Rôles simulés selon groupes/claims du jeton
-- [ ] P4-L4-F02-T3 (Basse) — Documentation explicite du caractère factice
+- [x] P4-L4-F02-T1 (Basse) — Credentials temporaires locaux avec expiration, jamais acceptés par AWS
+- [x] P4-L4-F02-T2 (Basse) — Rôles simulés selon groupes/claims du jeton
+- [x] P4-L4-F02-T3 (Basse) — Documentation explicite du caractère factice
 
 ## Critère de fin
 

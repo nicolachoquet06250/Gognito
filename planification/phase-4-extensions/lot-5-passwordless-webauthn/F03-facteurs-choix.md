@@ -12,9 +12,9 @@ GetUserAuthFactors et préférences entre mot de passe, OTP et passkey.
 
 ## Tâches
 
-- [ ] P4-L5-F03-T1 (Basse) — GetUserAuthFactors reflétant les facteurs enrôlés
-- [ ] P4-L5-F03-T2 (Basse) — Préférences de connexion par utilisateur, visibles dans l'IHM
-- [ ] P4-L5-F03-T3 (Basse) — Tests de cohérence après enrôlement/retrait de chaque facteur
+- [x] P4-L5-F03-T1 (Basse) — GetUserAuthFactors reflétant les facteurs enrôlés
+- [x] P4-L5-F03-T2 (Basse) — Préférences de connexion par utilisateur, visibles dans l'IHM
+- [x] P4-L5-F03-T3 (Basse) — Tests de cohérence après enrôlement/retrait de chaque facteur
 
 ## Critère de fin
 

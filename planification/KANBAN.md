@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 246/311 tâches terminées · 0 en cours · 54/83 fonctionnalités terminées**
+**Global : 289/311 tâches terminées · 1 en cours · 67/83 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -118,13 +118,15 @@ kanban
 
 ## Phase 4 — Extensions
 
-0/45 tâches terminées · 0 en cours · 0/15 fonctionnalités terminées
+43/45 tâches terminées · 1 en cours · 13/15 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
+  doing[En cours]
     P4-L1-F01[P4-L1-F01 · Moyenne · Pages de connexion hébergées · 3 tâches]
     P4-L1-F02[P4-L1-F02 · Moyenne · OAuth2 authorization code, PKCE, userinfo, logout · 4 tâches]
+  done[Terminé]
     P4-L2-F01[P4-L2-F01 · Moyenne · Fournisseur d'identité OIDC simulé · 3 tâches]
     P4-L3-F01[P4-L3-F01 · Moyenne · Webhooks pre-signup, post-confirmation, pre/post-auth · 3 tâches]
     P4-L4-F01[P4-L4-F01 · Moyenne · GetId et GetOpenIdToken · 3 tâches]
@@ -138,13 +140,11 @@ kanban
     P4-L4-F02[P4-L4-F02 · Basse · GetCredentialsForIdentity simulé · 3 tâches]
     P4-L4-F03[P4-L4-F03 · Basse · Rôles simulés par groupe et claim · 2 tâches]
     P4-L5-F03[P4-L5-F03 · Basse · Choix et préférences de facteurs modernes · 3 tâches]
-  doing[En cours]
-  done[Terminé]
 ```
 
 ## Tâches — En cours
 
-_Aucune._
+- [P4-L1-F01-T1](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) (Moyenne) — Domaine local du pool et pages login/signup/mot de passe oublié en Vue 3
 
 ## Tâches — Terminé
 
@@ -394,3 +394,46 @@ _Aucune._
 - [P3-L3-F04-T1](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — AdminDeleteUserAttributes avec effets sur les claims
 - [P3-L3-F04-T2](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — AdminGetDevice, AdminListDevices, AdminForgetDevice, AdminUpdateDeviceStatus
 - [P3-L3-F04-T3](phase-3-fidelite-etendue/lot-3-admin-etendu/F04-admin-attributs-appareils.md) (Basse) — Tests de cohérence avec les opérations client équivalentes
+- [P4-L1-F01-T2](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) (Moyenne) — Personnalisation minimale : nom, logo, couleurs du pool
+- [P4-L1-F01-T3](phase-4-extensions/lot-1-hosted-ui-oidc/F01-pages-hebergees.md) (Moyenne) — Parcours hébergé complet avec MFA TOTP
+- [P4-L1-F02-T1](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) (Moyenne) — Endpoints /oauth2/authorize, /oauth2/token, /oauth2/userInfo, /logout, découverte OIDC
+- [P4-L1-F02-T2](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) (Moyenne) — Authorization code + PKCE, clients publics et confidentiels, scopes et resource servers
+- [P4-L1-F02-T4](phase-4-extensions/lot-1-hosted-ui-oidc/F02-oauth2-oidc.md) (Moyenne) — Refresh token OAuth : émission, rotation et révocation testées
+- [P4-L2-F01-T1](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) (Moyenne) — IdP OIDC local avec utilisateurs de test configurables
+- [P4-L2-F01-T2](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) (Moyenne) — Connexion fédérée vers un pool : création/liaison automatique selon règles du pool
+- [P4-L2-F01-T3](phase-4-extensions/lot-2-federation-simulee/F01-idp-oidc-simule.md) (Moyenne) — Claims mappés vers les attributs du pool
+- [P4-L3-F01-T1](phase-4-extensions/lot-3-triggers-webhooks/F01-webhooks-cycle-vie.md) (Moyenne) — Configuration des webhooks par pool, payloads au format des triggers Cognito
+- [P4-L3-F01-T2](phase-4-extensions/lot-3-triggers-webhooks/F01-webhooks-cycle-vie.md) (Moyenne) — Pre-signup pouvant refuser ou auto-confirmer, post-confirmation, pre/post-authentication
+- [P4-L3-F01-T3](phase-4-extensions/lot-3-triggers-webhooks/F01-webhooks-cycle-vie.md) (Moyenne) — Timeouts et erreurs de webhook : comportement documenté et testé
+- [P4-L4-F01-T1](phase-4-extensions/lot-4-identity-pools-simules/F01-getid-openid.md) (Moyenne) — Identity pools locaux configurables, GetId avec logins (jeton du clone)
+- [P4-L4-F01-T2](phase-4-extensions/lot-4-identity-pools-simules/F01-getid-openid.md) (Moyenne) — GetOpenIdToken signé et vérifiable localement
+- [P4-L4-F01-T3](phase-4-extensions/lot-4-identity-pools-simules/F01-getid-openid.md) (Moyenne) — Identités invitées configurables
+- [P4-L5-F01-T1](phase-4-extensions/lot-5-passwordless-webauthn/F01-otp-email-sms.md) (Moyenne) — InitiateAuth USER_AUTH avec EMAIL_OTP/SMS_OTP, codes livrés localement
+- [P4-L5-F01-T2](phase-4-extensions/lot-5-passwordless-webauthn/F01-otp-email-sms.md) (Moyenne) — Choix du facteur SELECT_CHALLENGE et préférences utilisateur
+- [P4-L5-F01-T3](phase-4-extensions/lot-5-passwordless-webauthn/F01-otp-email-sms.md) (Moyenne) — Tests parcours complet et codes expirés
+- [P4-L5-F02-T1](phase-4-extensions/lot-5-passwordless-webauthn/F02-webauthn-passkeys.md) (Moyenne) — Start/CompleteWebAuthnRegistration, List/DeleteWebAuthnCredential
+- [P4-L5-F02-T2](phase-4-extensions/lot-5-passwordless-webauthn/F02-webauthn-passkeys.md) (Moyenne) — Challenge WEB_AUTHN à la connexion, vérification des assertions
+- [P4-L5-F02-T3](phase-4-extensions/lot-5-passwordless-webauthn/F02-webauthn-passkeys.md) (Moyenne) — Tests avec authentificateur virtuel, IHM de gestion des clés
+- [P4-L1-F03-T1](phase-4-extensions/lot-1-hosted-ui-oidc/F03-clients-oauth-scopes.md) (Basse) — Callback/logout URLs validées strictement, erreurs OAuth fidèles
+- [P4-L1-F03-T2](phase-4-extensions/lot-1-hosted-ui-oidc/F03-clients-oauth-scopes.md) (Basse) — Scopes personnalisés des resource servers dans les jetons
+- [P4-L1-F03-T3](phase-4-extensions/lot-1-hosted-ui-oidc/F03-clients-oauth-scopes.md) (Basse) — Écran de consentement local désactivable pour les tests
+- [P4-L2-F02-T1](phase-4-extensions/lot-2-federation-simulee/F02-liaison-comptes.md) (Basse) — Liaison d'une identité externe à un utilisateur existant
+- [P4-L2-F02-T2](phase-4-extensions/lot-2-federation-simulee/F02-liaison-comptes.md) (Basse) — Déliaison et effets sur les connexions suivantes
+- [P4-L2-F02-T3](phase-4-extensions/lot-2-federation-simulee/F02-liaison-comptes.md) (Basse) — Tests liaison, conflit d'email, déliaison
+- [P4-L2-F03-T1](phase-4-extensions/lot-2-federation-simulee/F03-saml-simule.md) (Basse) — Métadonnées SAML locales et réponse d'authentification simulée
+- [P4-L2-F03-T2](phase-4-extensions/lot-2-federation-simulee/F03-saml-simule.md) (Basse) — Mapping d'attributs SAML vers le pool
+- [P4-L2-F03-T3](phase-4-extensions/lot-2-federation-simulee/F03-saml-simule.md) (Basse) — Documentation explicite des limites de la simulation
+- [P4-L3-F02-T1](phase-4-extensions/lot-3-triggers-webhooks/F02-custom-challenge.md) (Basse) — InitiateAuth CUSTOM_AUTH et enchaînement de challenges piloté par webhook
+- [P4-L3-F02-T2](phase-4-extensions/lot-3-triggers-webhooks/F02-custom-challenge.md) (Basse) — Sessions de challenge réutilisées, limite de rounds
+- [P4-L3-F02-T3](phase-4-extensions/lot-3-triggers-webhooks/F02-custom-challenge.md) (Basse) — Exemple de challenge question/réponse fourni et testé
+- [P4-L3-F03-T1](phase-4-extensions/lot-3-triggers-webhooks/F03-custom-message-migration.md) (Basse) — Webhook CustomMessage pour les codes de confirmation/reset
+- [P4-L3-F03-T2](phase-4-extensions/lot-3-triggers-webhooks/F03-custom-message-migration.md) (Basse) — Webhook UserMigration : mot de passe vérifié à l'extérieur puis compte créé localement
+- [P4-L3-F03-T3](phase-4-extensions/lot-3-triggers-webhooks/F03-custom-message-migration.md) (Basse) — Tests migration réussie, refusée, utilisateur déjà présent
+- [P4-L4-F02-T1](phase-4-extensions/lot-4-identity-pools-simules/F02-credentials-temporaires.md) (Basse) — Credentials temporaires locaux avec expiration, jamais acceptés par AWS
+- [P4-L4-F02-T2](phase-4-extensions/lot-4-identity-pools-simules/F02-credentials-temporaires.md) (Basse) — Rôles simulés selon groupes/claims du jeton
+- [P4-L4-F02-T3](phase-4-extensions/lot-4-identity-pools-simules/F02-credentials-temporaires.md) (Basse) — Documentation explicite du caractère factice
+- [P4-L4-F03-T1](phase-4-extensions/lot-4-identity-pools-simules/F03-roles-simules.md) (Basse) — Règles de mapping groupe/claim → rôle, visibles dans l'IHM
+- [P4-L4-F03-T2](phase-4-extensions/lot-4-identity-pools-simules/F03-roles-simules.md) (Basse) — Tests de résolution de rôle par utilisateur et par groupe
+- [P4-L5-F03-T1](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) (Basse) — GetUserAuthFactors reflétant les facteurs enrôlés
+- [P4-L5-F03-T2](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) (Basse) — Préférences de connexion par utilisateur, visibles dans l'IHM
+- [P4-L5-F03-T3](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) (Basse) — Tests de cohérence après enrôlement/retrait de chaque facteur

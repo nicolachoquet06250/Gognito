@@ -87,8 +87,22 @@ type Jetons struct {
 	ExpiresIn                          int
 }
 
-// EmettreJetons crée id + access (+ refresh si demandé) pour l'utilisateur.
+// OptionsJetons : variantes phase 4 (OAuth scopes/nonce, client_credentials).
+type OptionsJetons struct {
+	AvecRefresh bool
+	Scope       string // scope access explicite (sinon scopeAccess)
+	Nonce       string
+	SansIDToken bool   // client_credentials : access token seul
+	SubAccess   string // sub access explicite (client_credentials)
+}
+
 func (s *Service) EmettreJetons(u *Utilisateur, client *Client, avecRefresh bool) (*Jetons, error) {
+	return s.EmettreJetonsOptions(u, client, OptionsJetons{AvecRefresh: avecRefresh})
+}
+
+// EmettreJetonsOptions crée id + access (+ refresh si demandé).
+func (s *Service) EmettreJetonsOptions(u *Utilisateur, client *Client, opts OptionsJetons) (*Jetons, error) {
+	avecRefresh := opts.AvecRefresh
 	cle, kid, err := s.ClePool(u.PoolID)
 	if err != nil {
 		return nil, err
@@ -119,19 +133,39 @@ func (s *Service) EmettreJetons(u *Utilisateur, client *Client, avecRefresh bool
 	if len(u.Groups) > 0 {
 		idClaims["cognito:groups"] = u.Groups
 	}
+	if len(u.Identities) > 0 {
+		ids := make([]map[string]any, 0, len(u.Identities))
+		for _, id := range u.Identities {
+			ids = append(ids, map[string]any{
+				"userId": id.UserID, "providerName": id.ProviderName,
+				"providerType": id.ProviderType, "issuer": id.Issuer,
+				"primary": id.Primary, "dateCreated": id.DateCreated.UnixMilli()})
+		}
+		idClaims["identities"] = ids
+	}
+	if opts.Nonce != "" {
+		idClaims["nonce"] = opts.Nonce
+	}
 	accessClaims := map[string]any{
 		"sub": u.Sub, "client_id": client.ID, "iss": iss,
 		"exp": maintenant.Add(time.Duration(accessTTL) * time.Minute).Unix(),
 		"iat": maintenant.Unix(), "auth_time": maintenant.Unix(),
-		"token_use": "access", "scope": scopeAccess(client),
+		"token_use": "access", "scope": scopeOuDefaut(client, opts.Scope),
 		"username": u.Username, "jti": jti, "version": 2,
 	}
 	if len(u.Groups) > 0 {
 		accessClaims["cognito:groups"] = u.Groups
 	}
-	idToken, err := signerJWT(cle, kid, idClaims)
-	if err != nil {
-		return nil, err
+	if opts.SubAccess != "" {
+		accessClaims["sub"] = opts.SubAccess
+	}
+	idToken := ""
+	if !opts.SansIDToken {
+		var err error
+		idToken, err = signerJWT(cle, kid, idClaims)
+		if err != nil {
+			return nil, err
+		}
 	}
 	accessToken, err := signerJWT(cle, kid, accessClaims)
 	if err != nil {
@@ -149,7 +183,7 @@ func (s *Service) EmettreJetons(u *Utilisateur, client *Client, avecRefresh bool
 		}
 		if err := s.Stockage.PutRefresh(&RefreshToken{
 			Hash: HashSHA256(brut), PoolID: u.PoolID, Sub: u.Sub, ClientID: client.ID,
-			ExpiresAt: maintenant.Add(time.Duration(refreshTTL) * 24 * time.Hour), CreatedAt: maintenant,
+			ExpiresAt: maintenant.Add(time.Duration(refreshTTL) * 24 * time.Hour), CreatedAt: maintenant, Scope: opts.Scope,
 		}); err != nil {
 			return nil, err
 		}
@@ -236,4 +270,26 @@ func scopeAccess(client *Client) string {
 		}
 	}
 	return strings.Join(scopes, " ")
+}
+
+func scopeOuDefaut(client *Client, scope string) string {
+	if scope != "" {
+		return scope
+	}
+	return scopeAccess(client)
+}
+
+// ValiderIdToken vérifie un id token du clone (identity pools, userInfo).
+func (s *Service) ValiderIdToken(token string) (map[string]any, error) {
+	return s.validerJWT(token, "id")
+}
+
+// SignerJWTPool signe des claims arbitraires avec la clé d'un pool
+// (IdP simulé, GetOpenIdToken) : émetteur à la charge de l'appelant.
+func (s *Service) SignerJWTPool(poolID string, claims map[string]any) (string, error) {
+	cle, kid, err := s.ClePool(poolID)
+	if err != nil {
+		return "", err
+	}
+	return signerJWT(cle, kid, claims)
 }

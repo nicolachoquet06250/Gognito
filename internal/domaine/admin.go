@@ -63,6 +63,10 @@ type OptionsPool struct {
 	DeviceChallenge               bool
 	DeviceOnlyRemembered          bool
 	SmsMFAEnabled                 bool
+	LambdaWebhooks                map[string]string
+	WebhookTimeoutMs              int
+	HostedUILogoURL               string
+	HostedUICouleur               string
 }
 
 func (s *Service) CreateUserPool(o OptionsPool) (*Pool, error) {
@@ -103,6 +107,10 @@ func (s *Service) CreateUserPool(o OptionsPool) (*Pool, error) {
 		DeviceChallenge:               o.DeviceChallenge,
 		DeviceOnlyRemembered:          o.DeviceOnlyRemembered,
 		SmsMFAEnabled:                 o.SmsMFAEnabled,
+		LambdaWebhooks:                o.LambdaWebhooks,
+		WebhookTimeoutMs:              o.WebhookTimeoutMs,
+		HostedUILogoURL:               o.HostedUILogoURL,
+		HostedUICouleur:               o.HostedUICouleur,
 		CreatedAt:                     maintenant, UpdatedAt: maintenant,
 	}
 	if err := s.Stockage.PutPool(pool); err != nil {
@@ -201,6 +209,18 @@ func (s *Service) UpdateUserPool(poolID string, o OptionsPool) (*Pool, error) {
 	if o.SmsMFAEnabled {
 		pool.SmsMFAEnabled = true
 	}
+	if o.LambdaWebhooks != nil {
+		pool.LambdaWebhooks = o.LambdaWebhooks
+	}
+	if o.WebhookTimeoutMs > 0 {
+		pool.WebhookTimeoutMs = o.WebhookTimeoutMs
+	}
+	if o.HostedUILogoURL != "" {
+		pool.HostedUILogoURL = o.HostedUILogoURL
+	}
+	if o.HostedUICouleur != "" {
+		pool.HostedUICouleur = o.HostedUICouleur
+	}
 	pool.UpdatedAt = s.Horloge.Maintenant()
 	return pool, s.Stockage.PutPool(pool)
 }
@@ -232,7 +252,7 @@ func (s *Service) DeleteUserPool(poolID string) error {
 			_ = s.Stockage.DeleteSession(sess.Hash)
 		}
 	}
-	for _, kind := range []string{kindAppareil, kindJobImport, kindDomaine, kindResourceServer, kindIdP} {
+	for _, kind := range []string{kindAppareil, kindJobImport, kindDomaine, kindResourceServer, kindIdP, kindCodeOAuth, kindSessionHotee, kindCodeIdP, kindWebAuthn, kindWebAuthnAttente} {
 		if objets, err := s.Stockage.ListObjets(kind, poolID); err == nil {
 			_ = objets
 		}
@@ -259,12 +279,16 @@ type OptionsClient struct {
 	RefreshTokenRotation       *bool
 	AllowedOAuthScopes         []string
 	SupportedIdentityProviders []string
+	CallbackURLs               []string
+	LogoutURLs                 []string
+	AllowedOAuthFlows          []string
+	OAuthConsentement          *bool
 }
 
 var fluxConnus = map[string]bool{
 	"ALLOW_USER_PASSWORD_AUTH": true, "ALLOW_REFRESH_TOKEN_AUTH": true,
 	"ALLOW_USER_SRP_AUTH": true, "ALLOW_ADMIN_USER_PASSWORD_AUTH": true,
-	"ALLOW_CUSTOM_AUTH": true,
+	"ALLOW_CUSTOM_AUTH": true, "ALLOW_USER_AUTH": true,
 }
 
 func validerFlows(flows []string) error {
@@ -308,7 +332,12 @@ func (s *Service) CreateUserPoolClient(poolID string, o OptionsClient) (*Client,
 		PreventUserExistenceErrors: o.PreventUserExistenceErrors,
 		AllowedOAuthScopes:         o.AllowedOAuthScopes,
 		SupportedIdentityProviders: o.SupportedIdentityProviders,
-		CreatedAt:                  maintenant, UpdatedAt: maintenant}
+		CallbackURLs:               o.CallbackURLs, LogoutURLs: o.LogoutURLs,
+		AllowedOAuthFlows: o.AllowedOAuthFlows,
+		CreatedAt:         maintenant, UpdatedAt: maintenant}
+	if o.OAuthConsentement != nil {
+		client.OAuthConsentement = *o.OAuthConsentement
+	}
 	if o.RefreshTokenRotation != nil {
 		client.RefreshTokenRotation = *o.RefreshTokenRotation
 	}
@@ -394,6 +423,18 @@ func (s *Service) UpdateUserPoolClient(poolID, clientID string, o OptionsClient)
 	}
 	if o.SupportedIdentityProviders != nil {
 		client.SupportedIdentityProviders = o.SupportedIdentityProviders
+	}
+	if o.CallbackURLs != nil {
+		client.CallbackURLs = o.CallbackURLs
+	}
+	if o.LogoutURLs != nil {
+		client.LogoutURLs = o.LogoutURLs
+	}
+	if o.AllowedOAuthFlows != nil {
+		client.AllowedOAuthFlows = o.AllowedOAuthFlows
+	}
+	if o.OAuthConsentement != nil {
+		client.OAuthConsentement = *o.OAuthConsentement
 	}
 	client.UpdatedAt = s.Horloge.Maintenant()
 	return client, s.Stockage.PutClient(client)

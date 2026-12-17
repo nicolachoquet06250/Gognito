@@ -12,9 +12,9 @@ Passwordless par code à usage unique, livré localement.
 
 ## Tâches
 
-- [ ] P4-L5-F01-T1 (Moyenne) — InitiateAuth USER_AUTH avec EMAIL_OTP/SMS_OTP, codes livrés localement
-- [ ] P4-L5-F01-T2 (Moyenne) — Choix du facteur SELECT_CHALLENGE et préférences utilisateur
-- [ ] P4-L5-F01-T3 (Moyenne) — Tests parcours complet et codes expirés
+- [x] P4-L5-F01-T1 (Moyenne) — InitiateAuth USER_AUTH avec EMAIL_OTP/SMS_OTP, codes livrés localement
+- [x] P4-L5-F01-T2 (Moyenne) — Choix du facteur SELECT_CHALLENGE et préférences utilisateur
+- [x] P4-L5-F01-T3 (Moyenne) — Tests parcours complet et codes expirés
 
 ## Critère de fin
 

@@ -12,9 +12,9 @@ AdminLinkProviderForUser et AdminDisableProviderForUser.
 
 ## Tâches
 
-- [ ] P4-L2-F02-T1 (Basse) — Liaison d'une identité externe à un utilisateur existant
-- [ ] P4-L2-F02-T2 (Basse) — Déliaison et effets sur les connexions suivantes
-- [ ] P4-L2-F02-T3 (Basse) — Tests liaison, conflit d'email, déliaison
+- [x] P4-L2-F02-T1 (Basse) — Liaison d'une identité externe à un utilisateur existant
+- [x] P4-L2-F02-T2 (Basse) — Déliaison et effets sur les connexions suivantes
+- [x] P4-L2-F02-T3 (Basse) — Tests liaison, conflit d'email, déliaison
 
 ## Critère de fin
 
