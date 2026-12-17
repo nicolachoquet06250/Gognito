@@ -289,16 +289,26 @@ func (s *Service) ConnexionHotee(clientID, username, motDePasse string) (*Result
 }
 
 func (s *Service) RepondreHotee(clientID, challenge, session string, reponses map[string]string) (*ResultatAuth, *Utilisateur, error) {
+	// L'utilisateur de la session hébergée est celui lié au challenge
+	// validé (sess.Sub), jamais le username soumis dans le formulaire :
+	// sinon un attaquant authentifié pourrait usurper un autre compte
+	// du pool en changeant le champ username (revue PR #5, P1).
+	// Capturé avant respondToAuthChallenge, qui consomme la session.
+	var u *Utilisateur
+	if sess, err := s.Stockage.GetSession(HashSHA256(session)); err == nil && sess != nil {
+		u, _ = s.Stockage.GetUtilisateurParSub(sess.Sub)
+	}
 	res, err := s.respondToAuthChallenge(clientID, challenge, session, reponses, false)
 	if err != nil {
 		return nil, nil, err
 	}
-	client, pool, err := s.ClientEtPool(clientID)
-	_ = client
-	if err != nil {
-		return nil, nil, err
+	if u == nil {
+		return nil, nil, ErrNotAuthorized("Invalid session for the user, session is expired.")
 	}
-	u, _ := s.resoudreIdentifiant(pool, NormaliserUsername(reponses["USERNAME"]))
+	// Recharger l'état à jour (statut, MFA) de ce même utilisateur.
+	if frais, err := s.Stockage.GetUtilisateurParSub(u.Sub); err == nil && frais != nil {
+		u = frais
+	}
 	return res, u, nil
 }
 

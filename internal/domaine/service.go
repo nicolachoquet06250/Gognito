@@ -934,6 +934,13 @@ func (s *Service) respondToAuthChallenge(clientID, challenge, session string, re
 		u.FailedLogins = 0
 		u.LockedUntil = time.Time{}
 		_ = s.Stockage.PutUtilisateur(u)
+		// Le webhook PreAuthentication bloquant s'applique aussi au SRP,
+		// pas seulement au mot de passe en clair (revue PR #5) ; les
+		// autres flux (OTP, WebAuthn, PASSWORD, CUSTOM_AUTH) l'invoquent
+		// déjà à leur point d'authentification.
+		if err := s.webhookPreAuth(pool, client.ID, u); err != nil {
+			return nil, err
+		}
 		return s.apresMotDePasse(u, client, pool, reponses["DEVICE_KEY"])
 	case "NEW_PASSWORD_REQUIRED":
 		nouveau := reponses["NEW_PASSWORD"]

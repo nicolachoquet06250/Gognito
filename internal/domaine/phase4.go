@@ -526,16 +526,17 @@ func (s *Service) SetIdentityPoolRoles(id, authRole, unauthRole string, regles [
 func (s *Service) validerLogins(ip *IdentityPool, logins map[string]string) (sub, issuer string, groupes []string, claims map[string]string, err error) {
 	claims = map[string]string{}
 	for iss, token := range logins {
-		if len(ip.Providers) > 0 {
-			autorise := false
-			for _, p := range ip.Providers {
-				if p.ProviderName == iss {
-					autorise = true
-				}
+		// Fournisseurs configurés pour cet issuer (revue PR #5) :
+		// l'audience du token doit correspondre au ClientId configuré,
+		// un token émis pour un autre client du même pool est refusé.
+		var fournisseurs []FournisseurIdentityPool
+		for _, p := range ip.Providers {
+			if p.ProviderName == iss {
+				fournisseurs = append(fournisseurs, p)
 			}
-			if !autorise {
-				return "", "", nil, nil, ErrInvalidParam("Login provider " + iss + " is not configured for this identity pool")
-			}
+		}
+		if len(ip.Providers) > 0 && len(fournisseurs) == 0 {
+			return "", "", nil, nil, ErrInvalidParam("Login provider " + iss + " is not configured for this identity pool")
 		}
 		bruts, err := s.ValiderIdToken(token)
 		if err != nil {
@@ -543,6 +544,18 @@ func (s *Service) validerLogins(ip *IdentityPool, logins map[string]string) (sub
 		}
 		if bruts["iss"] != iss {
 			return "", "", nil, nil, ErrNotAuthorized("Invalid login token issuer")
+		}
+		if len(fournisseurs) > 0 {
+			aud, _ := bruts["aud"].(string)
+			audienceOK := false
+			for _, p := range fournisseurs {
+				if p.ClientID == "" || p.ClientID == aud {
+					audienceOK = true
+				}
+			}
+			if !audienceOK {
+				return "", "", nil, nil, ErrNotAuthorized("Invalid login token audience")
+			}
 		}
 		sub, _ = bruts["sub"].(string)
 		issuer = iss
@@ -619,11 +632,21 @@ func (s *Service) GetOpenIdToken(identityID string, logins map[string]string) (s
 		if err != nil {
 			return "", nil, err
 		}
-		if idn.Sub != "" && sub != idn.Sub {
+		if sub == "" {
+			return "", nil, ErrNotAuthorized("Invalid login token")
+		}
+		if idn.Sub != "" && (sub != idn.Sub || (idn.Issuer != "" && issuer != idn.Issuer)) {
 			return "", nil, ErrNotAuthorized("Login does not match identity")
 		}
 		idn.Sub, idn.Issuer, idn.Groups, idn.Claims = sub, issuer, groupes, claims
 		_ = s.putObjet(kindIdentite, idn.ID, "", idn)
+	} else if idn.Sub != "" {
+		// Un IdentityId connu n'est pas une preuve de connexion : sans
+		// Logins valides, pas de token authentifié ni de credentials
+		// au rôle authentifié (revue PR #5).
+		return "", nil, ErrNotAuthorized("Logins are required for an authenticated identity")
+	} else if !ip.AllowUnauthenticated {
+		return "", nil, ErrNotAuthorized("Unauthenticated identities are not allowed for this identity pool")
 	}
 	maintenant := s.Horloge.Maintenant()
 	amr := []string{"unauthenticated"}

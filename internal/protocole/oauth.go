@@ -411,6 +411,10 @@ func (s *Serveur) postForgotConfirm(w http.ResponseWriter, r *http.Request) {
 // --- OAuth2 authorize / token / userInfo / logout ---
 
 func (s *Serveur) authorize(w http.ResponseWriter, r *http.Request) {
+	s.authorizeInterne(w, r, false)
+}
+
+func (s *Serveur) authorizeInterne(w http.ResponseWriter, r *http.Request, consentementValide bool) {
 	q := r.URL.Query()
 	clientID := q.Get("client_id")
 	client, pool := s.poolClient(clientID)
@@ -488,7 +492,10 @@ func (s *Serveur) authorize(w http.ResponseWriter, r *http.Request) {
 	}
 	// Consentement simulé (désactivable par client).
 	if client.OAuthConsentement {
-		consenti := false
+		// consentementValide : approbation explicite de la soumission
+		// courante, honorée immédiatement sans attendre le cookie de
+		// réponse (revue PR #5).
+		consenti := consentementValide
 		if cookie, err := r.Cookie("gognito_consent_" + clientID); err == nil && cookie.Value == u.Sub {
 			consenti = true
 		}
@@ -530,6 +537,7 @@ func (s *Serveur) postAuthorizeConsent(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, cible.String(), http.StatusFound)
 		return
 	}
+	approuve := false
 	client, _ := s.poolClient(q.Get("client_id"))
 	if client != nil {
 		if cookie, err := r.Cookie(cookieSessionHotee); err == nil {
@@ -537,11 +545,12 @@ func (s *Serveur) postAuthorizeConsent(w http.ResponseWriter, r *http.Request) {
 				http.SetCookie(w, &http.Cookie{
 					Name: "gognito_consent_" + client.ID, Value: u.Sub, Path: "/",
 					HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: 8 * 3600})
+				approuve = true
 			}
 		}
 	}
 	r.URL.RawQuery = q.Encode()
-	s.authorize(w, r)
+	s.authorizeInterne(w, r, approuve)
 }
 
 func (s *Serveur) delivrerOAuth(w http.ResponseWriter, r *http.Request, client *domaine.Client, pool *domaine.Pool, u *domaine.Utilisateur, q url.Values, scope string) {

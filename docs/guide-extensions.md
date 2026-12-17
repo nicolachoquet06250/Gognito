@@ -104,8 +104,11 @@ Protocole `cognito-identity` sur le même port
 `DeleteIdentityPool`, `SetIdentityPoolRoles`, `GetIdentityPoolRoles`,
 `GetId`, `GetOpenIdToken`, `GetCredentialsForIdentity`.
 
-`GetId` vérifie les ID tokens des providers configurés et donne une
-identité stable ; invités selon `AllowUnauthenticatedIdentities`.
+`GetId` vérifie les ID tokens des providers configurés (audience =
+`ClientId` du provider) et donne une identité stable ; invités selon
+`AllowUnauthenticatedIdentities`. Pour une identité authentifiée,
+`GetOpenIdToken` et `GetCredentialsForIdentity` exigent des `Logins`
+valides : un `IdentityId` connu seul ne suffit pas.
 `GetOpenIdToken` émet un JWT signé localement (vérifiable avec la clé
 locale). `GetCredentialsForIdentity` renvoie des **credentials
 temporaires factices** au format AWS (`ASIA…`, expiration 1 h) :
@@ -129,8 +132,9 @@ WebAuthn est **réel** (stdlib uniquement, CBOR/COSE décodés à la
 main) : `StartWebAuthnRegistration` / `CompleteWebAuthnRegistration`
 (attestations `none` et `packed` vérifiées, clés EC P-256, RSA,
 Ed25519), `ListWebAuthnCredentials`, `DeleteWebAuthnCredential`,
-challenge `WEB_AUTHN` avec vérification d'assertion (RP ID, présence
-utilisateur, signature, compteur). Réponse attendue dans
+challenge `WEB_AUTHN` avec vérification d'assertion (RP ID, origine
+exactement celle de l'endpoint configuré — un autre port localhost est
+refusé —, présence utilisateur, signature, compteur). Réponse attendue dans
 `ChallengeResponses.CREDENTIAL` (JSON PublicKeyCredential en
 base64url). Limites : pas de chaîne de confiance FIDO/MDS, pas
 d'attestation `tpm`/`android-key`/`apple`.

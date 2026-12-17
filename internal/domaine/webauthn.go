@@ -322,7 +322,17 @@ type reponseClientData struct {
 	Origin    string `json:"origin"`
 }
 
-func analyserClientData(brut []byte, typ, challenge string) error {
+// origineAttendue : l'origine de confiance est exactement celle de
+// l'endpoint configuré (schéma + hôte + port). Un autre port localhost
+// partage le même RP ID mais est une autre origine : refusé (revue PR #5).
+func (s *Service) origineAttendue() string {
+	if u, err := url.Parse(s.Endpoint); err == nil && u.Scheme != "" && u.Host != "" {
+		return u.Scheme + "://" + u.Host
+	}
+	return "http://localhost:9229"
+}
+
+func (s *Service) analyserClientData(brut []byte, typ, challenge string) error {
 	var cd reponseClientData
 	if json.Unmarshal(brut, &cd) != nil {
 		return ErrInvalidParam("Invalid clientDataJSON")
@@ -332,6 +342,9 @@ func analyserClientData(brut []byte, typ, challenge string) error {
 	}
 	if cd.Challenge != challenge {
 		return ErrNotAuthorized("WebAuthn challenge mismatch")
+	}
+	if cd.Origin != s.origineAttendue() {
+		return ErrNotAuthorized("WebAuthn origin mismatch: " + cd.Origin)
 	}
 	return nil
 }
@@ -388,7 +401,7 @@ func (s *Service) CompleteWebAuthnRegistration(accessToken, credentialJSON strin
 			return nil, ErrInvalidParam("Invalid clientDataJSON encoding")
 		}
 	}
-	if err := analyserClientData(clientData, "webauthn.create", attente.Challenge); err != nil {
+	if err := s.analyserClientData(clientData, "webauthn.create", attente.Challenge); err != nil {
 		return nil, err
 	}
 	attBrut, err := base64.RawURLEncoding.DecodeString(cred.Response.AttestationObject)
@@ -542,7 +555,7 @@ func (s *Service) verifierAssertionWebAuthn(sess *SessionChallenge, u *Utilisate
 	if err != nil {
 		return ErrInvalidParam("Invalid clientDataJSON encoding")
 	}
-	if err := analyserClientData(clientData, "webauthn.get", sess.Etat["challenge"]); err != nil {
+	if err := s.analyserClientData(clientData, "webauthn.get", sess.Etat["challenge"]); err != nil {
 		return err
 	}
 	authData, err := decoder(cred.Response.AuthenticatorData)
