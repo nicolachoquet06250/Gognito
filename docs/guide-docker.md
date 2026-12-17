@@ -6,14 +6,12 @@ non-root (`65534`), port 9229, healthcheck intégré
 appartient à l'utilisateur non-root dans l'image : un volume nommé
 monté dessus hérite de cette propriété et SQLite peut y créer la base.
 
-> **État de validation** : Docker est absent de la VM de développement
-> où ces scripts ont été écrits. Rien de ce guide n'y a été exécuté
-> contre un vrai démon Docker ; la logique API des tests (login seedé,
-> inscription, confirmation, SIGTERM) a été validée contre le binaire
-> local, et les scripts sortent proprement en code 3 « non exécuté »
-> sans Docker. La première validation Docker réelle se fait chez
-> Nicolas ou en CI (`ci/docker.yml`, à copier dans
-> `.github/workflows/`).
+> **État de validation** : validé en CI le 2026-12-17 par le tag
+> `v1.0.0` — workflows Release et Docker verts (build multi-arch,
+> tests conteneur, budget taille), image publique sur GHCR :
+> `ghcr.io/nicolachoquet06250/gognito:1.0.0` et `:latest`.
+> Docker reste absent de la VM de développement où ces scripts ont
+> été écrits : ils y sortent proprement en code 3 « non exécuté ».
 
 ## Construire
 

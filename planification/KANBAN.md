@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 313/324 tâches terminées · 0 en cours · 82/87 fonctionnalités terminées**
+**Global : 318/324 tâches terminées · 0 en cours · 84/87 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -24,14 +24,13 @@ kanban
 
 ## Phase 1 — MVP drop-in
 
-116/123 tâches terminées · 0 en cours · 26/28 fonctionnalités terminées
+119/123 tâches terminées · 0 en cours · 27/28 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
     P1-L7-F03[P1-L7-F03 · Critique · Acceptation ArduinoBlock Studio sans mode dev · 4 tâches]
   doing[En cours]
-    P1-L7-F01[P1-L7-F01 · Critique · Image Docker scratch et compose d'exemple · 5 tâches]
   done[Terminé]
     P1-L1-F01[P1-L1-F01 · Critique · Configuration, logs structurés, healthz · 4 tâches]
     P1-L1-F02[P1-L1-F02 · Critique · Routeur AWS JSON 1.1 et erreurs AWS · 6 tâches]
@@ -49,6 +48,7 @@ kanban
     P1-L5-F01[P1-L5-F01 · Critique · AssociateSoftwareToken et VerifySoftwareToken · 4 tâches]
     P1-L5-F03[P1-L5-F03 · Critique · Challenges SOFTWARE_TOKEN_MFA et MFA_SETUP · 4 tâches]
     P1-L6-F01[P1-L6-F01 · Critique · API interne /_ui/api et garde-fous · 4 tâches]
+    P1-L7-F01[P1-L7-F01 · Critique · Image Docker scratch et compose d'exemple · 5 tâches]
     P1-L7-F02[P1-L7-F02 · Critique · Tests de conformité du MVP · 4 tâches]
     P1-L2-F03[P1-L2-F03 · Haute · Livraison locale : logs, Mailpit, /_dev/codes · 5 tâches]
     P1-L3-F03[P1-L3-F03 · Haute · GetUser et DeleteUser · 4 tâches]
@@ -144,16 +144,16 @@ kanban
 
 ## Phase 6 — phase-6-release-1-0
 
-11/13 tâches terminées · 0 en cours · 3/4 fonctionnalités terminées
+13/13 tâches terminées · 0 en cours · 4/4 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
   doing[En cours]
-    P6-L2-F01[P6-L2-F01 · Haute · Workflow de release et image GHCR · 3 tâches]
   done[Terminé]
     P6-L1-F01[P6-L1-F01 · Haute · Binaires multi-plateformes reproductibles · 4 tâches]
     P6-L1-F02[P6-L1-F02 · Haute · CHANGELOG et notes de release · 2 tâches]
+    P6-L2-F01[P6-L2-F01 · Haute · Workflow de release et image GHCR · 3 tâches]
     P6-L3-F01[P6-L3-F01 · Moyenne · Durcissement release et docs d'installation · 4 tâches]
 ```
 
@@ -268,6 +268,9 @@ _Aucune._
 - [P1-L6-F01-T4](phase-1-mvp-drop-in/lot-6-ihm-socle/F01-api-interne-ihm.md) (Critique) — Tests d'API interne : lecture, actions simples, désactivation
 - [P1-L7-F01-T1](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) (Critique) — Dockerfile multi-étapes : build front, build Go, image scratch non-root, HEALTHCHECK /healthz
 - [P1-L7-F01-T2](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) (Critique) — Compose d'exemple : clone + Mailpit + seed en lecture seule + volume optionnel
+- [P1-L7-F01-T3](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) (Critique) — Multi-architecture amd64/arm64 si publication, sinon build local documenté
+- [P1-L7-F01-T4](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) (Critique) — Tests Docker : démarrage seedé, persistance volume, mode éphémère, arrêt propre
+- [P1-L7-F01-T5](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) (Critique) — Taille d'image mesurée et gardée sous un budget fixé en CI
 - [P1-L7-F02-T1](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Tests d'intégration HTTP des 14 opérations P1, formes de réponses et d'erreurs
 - [P1-L7-F02-T2](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Test SDK AWS Go v2 contre le clone (endpoint seul changé)
 - [P1-L7-F02-T3](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) (Critique) — Test client HTTP brut reproduisant les appels ArduinoBlock, vérification JWKS incluse
@@ -472,6 +475,8 @@ _Aucune._
 - [P6-L1-F02-T1](phase-6-release-1-0/lot-1-packaging/F02-changelog-notes.md) (Haute) — VERSION 1.0.0 et CHANGELOG.md Keep a Changelog avec limites connues
 - [P6-L1-F02-T2](phase-6-release-1-0/lot-1-packaging/F02-changelog-notes.md) (Haute) — docs/release-1.0.0.md : notes prêtes à coller, démarrage en 1 minute
 - [P6-L2-F01-T1](phase-6-release-1-0/lot-2-publication/F01-workflow-release.md) (Haute) — ci/release.yml prêt à copier : tag v* → tests, artefacts, release GitHub, image GHCR multi-arch
+- [P6-L2-F01-T2](phase-6-release-1-0/lot-2-publication/F01-workflow-release.md) (Haute) — Copie de ci/release.yml dans .github/workflows/ par Nicolas (permission workflows absente du connecteur)
+- [P6-L2-F01-T3](phase-6-release-1-0/lot-2-publication/F01-workflow-release.md) (Haute) — Tag v1.0.0 et publication de la release par Nicolas
 - [P6-L3-F01-T1](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — Audit des défauts : dev codes/reset off, UI token, rate limit, logs sans secrets
 - [P6-L3-F01-T2](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — En-têtes de sécurité sur toutes les réponses, test de régression
 - [P6-L3-F01-T3](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — gognito -version et --help propres

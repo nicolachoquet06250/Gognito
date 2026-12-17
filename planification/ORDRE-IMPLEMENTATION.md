@@ -28,7 +28,7 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 21 | [P1-L5-F01 — AssociateSoftwareToken et VerifySoftwareToken](phase-1-mvp-drop-in/lot-5-mfa-totp/F01-associate-verify-totp.md) | Critique | P1 / L5 | 4/4 | Terminé |
 | 22 | [P1-L5-F03 — Challenges SOFTWARE_TOKEN_MFA et MFA_SETUP](phase-1-mvp-drop-in/lot-5-mfa-totp/F03-challenge-totp-setup.md) | Critique | P1 / L5 | 4/4 | Terminé |
 | 23 | [P1-L6-F01 — API interne /_ui/api et garde-fous](phase-1-mvp-drop-in/lot-6-ihm-socle/F01-api-interne-ihm.md) | Critique | P1 / L6 | 4/4 | Terminé |
-| 24 | [P1-L7-F01 — Image Docker scratch et compose d'exemple](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) | Critique | P1 / L7 | 2/5 | En cours |
+| 24 | [P1-L7-F01 — Image Docker scratch et compose d'exemple](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F01-image-docker-compose.md) | Critique | P1 / L7 | 5/5 | Terminé |
 | 25 | [P1-L7-F02 — Tests de conformité du MVP](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F02-tests-conformite-mvp.md) | Critique | P1 / L7 | 4/4 | Terminé |
 | 26 | [P1-L7-F03 — Acceptation ArduinoBlock Studio sans mode dev](phase-1-mvp-drop-in/lot-7-docker-et-acceptation-mvp/F03-acceptation-arduinoblock.md) | Critique | P1 / L7 | 0/4 | À faire |
 | 27 | [P1-L2-F03 — Livraison locale : logs, Mailpit, /_dev/codes](phase-1-mvp-drop-in/lot-2-seed-et-codes-locaux/F03-livraison-locale-codes.md) | Haute | P1 / L2 | 5/5 | Terminé |
@@ -90,5 +90,5 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 83 | [P4-L5-F03 — Choix et préférences de facteurs modernes](phase-4-extensions/lot-5-passwordless-webauthn/F03-facteurs-choix.md) | Basse | P4 / L5 | 3/3 | Terminé |
 | 84 | [P6-L1-F01 — Binaires multi-plateformes reproductibles](phase-6-release-1-0/lot-1-packaging/F01-binaires-multiplateformes.md) | Haute | P6 / L1 | 4/4 | Terminé |
 | 85 | [P6-L1-F02 — CHANGELOG et notes de release](phase-6-release-1-0/lot-1-packaging/F02-changelog-notes.md) | Haute | P6 / L1 | 2/2 | Terminé |
-| 86 | [P6-L2-F01 — Workflow de release et image GHCR](phase-6-release-1-0/lot-2-publication/F01-workflow-release.md) | Haute | P6 / L2 | 1/3 | En cours |
+| 86 | [P6-L2-F01 — Workflow de release et image GHCR](phase-6-release-1-0/lot-2-publication/F01-workflow-release.md) | Haute | P6 / L2 | 3/3 | Terminé |
 | 87 | [P6-L3-F01 — Durcissement release et docs d'installation](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) | Moyenne | P6 / L3 | 4/4 | Terminé |
