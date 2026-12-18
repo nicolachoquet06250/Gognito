@@ -4,6 +4,14 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
+## [1.1.2] — 2026-12-18
+
+### Modifié
+- Documentation : `COGNITO_LOCAL_CODE_DELIVERY` expliqué proprement
+  (section « Livraison des codes locaux » du README, valeurs `log` et
+  `log,smtp`, variables SMTP, guide Docker et guide d'intégration
+  locale). Aucun changement de comportement.
+
 ## [1.1.1] — 2026-12-18
 
 ### Modifié
