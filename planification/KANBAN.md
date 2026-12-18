@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 334/334 tâches terminées · 0 en cours · 91/91 fonctionnalités terminées**
+**Global : 338/338 tâches terminées · 0 en cours · 92/92 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -170,6 +170,18 @@ kanban
     P7-L2-F01[P7-L2-F01 · Critique · Enregistrement WebMCP dans l'IHM Vue 3 · 3 tâches]
     P7-L3-F02[P7-L3-F02 · Critique · Preuves réelles et version 1.1.0 · 3 tâches]
     P7-L3-F01[P7-L3-F01 · Haute · Spec, ADR, guide et README · 2 tâches]
+```
+
+## Phase 8 — phase-8-ameliorations-console
+
+4/4 tâches terminées · 0 en cours · 1/1 fonctionnalités terminées
+
+```mermaid
+kanban
+  todo[À faire]
+  doing[En cours]
+  done[Terminé]
+    P8-L1-F01[P8-L1-F01 · Haute · Enrôlement TOTP dans le testeur de connexion · 4 tâches]
 ```
 
 ## Tâches — En cours
@@ -512,3 +524,7 @@ _Aucune._
 - [P7-L3-F02-T3](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F02-preuves.md) (Critique) — bash scripts/test.sh vert, VERSION 1.1.0, placeholder web/dist restauré, aucun artefact
 - [P7-L3-F01-T1](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F01-docs.md) (Haute) — SPEC-14 + ADR-0014 avec diagrammes Mermaid, index specs/ADR/docs à jour
 - [P7-L3-F01-T2](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F01-docs.md) (Haute) — docs/guide-mcp-webmcp.md (config stdio/HTTP, exemples curl, flags Chrome WebMCP), README et CHANGELOG
+- [P8-L1-F01-T1](phase-8-ameliorations-console/lot-1-testeur/F01-enrolement-totp-testeur.md) (Haute) — Endpoints testeur d'enrôlement (`/_ui/api/testeur/enrolement` + `/valider`, session MFA_SETUP ou access token volontaire) et outils MCP/WebMCP correspondants
+- [P8-L1-F01-T2](phase-8-ameliorations-console/lot-1-testeur/F01-enrolement-totp-testeur.md) (Haute) — Écran d'enrôlement du testeur : QR code otpauth (uqr, SVG local), secret copiable, code à 6 chiffres, erreur sans perte du secret/session, libellés FR/EN ; bouton d'activation volontaire après connexion si MFA optionnel
+- [P8-L1-F01-T3](phase-8-ameliorations-console/lot-1-testeur/F01-enrolement-totp-testeur.md) (Haute) — Tests Go (flux MFA_SETUP complet + volontaire OPTIONAL) et Vitest (parcours mocké, code faux puis jetons)
+- [P8-L1-F01-T4](phase-8-ameliorations-console/lot-1-testeur/F01-enrolement-totp-testeur.md) (Haute) — Guide d'administration pas à pas « Activer la double authentification », CHANGELOG

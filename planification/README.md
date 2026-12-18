@@ -7,7 +7,7 @@
 
 ## Synthèse
 
-**8 phases (0 à 7) · 30 lots · 91 fonctionnalités · 334 tâches** (1 fonctionnalité d'acceptation applicative retirée le 2026-12-17 : projet autonome, sans lien avec une application particulière)
+**9 phases (0 à 8) · 31 lots · 92 fonctionnalités · 338 tâches** (1 fonctionnalité d'acceptation applicative retirée le 2026-12-17 : projet autonome, sans lien avec une application particulière)
 
 | Phase | Lots | Fonctionnalités | Tâches | Objectif |
 |---|---|---|---|---|
@@ -19,9 +19,10 @@
 | [5 — Consolidation](phase-5-consolidation/README.md) | 4 | — | — | Fermer les 22 tâches restantes des phases 0-4 (regroupement, aucune tâche nouvelle). |
 | [6 — Release 1.0 et packaging](phase-6-release-1-0/README.md) | 3 | 4 | 13 | Binaires multi-plateformes reproductibles, checksums/SBOM, workflow de release prêt à copier, durcissement et docs d'installation ; publication par Nicolas. |
 | [7 — MCP et WebMCP](phase-7-mcp-et-webmcp/README.md) | 3 | 5 | 14 | Serveur MCP intégré (HTTP + stdio) et outils WebMCP dans l'IHM, catalogue unique exhaustif à parité prouvée ; version 1.1.0. |
+| [8 — Améliorations console](phase-8-ameliorations-console/README.md) | 1 | 1 | 4 | Améliorations d'usage demandées après la 1.2.1 : enrôlement TOTP dans le testeur de connexion. |
 
-Priorités des fonctionnalités : Critique 29 · Haute 21 · Moyenne 23 · Basse 10.
-Priorités des tâches : Critique 126 · Haute 82 · Moyenne 74 · Basse 29.
+Priorités des fonctionnalités : Critique 29 · Haute 22 · Moyenne 23 · Basse 10.
+Priorités des tâches : Critique 126 · Haute 86 · Moyenne 74 · Basse 29.
 
 Le **MVP** est la phase 1 (après le cadrage de la phase 0) : les
 14 opérations du MVP, JWKS, seed YAML,

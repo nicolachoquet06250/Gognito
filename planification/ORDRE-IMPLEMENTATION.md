@@ -96,3 +96,4 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 89 | [P7-L2-F01 — Enregistrement WebMCP dans l'IHM Vue 3](phase-7-mcp-et-webmcp/lot-2-outils-webmcp/F01-enregistrement-webmcp.md) | Critique | P7 / L2 | 3/3 | Terminé |
 | 90 | [P7-L3-F02 — Preuves réelles et version 1.1.0](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F02-preuves.md) | Critique | P7 / L3 | 3/3 | Terminé |
 | 91 | [P7-L3-F01 — Spec, ADR, guide et README](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F01-docs.md) | Haute | P7 / L3 | 2/2 | Terminé |
+| 92 | [P8-L1-F01 — Enrôlement TOTP dans le testeur de connexion](phase-8-ameliorations-console/lot-1-testeur/F01-enrolement-totp-testeur.md) | Haute | P8 / L1 | 4/4 | Terminé |
