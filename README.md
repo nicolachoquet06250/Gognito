@@ -145,7 +145,7 @@ conséquent/destructif. Guide complet :
 | `PORT` / `HOST` | `9229` / `127.0.0.1` | écoute (Docker : `0.0.0.0`) |
 | `DB` | `gognito.db` | fichier SQLite, ou `:memory:` éphémère |
 | `SEED` | — | fichier seed YAML appliqué au démarrage |
-| `CODE_DELIVERY` | `log` | `log`, `log,smtp` (Mailpit) |
+| `CODE_DELIVERY` | `log` | livraison des codes locaux : `log` ou `log,smtp` (voir ci-dessous) |
 | `SMTP_ADDR` / `SMTP_FROM` | `localhost:1025` | livraison SMTP locale |
 | `ENDPOINT` | `http://<host>:<port>` | base publique pour `iss` et JWKS |
 | `UI` | `on` | `off` désactive IHM et API interne |
@@ -158,9 +158,32 @@ conséquent/destructif. Guide complet :
 | `KEY` | fichier `<db>.key` (0600) | clé AES-256 base64/hex des secrets au repos |
 | `RATE_LIMIT` | `600` | requêtes/minute par opération et IP, `0` désactive (charge locale) |
 
-Les codes de confirmation/reset sont toujours dans les logs et dans
-l'IHM « Codes locaux » ; en option par email local (Mailpit) et via
-`/_dev/codes` si activé explicitement.
+### Livraison des codes locaux (`COGNITO_LOCAL_CODE_DELIVERY`)
+
+Là où le vrai Cognito envoie un email ou un SMS, Gognito doit te
+montrer les codes (confirmation d'inscription, reset de mot de passe,
+invitation, vérification d'attribut, OTP) quelque part en local.
+`COGNITO_LOCAL_CODE_DELIVERY` choisit comment :
+
+| Valeur | Effet |
+|---|---|
+| `log` (défaut) | Code dans les logs du processus/conteneur **et** dans l'écran « Codes locaux » de l'IHM. Aucun email envoyé. |
+| `log,smtp` | Idem, **plus** un email envoyé par SMTP — pensé pour [Mailpit](https://mailpit.axllent.org/) en local, pour tester le parcours email complet comme en production. `log,mailpit` est accepté comme synonyme. |
+
+Avec `log,smtp`, le serveur SMTP se règle par
+`COGNITO_LOCAL_SMTP_ADDR` (défaut `localhost:1025`, le port SMTP de
+Mailpit) et l'expéditeur par `COGNITO_LOCAL_SMTP_FROM` (défaut
+`gognito@localhost`). Le `compose.exemple.yml` active ce mode et
+démarre Mailpit (interface web sur http://localhost:8025). Si l'envoi
+SMTP échoue, un avertissement est loggé et le code reste disponible
+dans les logs et l'IHM : la livraison email ne bloque jamais le
+parcours.
+
+Image Docker lancée seule, sans variable : tu es en `log`, tes codes
+sont dans `docker logs` et dans la console. Pour les tests automatisés,
+`COGNITO_LOCAL_DEV_CODES=on` expose en plus `GET /_dev/codes`
+(désactivé par défaut). Décision d'origine :
+[ADR-0007](docs/adr/ADR-0007-codes-locaux-mailpit-logs.md).
 
 ## Limites assumées
 
