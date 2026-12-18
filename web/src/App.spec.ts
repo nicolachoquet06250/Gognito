@@ -57,7 +57,7 @@ function installerFetch() {
     ] })
     if (url.endsWith('/utilisateurs')) return reponseJson({ utilisateurs: [
       utilisateur('Marie Dupont', 'marie@exemple.fr', ['super-admin']),
-      utilisateur('Paul Martin', 'paul@exemple.fr', []),
+      utilisateur('Paul Martin', 'paul@exemple.fr', null as any), // régression : groups null ne doit pas blanchir la page
     ] })
     if (url.endsWith('/groupes')) return reponseJson({ groupes: [
       { name: 'super-admin', description: 'Admins', precedence: 1, members: 1 },
@@ -94,7 +94,7 @@ afterEach(() => {
 describe('console Gognito', () => {
   it('crée un pool via le formulaire (P2-L5-F01-T4)', async () => {
     const wrapper = await monter('/pools')
-    await bouton(wrapper, 'Nouveau groupe d’utilisateurs').trigger('click')
+    await bouton(wrapper, 'Nouvel annuaire').trigger('click')
     const champNom = wrapper.find('.modal input')
     await champNom.setValue('mon-app')
     await bouton(wrapper, 'Créer').trigger('click')

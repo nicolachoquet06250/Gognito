@@ -39,14 +39,14 @@ func (s *Serveur) uiAvance(w http.ResponseWriter, r *http.Request) {
 		idpsJSON = append(idpsJSON, reponseIdP(idp))
 	}
 	jsonUI(w, map[string]any{
-		"customAttributes":  pool.CustomAttributes,
-		"tags":              pool.Tags,
-		"aliasAttributes":   pool.AliasAttributes,
+		"customAttributes":  listeOuVide(pool.CustomAttributes),
+		"tags":              mapOuVide(pool.Tags),
+		"aliasAttributes":   listeOuVide(pool.AliasAttributes),
 		"deviceTracking":    pool.DeviceTracking,
 		"deviceChallenge":   pool.DeviceChallenge,
 		"smsMfa":            pool.SmsMFAEnabled,
 		"arn":               s.Service.ArnPool(pool),
-		"csvHeader":         entetes,
+		"csvHeader":         listeOuVide(entetes),
 		"jobs":              jobsJSON,
 		"domaines":          domainesJSON,
 		"resourceServers":   rsJSON,
@@ -80,7 +80,7 @@ func (s *Serveur) uiAjouterAttributCustom(w http.ResponseWriter, r *http.Request
 		erreurUI(w, err)
 		return
 	}
-	jsonUI(w, map[string]any{"customAttributes": schemas})
+	jsonUI(w, map[string]any{"customAttributes": listeOuVide(schemas)})
 }
 
 func (s *Serveur) uiTags(w http.ResponseWriter, r *http.Request) {
@@ -100,7 +100,7 @@ func (s *Serveur) uiTags(w http.ResponseWriter, r *http.Request) {
 		erreurUI(w, err)
 		return
 	}
-	jsonUI(w, map[string]any{"tags": pool.Tags})
+	jsonUI(w, map[string]any{"tags": mapOuVide(pool.Tags)})
 }
 
 func (s *Serveur) uiImportCSV(w http.ResponseWriter, r *http.Request) {

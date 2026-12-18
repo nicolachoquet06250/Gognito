@@ -23,9 +23,9 @@ func (s *Serveur) uiExtensions(w http.ResponseWriter, r *http.Request) {
 	clientsOAuth := []map[string]any{}
 	for _, c := range clients {
 		clientsOAuth = append(clientsOAuth, map[string]any{
-			"id": c.ID, "name": c.Name, "callbackUrls": c.CallbackURLs,
-			"logoutUrls": c.LogoutURLs, "flows": c.AllowedOAuthFlows,
-			"scopes": c.AllowedOAuthScopes, "consentement": c.OAuthConsentement,
+			"id": c.ID, "name": c.Name, "callbackUrls": listeOuVide(c.CallbackURLs),
+			"logoutUrls": listeOuVide(c.LogoutURLs), "flows": listeOuVide(c.AllowedOAuthFlows),
+			"scopes": listeOuVide(c.AllowedOAuthScopes), "consentement": c.OAuthConsentement,
 			"loginUrl": base + "/login?client_id=" + url.QueryEscape(c.ID),
 		})
 	}
@@ -78,7 +78,7 @@ func (s *Serveur) uiExtensions(w http.ResponseWriter, r *http.Request) {
 		"logoutUrl":         base + "/logout",
 		"clients":           clientsOAuth,
 		"identityProviders": idpsUI,
-		"webhooks":          pool.LambdaWebhooks,
+		"webhooks":          mapOuVide(pool.LambdaWebhooks),
 		"identityPools":     ipsUI,
 		"passkeys":          passkeys,
 	})
@@ -103,7 +103,7 @@ func (s *Serveur) uiWebhooks(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	jsonUI(w, map[string]any{"webhooks": pool.LambdaWebhooks})
+	jsonUI(w, map[string]any{"webhooks": mapOuVide(pool.LambdaWebhooks)})
 }
 
 func (s *Serveur) uiCreerIdentityPool(w http.ResponseWriter, r *http.Request) {
