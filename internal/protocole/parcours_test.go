@@ -81,7 +81,7 @@ func nouvelEnvironnement(t testing.TB, stockage domaine.Stockage) *environnement
 	if _, err := service.AppliquerSeed(seed); err != nil {
 		t.Fatal(err)
 	}
-	cfg := &config.Config{UI: true, CORSOrigin: "*", Endpoint: "http://localhost:9229", DevCodes: true}
+	cfg := &config.Config{UI: true, MCP: true, CORSOrigin: "*", Endpoint: "http://localhost:9229", DevCodes: true}
 	srv := &Serveur{Service: service, Config: cfg, Logger: slog.New(slog.NewTextHandler(io.Discard, nil)), Seed: seed}
 	service.LivrerCode = func(l domaine.LivraisonCode) {
 		env.codes = append(env.codes, l)

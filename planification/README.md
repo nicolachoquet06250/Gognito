@@ -7,7 +7,7 @@
 
 ## Synthèse
 
-**7 phases (0 à 6) · 27 lots · 86 fonctionnalités · 320 tâches** (1 fonctionnalité d'acceptation applicative retirée le 2026-12-17 : projet autonome, sans lien avec une application particulière)
+**8 phases (0 à 7) · 30 lots · 91 fonctionnalités · 334 tâches** (1 fonctionnalité d'acceptation applicative retirée le 2026-12-17 : projet autonome, sans lien avec une application particulière)
 
 | Phase | Lots | Fonctionnalités | Tâches | Objectif |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@
 | [4 — Extensions](phase-4-extensions/README.md) | 5 | 15 | 45 | À décider après la phase 2 : Hosted UI/OIDC, fédération simulée, triggers webhooks, Identity Pools, passwordless et WebAuthn. |
 | [5 — Consolidation](phase-5-consolidation/README.md) | 4 | — | — | Fermer les 22 tâches restantes des phases 0-4 (regroupement, aucune tâche nouvelle). |
 | [6 — Release 1.0 et packaging](phase-6-release-1-0/README.md) | 3 | 4 | 13 | Binaires multi-plateformes reproductibles, checksums/SBOM, workflow de release prêt à copier, durcissement et docs d'installation ; publication par Nicolas. |
+| [7 — MCP et WebMCP](phase-7-mcp-et-webmcp/README.md) | 3 | 5 | 14 | Serveur MCP intégré (HTTP + stdio) et outils WebMCP dans l'IHM, catalogue unique exhaustif à parité prouvée ; version 1.1.0. |
 
 Priorités des fonctionnalités : Critique 29 · Haute 21 · Moyenne 23 · Basse 10.
 Priorités des tâches : Critique 126 · Haute 82 · Moyenne 74 · Basse 29.

@@ -23,13 +23,14 @@ garde-fous correspondants sont spécifiés dans
 ## Organisation de la documentation
 
 - [`specs/`](specs/README.md) — spécifications fonctionnelles
-  (SPEC-00 à SPEC-13), avec identifiants d'exigences stables (`EX-…`).
+  (SPEC-00 à SPEC-14), avec identifiants d'exigences stables (`EX-…`).
 - [`adr/`](adr/README.md) — décisions d'architecture (ADR-0001 à
-  ADR-0013), chacune avec au moins un diagramme Mermaid.
+  ADR-0014), chacune avec au moins un diagramme Mermaid.
 - Guides : [administration](guide-administration.md),
   [fidélité étendue](guide-fidelite-etendue.md),
   [extensions](guide-extensions.md), [Docker](guide-docker.md),
-  [intégration locale d'une application cliente](guide-integration-locale.md).
+  [intégration locale d'une application cliente](guide-integration-locale.md),
+  [MCP et WebMCP](guide-mcp-webmcp.md).
 
 ## Statuts
 

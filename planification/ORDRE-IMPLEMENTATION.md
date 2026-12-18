@@ -91,3 +91,8 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 84 | [P6-L1-F02 — CHANGELOG et notes de release](phase-6-release-1-0/lot-1-packaging/F02-changelog-notes.md) | Haute | P6 / L1 | 2/2 | Terminé |
 | 85 | [P6-L2-F01 — Workflow de release et image GHCR](phase-6-release-1-0/lot-2-publication/F01-workflow-release.md) | Haute | P6 / L2 | 3/3 | Terminé |
 | 86 | [P6-L3-F01 — Durcissement release et docs d'installation](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) | Moyenne | P6 / L3 | 4/4 | Terminé |
+| 87 | [P7-L1-F01 — Catalogue d'outils unique et serveur MCP HTTP](phase-7-mcp-et-webmcp/lot-1-serveur-mcp/F01-catalogue-et-mcp-http.md) | Critique | P7 / L1 | 3/3 | Terminé |
+| 88 | [P7-L1-F02 — Transport stdio et sécurité locale](phase-7-mcp-et-webmcp/lot-1-serveur-mcp/F02-stdio-et-securite.md) | Critique | P7 / L1 | 3/3 | Terminé |
+| 89 | [P7-L2-F01 — Enregistrement WebMCP dans l'IHM Vue 3](phase-7-mcp-et-webmcp/lot-2-outils-webmcp/F01-enregistrement-webmcp.md) | Critique | P7 / L2 | 3/3 | Terminé |
+| 90 | [P7-L3-F02 — Preuves réelles et version 1.1.0](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F02-preuves.md) | Critique | P7 / L3 | 3/3 | Terminé |
+| 91 | [P7-L3-F01 — Spec, ADR, guide et README](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F01-docs.md) | Haute | P7 / L3 | 2/2 | Terminé |

@@ -21,3 +21,4 @@ est marquée comme telle plutôt que supprimée.
 | [SPEC-11](SPEC-11-couverture-api-phases.md) | Matrice de couverture API par phase | Toutes |
 | [SPEC-12](SPEC-12-tests-conformite.md) | Tests de conformité et critères d'acceptation | Toutes |
 | [SPEC-13](SPEC-13-ihm-web.md) | IHM web Vue 3 intégrée au binaire | 1–2 |
+| [SPEC-14](SPEC-14-mcp-webmcp.md) | Serveur MCP et outils WebMCP | 7 |

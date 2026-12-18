@@ -22,6 +22,7 @@ type Config struct {
 	SMTPFrom           string
 	LogLevel           string
 	UI                 bool
+	MCP                bool // serveur MCP (POST /mcp + stdio), phase 7
 	UIToken            string
 	DevCodes           bool
 	DevReset           bool
@@ -35,7 +36,7 @@ func DepuisEnv() (*Config, error) {
 	c := &Config{
 		Port: 9229, Host: "127.0.0.1", DB: "gognito.db",
 		CodeDelivery: "log", SMTPAddr: "localhost:1025", SMTPFrom: "gognito@localhost",
-		LogLevel: "info", UI: true, CORSOrigin: "*", RateLimitPerMinute: 600,
+		LogLevel: "info", UI: true, MCP: true, CORSOrigin: "*", RateLimitPerMinute: 600,
 	}
 	env := func(nom string) string { return os.Getenv("COGNITO_LOCAL_" + nom) }
 	if v := env("PORT"); v != "" {
@@ -79,6 +80,9 @@ func DepuisEnv() (*Config, error) {
 	}
 	var err error
 	if c.UI, err = booleen("UI", true); err != nil {
+		return nil, err
+	}
+	if c.MCP, err = booleen("MCP", true); err != nil {
 		return nil, err
 	}
 	if c.DevCodes, err = booleen("DEV_CODES", false); err != nil {

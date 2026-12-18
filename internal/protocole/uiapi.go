@@ -50,6 +50,8 @@ func (s *Serveur) apiInterne() http.Handler {
 	mux.HandleFunc("DELETE /_ui/api/identity-pools/{id}", s.uiSupprimerIdentityPool)
 	mux.HandleFunc("GET /_ui/api/seed/export", s.uiExportSeed)
 	mux.HandleFunc("POST /_ui/api/reset", s.uiReset)
+	mux.HandleFunc("GET /_ui/api/outils", s.uiOutils)
+	mux.HandleFunc("POST /_ui/api/outils/{nom}", s.uiExecuterOutil)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if s.Config.UIToken != "" && r.Header.Get("X-Gognito-UI-Token") != s.Config.UIToken {
 			http.Error(w, "jeton IHM requis", http.StatusUnauthorized)

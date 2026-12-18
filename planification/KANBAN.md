@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 318/320 tâches terminées · 0 en cours · 84/86 fonctionnalités terminées**
+**Global : 332/334 tâches terminées · 0 en cours · 89/91 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -154,6 +154,22 @@ kanban
     P6-L1-F02[P6-L1-F02 · Haute · CHANGELOG et notes de release · 2 tâches]
     P6-L2-F01[P6-L2-F01 · Haute · Workflow de release et image GHCR · 3 tâches]
     P6-L3-F01[P6-L3-F01 · Moyenne · Durcissement release et docs d'installation · 4 tâches]
+```
+
+## Phase 7 — phase-7-mcp-et-webmcp
+
+14/14 tâches terminées · 0 en cours · 5/5 fonctionnalités terminées
+
+```mermaid
+kanban
+  todo[À faire]
+  doing[En cours]
+  done[Terminé]
+    P7-L1-F01[P7-L1-F01 · Critique · Catalogue d'outils unique et serveur MCP HTTP · 3 tâches]
+    P7-L1-F02[P7-L1-F02 · Critique · Transport stdio et sécurité locale · 3 tâches]
+    P7-L2-F01[P7-L2-F01 · Critique · Enregistrement WebMCP dans l'IHM Vue 3 · 3 tâches]
+    P7-L3-F02[P7-L3-F02 · Critique · Preuves réelles et version 1.1.0 · 3 tâches]
+    P7-L3-F01[P7-L3-F01 · Haute · Spec, ADR, guide et README · 2 tâches]
 ```
 
 ## Tâches — En cours
@@ -480,3 +496,17 @@ _Aucune._
 - [P6-L3-F01-T2](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — En-têtes de sécurité sur toutes les réponses, test de régression
 - [P6-L3-F01-T3](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — gognito -version et --help propres
 - [P6-L3-F01-T4](phase-6-release-1-0/lot-3-durcissement-docs/F01-durcissement-docs.md) (Moyenne) — README installation (binaire, Docker, source), SECURITY.md, CONTRIBUTING.md
+- [P7-L1-F01-T1](phase-7-mcp-et-webmcp/lot-1-serveur-mcp/F01-catalogue-et-mcp-http.md) (Critique) — Catalogue outils.go : définitions, schémas JSON, annotations honnêtes, routage vers l'API interne + exécuteurs spéciaux
+- [P7-L1-F01-T2](phase-7-mcp-et-webmcp/lot-1-serveur-mcp/F01-catalogue-et-mcp-http.md) (Critique) — JSON-RPC 2.0 : initialize négociée, notifications 202, ping, tools/list, tools/call, erreurs -32601/-32602 et isError métier
+- [P7-L1-F01-T3](phase-7-mcp-et-webmcp/lot-1-serveur-mcp/F01-catalogue-et-mcp-http.md) (Critique) — Tests Go protocole + parité catalogue MCP = WebMCP
+- [P7-L1-F02-T1](phase-7-mcp-et-webmcp/lot-1-serveur-mcp/F02-stdio-et-securite.md) (Critique) — gognito -mcp : JSON-RPC par ligne sur stdin/stdout, logs sur stderr, seed et base comme le mode HTTP
+- [P7-L1-F02-T2](phase-7-mcp-et-webmcp/lot-1-serveur-mcp/F02-stdio-et-securite.md) (Haute) — COGNITO_LOCAL_UI_TOKEN exigé sur POST /mcp si configuré (Bearer ou X-Gognito-UI-Token), COGNITO_LOCAL_MCP=off coupe l'endpoint
+- [P7-L1-F02-T3](phase-7-mcp-et-webmcp/lot-1-serveur-mcp/F02-stdio-et-securite.md) (Haute) — Tests Go stdio par pipe et auth jeton
+- [P7-L2-F01-T1](phase-7-mcp-et-webmcp/lot-2-outils-webmcp/F01-enregistrement-webmcp.md) (Critique) — GET /_ui/api/outils + POST /_ui/api/outils/{nom} : catalogue et exécution partagés avec MCP
+- [P7-L2-F01-T2](phase-7-mcp-et-webmcp/lot-2-outils-webmcp/F01-enregistrement-webmcp.md) (Critique) — web/src/webmcp.ts : provideContext/registerTool, repli navigator.modelContext, absence gracieuse, annotations readOnly/consequential, rafraîchissement IHM
+- [P7-L2-F01-T3](phase-7-mcp-et-webmcp/lot-2-outils-webmcp/F01-enregistrement-webmcp.md) (Haute) — Tests Vitest : enregistrement mocké, replis, absence, exécution + rafraîchissement
+- [P7-L3-F02-T1](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F02-preuves.md) (Critique) — Binaire réel seedé : appels MCP HTTP (état, création annuaire, utilisateurs) et pipe stdio JSON-RPC
+- [P7-L3-F02-T2](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F02-preuves.md) (Haute) — Vérification WebMCP réelle via le pont Chrome headless sur l'IHM locale (list + appel lecture), ou limite documentée précisément
+- [P7-L3-F02-T3](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F02-preuves.md) (Critique) — bash scripts/test.sh vert, VERSION 1.1.0, placeholder web/dist restauré, aucun artefact
+- [P7-L3-F01-T1](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F01-docs.md) (Haute) — SPEC-14 + ADR-0014 avec diagrammes Mermaid, index specs/ADR/docs à jour
+- [P7-L3-F01-T2](phase-7-mcp-et-webmcp/lot-3-docs-et-preuves/F01-docs.md) (Haute) — docs/guide-mcp-webmcp.md (config stdio/HTTP, exemples curl, flags Chrome WebMCP), README et CHANGELOG

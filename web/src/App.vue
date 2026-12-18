@@ -519,6 +519,10 @@ async function charger() {
   } finally { chargement.value = false }
 }
 onMounted(charger)
+// Rafraîchissement après exécution d'un outil WebMCP (phase 7).
+const rafraichirWebMCP = () => { charger().catch(() => {}) }
+onMounted(() => window.addEventListener('gognito:rafraichir', rafraichirWebMCP))
+onUnmounted(() => window.removeEventListener('gognito:rafraichir', rafraichirWebMCP))
 const minuteurCodes = setInterval(() => { if (view.value === 'codes') charger() }, 5000)
 onUnmounted(() => { clearInterval(minuteurCodes); mediaQuery?.removeEventListener?.('change', onMedia) })
 watch(selectedPool, (p) => { if (p && p.id !== loadedPoolId) chargerPool().catch(() => {}) })

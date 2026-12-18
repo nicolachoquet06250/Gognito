@@ -79,6 +79,10 @@ func (s *Serveur) Handler() http.Handler {
 	mux.HandleFunc("POST /forgotPassword/confirm", s.postForgotConfirm)
 	mux.HandleFunc("POST /idp/", func(w http.ResponseWriter, r *http.Request) { s.routeIdP(w, r) })
 	mux.HandleFunc("POST /saml/", func(w http.ResponseWriter, r *http.Request) { s.routeSAML(w, r) })
+	if s.Config.MCP {
+		// Phase 7 : serveur MCP Streamable HTTP (SPEC-14).
+		mux.HandleFunc("POST /mcp", s.mcpHTTP)
+	}
 	if s.Config.DevCodes {
 		mux.HandleFunc("GET /_dev/codes", s.devCodes)
 	}
@@ -130,7 +134,7 @@ func (s *Serveur) Handler() http.Handler {
 // NouveauServeur conserve la signature phase 0 pour les tests existants :
 // serveur sans service métier (opération inconnue) si svc est nil.
 func NouveauServeur(ihm fs.FS) http.Handler {
-	cfg := &config.Config{UI: true, CORSOrigin: "*", Endpoint: "http://localhost:9229"}
+	cfg := &config.Config{UI: true, MCP: true, CORSOrigin: "*", Endpoint: "http://localhost:9229"}
 	s := &Serveur{Config: cfg, IHM: ihm, Logger: slog.Default()}
 	return s.Handler()
 }
@@ -142,7 +146,7 @@ func (s *Serveur) avecCORS(suivant http.Handler) http.Handler {
 			origine = "*"
 		}
 		w.Header().Set("Access-Control-Allow-Origin", origine)
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Amz-Target, Authorization, X-Amz-Date, X-Amz-Security-Token")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Amz-Target, Authorization, X-Amz-Date, X-Amz-Security-Token, X-Gognito-UI-Token, Mcp-Session-Id, MCP-Protocol-Version")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 		// Durcissement release : pages hébergées, console et API.
 		// Pas de CSP stricte : l'IHM Vue et les pages hébergées
