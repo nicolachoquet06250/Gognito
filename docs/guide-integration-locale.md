@@ -157,8 +157,10 @@ du §5, avec le côté responsable présumé (Gognito ou application).
 1. **Inscription** — créer un compte neuf depuis l'application (email
    jamais utilisé, mot de passe conforme à la politique du pool).
    Attendu : compte créé non confirmé, code de confirmation livré
-   (IHM « Codes locaux », logs Gognito, Mailpit si compose, ou
-   `/_dev/codes`).
+   (IHM « Codes locaux » et logs Gognito toujours ; Mailpit en plus si
+   `COGNITO_LOCAL_CODE_DELIVERY=log,smtp`, comme dans le compose
+   d'exemple ; ou `/_dev/codes` si activé — voir « Livraison des codes
+   locaux » dans le README).
 2. **Confirmation** — saisir le code dans l'application.
    Attendu : compte confirmé ; un code faux est refusé proprement.
 3. **Première connexion (compte neuf)** — se connecter avec le compte

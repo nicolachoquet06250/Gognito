@@ -52,6 +52,14 @@ docker run --rm -p 9229:9229 \
   gognito:latest
 ```
 
+Codes locaux : par défaut (`COGNITO_LOCAL_CODE_DELIVERY=log`), les
+codes de confirmation/reset sont dans les logs du conteneur
+(`docker logs`) et dans l'écran « Codes locaux » de l'IHM. Le compose
+d'exemple passe en `log,smtp` : les codes partent aussi par email vers
+Mailpit (http://localhost:8025), comme le parcours production.
+Détail des valeurs et variables SMTP associées : section
+« Livraison des codes locaux » du README.
+
 Modes de données (SPEC-09 EX-09-3) : `COGNITO_LOCAL_DB=:memory:`
 éphémère (tests/CI, repart du seed à chaque démarrage) ou fichier
 SQLite sur volume (défaut de l'image : `/data/gognito.db`, persistant).
