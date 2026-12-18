@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { Pool, AppClient, User, Group, LocalCode, VueEnsemble } from './data'
 import { VIEWS, type View } from './router'
+import { renderSVG } from 'uqr'
 type Lang = 'fr' | 'en'
 
 const messages: Record<Lang, Record<string, string>> = {
@@ -172,6 +173,15 @@ const messages: Record<Lang, Record<string, string>> = {
     claims_placeholder: '(connectez-vous pour voir les claims réels)',
     no_client: 'Aucune application dans cet annuaire.', login_refused: 'Connexion refusée.', code_refused: 'Code refusé.',
     new_password_note: 'Le serveur demande un nouveau mot de passe (challenge NEW_PASSWORD_REQUIRED, mot de passe temporaire). Le testeur ne gère pour l’instant que le challenge MFA : connectez-vous via votre application pour terminer ce parcours.',
+    enrolement_title: 'Activer la double authentification',
+    enrolement_help: 'Cet annuaire exige la double authentification et ce compte n’est pas encore enrôlé. Scannez le QR code avec votre application d’authentification (Google Authenticator, Aegis…), puis saisissez le code à 6 chiffres qu’elle affiche.',
+    enrolement_volontaire_help: 'Scannez le QR code avec votre application d’authentification (Google Authenticator, Aegis…), puis saisissez le code à 6 chiffres qu’elle affiche pour activer la double authentification sur ce compte.',
+    enrolement_secret: 'Ou saisissez ce secret à la main dans l’application :',
+    enrolement_copier_secret: 'Copier le secret', enrolement_copier_lien: 'Copier le lien otpauth',
+    enrolement_valider: 'Valider et terminer',
+    enrolement_activer: 'Activer la double authentification (TOTP) pour ce compte',
+    enrolement_fait: 'Double authentification activée : la prochaine connexion demandera le code de votre application.',
+    enrolement_code_refuse: 'Code refusé : vérifiez le code affiché par l’application et réessayez, le QR code reste valable.',
     seed_state: 'État du seed', seed_applied: 'Fichier appliqué au démarrage', seed_none: 'Aucun seed configuré',
     seed_desc: 'Idempotent : redémarrer ne duplique rien et n’écrase pas les mots de passe modifiés.',
     export_seed: 'Exporter le seed YAML', download_yaml: 'Télécharger le YAML', copy_yaml: 'Copier le YAML',
@@ -369,6 +379,15 @@ const messages: Record<Lang, Record<string, string>> = {
     claims_placeholder: '(sign in to see the real claims)',
     no_client: 'No app in this directory.', login_refused: 'Sign-in refused.', code_refused: 'Code refused.',
     new_password_note: 'The server asks for a new password (NEW_PASSWORD_REQUIRED challenge, temporary password). The tester currently handles only the MFA challenge: sign in through your app to finish this flow.',
+    enrolement_title: 'Enable two-factor authentication',
+    enrolement_help: 'This directory requires two-factor authentication and this account is not enrolled yet. Scan the QR code with your authenticator app (Google Authenticator, Aegis…), then enter the 6-digit code it shows.',
+    enrolement_volontaire_help: 'Scan the QR code with your authenticator app (Google Authenticator, Aegis…), then enter the 6-digit code it shows to enable two-factor authentication on this account.',
+    enrolement_secret: 'Or type this secret manually into the app:',
+    enrolement_copier_secret: 'Copy secret', enrolement_copier_lien: 'Copy otpauth link',
+    enrolement_valider: 'Validate and finish',
+    enrolement_activer: 'Enable two-factor authentication (TOTP) for this account',
+    enrolement_fait: 'Two-factor authentication enabled: the next sign-in will ask for the code from your app.',
+    enrolement_code_refuse: 'Code refused: check the code shown by the app and try again, the QR code stays valid.',
     seed_state: 'Seed state', seed_applied: 'File applied at startup', seed_none: 'No seed configured',
     seed_desc: 'Idempotent: restarting duplicates nothing and does not overwrite changed passwords.',
     export_seed: 'Export seed YAML', download_yaml: 'Download YAML', copy_yaml: 'Copy YAML',
@@ -446,12 +465,23 @@ let loadedPoolId = ''
 const testEmail = ref('nicolas@exemple.fr')
 const testPassword = ref('Owner!2026')
 const testClientId = ref('')
-const testStep = ref<'login' | 'mfa' | 'tokens'>('login')
+const testStep = ref<'login' | 'mfa' | 'enrolement' | 'tokens'>('login')
 const testCode = ref('')
 const testError = ref('')
 const testSession = ref('')
 const testChallenge = ref('SOFTWARE_TOKEN_MFA')
 const testJetons = ref<any>(null)
+const testSecret = ref('')
+const testEnrolementVolontaire = ref(false)
+const testEnrole = ref(false)
+const testOtpauth = computed(() => testSecret.value
+  ? `otpauth://totp/${encodeURIComponent(`Gognito:${testEmail.value}`)}?secret=${testSecret.value}&issuer=Gognito`
+  : '')
+const testQrSvg = computed(() => testOtpauth.value ? renderSVG(testOtpauth.value, { ecc: 'M' }) : '')
+// Enrôlement volontaire proposé après connexion si l'annuaire est en
+// MFA optionnel et que le compte n'est pas encore enrôlé.
+const testPeutEnroler = computed(() => selectedPool.value?.mfa === 'OPTIONAL' && !testEnrole.value
+  && !users.value.find((u) => u.email === testEmail.value || u.username === testEmail.value)?.mfa)
 
 const FLOW_DEFS = [
   { id: 'ALLOW_USER_PASSWORD_AUTH', label: 'flow_password', desc: 'flow_password_desc' },
@@ -1025,6 +1055,7 @@ const supprimerIdentityPool = (id: string) => extensionsAction(() => apiJson(`/_
 
 async function testLogin() {
   testError.value = ''
+  testEnrole.value = false
   if (!testClientId.value) { testError.value = t('no_client'); return }
   try {
     const res = await apiJson('/_ui/api/testeur/connexion', 'POST', {
@@ -1032,6 +1063,8 @@ async function testLogin() {
     })
     if (res.challenge === 'SOFTWARE_TOKEN_MFA' || res.challenge === 'SMS_MFA') {
       testChallenge.value = res.challenge; testSession.value = res.session; testStep.value = 'mfa'
+    } else if (res.challenge === 'MFA_SETUP') {
+      await demarrerEnrolement({ session: res.session })
     } else if (res.challenge) {
       testError.value = t('new_password_note')
     } else {
@@ -1053,6 +1086,41 @@ async function testMfa() {
     else { testJetons.value = res.jetons; testStep.value = 'tokens' }
   } catch (e: any) {
     testError.value = `${e?.erreur ?? t('code_refused')}${e?.type ? ` (${e.type})` : ''}`
+  }
+}
+// Enrôlement TOTP : session MFA_SETUP (MFA obligatoire) ou access
+// token (volontaire, MFA optionnel, après une connexion réussie).
+async function demarrerEnrolement(identite: { session?: string; accessToken?: string }) {
+  testError.value = ''
+  testCode.value = ''
+  try {
+    const res = await apiJson('/_ui/api/testeur/enrolement', 'POST', identite)
+    testSecret.value = res.secret
+    testSession.value = res.session ?? ''
+    testEnrolementVolontaire.value = !!identite.accessToken
+    testStep.value = 'enrolement'
+  } catch (e: any) {
+    testError.value = `${e?.erreur ?? t('code_refused')}${e?.type ? ` (${e.type})` : ''}`
+  }
+}
+async function validerEnrolement() {
+  testError.value = ''
+  try {
+    const res = await apiJson('/_ui/api/testeur/enrolement/valider', 'POST', {
+      clientId: testClientId.value, email: testEmail.value, code: testCode.value,
+      ...(testEnrolementVolontaire.value
+        ? { accessToken: testJetons.value?.accessToken }
+        : { session: testSession.value }),
+    })
+    testSecret.value = ''
+    testCode.value = ''
+    testEnrole.value = true
+    if (res.jetons) testJetons.value = res.jetons
+    testStep.value = 'tokens'
+    chargerPool().catch(() => {})
+  } catch (e: any) {
+    // Code faux : le secret et la session restent valables, on réessaie.
+    testError.value = `${t('enrolement_code_refuse')}${e?.type ? ` (${e.type})` : ''}`
   }
 }
 </script>
@@ -1279,7 +1347,7 @@ async function testMfa() {
       <!-- Testeur -->
       <section v-if="view === 'testeur'" class="grid two">
         <article class="card">
-          <h2>{{ testStep === 'login' ? t('login_title') : testStep === 'mfa' ? t('mfa_title') : t('login_success') }}</h2>
+          <h2>{{ testStep === 'login' ? t('login_title') : testStep === 'mfa' ? t('mfa_title') : testStep === 'enrolement' ? t('enrolement_title') : t('login_success') }}</h2>
           <template v-if="testStep === 'login'">
             <p class="muted">{{ t('tester_help') }}</p>
             <label>{{ t('client_label') }}
@@ -1299,8 +1367,24 @@ async function testMfa() {
             <p v-if="testError" class="error">{{ testError }}</p>
             <div class="row"><button class="primary" @click="testMfa">{{ t('validate') }}</button><button class="ghost" @click="testStep = 'login'">{{ t('restart') }}</button></div>
           </template>
+          <template v-else-if="testStep === 'enrolement'">
+            <p class="muted">{{ testEnrolementVolontaire ? t('enrolement_volontaire_help') : t('enrolement_help') }}</p>
+            <div class="qr-enrolement" v-html="testQrSvg"></div>
+            <p class="muted">{{ t('enrolement_secret') }}</p>
+            <p class="mono secret-enrolement">{{ testSecret }}</p>
+            <div class="row">
+              <button class="secondary small" @click="copy(testSecret, t('enrolement_copier_secret'))">{{ t('enrolement_copier_secret') }}</button>
+              <button class="secondary small" @click="copy(testOtpauth, t('enrolement_copier_lien'))">{{ t('enrolement_copier_lien') }}</button>
+            </div>
+            <label>{{ t('code_6') }}<input v-model="testCode" inputmode="numeric" maxlength="6" placeholder="123456" /></label>
+            <p v-if="testError" class="error">{{ testError }}</p>
+            <div class="row"><button class="primary" @click="validerEnrolement">{{ t('enrolement_valider') }}</button><button class="ghost" @click="testStep = 'login'; testSecret = ''">{{ t('restart') }}</button></div>
+          </template>
           <template v-else>
             <p class="ok-text">{{ t('tokens_issued') }}</p>
+            <p v-if="testEnrole" class="ok-text">{{ t('enrolement_fait') }}</p>
+            <p v-if="testPeutEnroler"><button class="secondary" @click="demarrerEnrolement({ accessToken: testJetons?.accessToken })">{{ t('enrolement_activer') }}</button></p>
+            <p v-if="testError" class="error">{{ testError }}</p>
             <p class="mono muted">JWKS : {{ jwksUrl }}</p>
             <button class="secondary" @click="testStep = 'login'; testCode = ''">{{ t('redo_test') }}</button>
           </template>
