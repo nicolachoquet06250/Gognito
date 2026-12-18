@@ -56,7 +56,7 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 49 | [P2-L6-F02 — Compatibilité Amplify sur SRP](phase-2-administration-complete/lot-6-conformite-phase-2/F02-compat-amplify-srp.md) | Haute | P2 / L6 | 2/2 | Terminé |
 | 50 | [P2-L4-F03 — AdminUserGlobalSignOut et AdminSetUserMFAPreference](phase-2-administration-complete/lot-4-auth-admin-et-srp/F03-admin-signout-mfa.md) | Moyenne | P2 / L4 | 3/3 | Terminé |
 | 51 | [P2-L5-F03 — IHM : seed exportable et réglages locaux](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) | Moyenne | P2 / L5 | 3/3 | Terminé |
-| 52 | [P2-L5-F04 — IHM : aide contextuelle et anglais](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) | Moyenne | P2 / L5 | 2/3 | En cours |
+| 52 | [P2-L5-F04 — IHM : aide contextuelle et anglais](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) | Moyenne | P2 / L5 | 3/3 | Terminé |
 | 53 | [P2-L6-F03 — Matrice SPEC-11 et documentation phase 2](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) | Moyenne | P2 / L6 | 2/2 | Terminé |
 | 54 | [P3-L1-F01 — UpdateUserAttributes et vérification d'attribut](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) | Haute | P3 / L1 | 4/4 | Terminé |
 | 55 | [P3-L4-F01 — Limites de débit et erreurs restantes](phase-3-fidelite-etendue/lot-4-robustesse/F01-limites-debit-erreurs.md) | Haute | P3 / L4 | 3/3 | Terminé |
