@@ -4,6 +4,14 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
+## [1.1.1] — 2026-12-18
+
+### Modifié
+- Kanban : tâche provisioning e2e (`P2-L6-F01-T3`) fermée avec preuve
+  CI consignée (workflow vert de façon répétée, run #29 sur `v1.1.0`
+  en 52 s) — 333/334 tâches, 90/91 fonctionnalités. Aucun changement
+  de comportement.
+
 ## [1.1.0] — 2026-12-18
 
 ### Ajouté
