@@ -20,3 +20,4 @@ nouvelle décision le remplace et le référence.
 | [ADR-0011](ADR-0011-architecture-modulaire-operations.md) | Architecture modulaire : protocole → domaine → stockage | Décidé |
 | [ADR-0012](ADR-0012-secrets-hachage-chiffrement.md) | Argon2id, secrets chiffrés/hachés au repos | Décidé |
 | [ADR-0013](ADR-0013-ihm-vue3-embarquee-go-embed.md) | IHM Vue 3 embarquée dans le binaire via go:embed | Décidé |
+| [ADR-0014](ADR-0014-catalogue-outils-partage-mcp-webmcp.md) | Catalogue d'outils unique partagé MCP / WebMCP | Décidé |

@@ -126,6 +126,18 @@ COGNITO_CLIENT_SECRET=secret-local-exemple
 # Émetteur/JWKS local : http://localhost:9229/eu-west-3_Exemple/.well-known/jwks.json
 ```
 
+## MCP et WebMCP (agents IA)
+
+Toutes les fonctionnalités de la console sont accessibles à un agent
+IA par deux terminaux partageant le même catalogue de 46 outils typés
+(+ `operation_cognito` générique) : **serveur MCP** intégré
+(`POST http://localhost:9229/mcp` en Streamable HTTP, ou `gognito -mcp`
+en stdio pour les clients desktop) et **outils WebMCP** enregistrés
+par l'IHM dans le navigateur (`document.modelContext`, si le
+navigateur le supporte). Annotations honnêtes lecture seule vs
+conséquent/destructif. Guide complet :
+[docs/guide-mcp-webmcp.md](docs/guide-mcp-webmcp.md).
+
 ## Configuration (`COGNITO_LOCAL_*`)
 
 | Variable | Défaut | Rôle |
@@ -137,7 +149,8 @@ COGNITO_CLIENT_SECRET=secret-local-exemple
 | `SMTP_ADDR` / `SMTP_FROM` | `localhost:1025` | livraison SMTP locale |
 | `ENDPOINT` | `http://<host>:<port>` | base publique pour `iss` et JWKS |
 | `UI` | `on` | `off` désactive IHM et API interne |
-| `UI_TOKEN` | — | jeton optionnel pour `/_ui/api/*` |
+| `UI_TOKEN` | — | jeton optionnel pour `/_ui/api/*` et `/mcp` |
+| `MCP` | `on` | `off` désactive l'endpoint MCP HTTP (`POST /mcp`) |
 | `DEV_CODES` | `off` | `GET /_dev/codes` pour les tests automatisés |
 | `DEV_RESET` | `off` | `POST /_dev/reset` (vide + réapplique le seed) |
 | `CORS_ORIGIN` | `*` | comme le vrai `cognito-idp` |
