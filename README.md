@@ -63,7 +63,7 @@ MFA contourné, challenge `DEVICE_SRP_AUTH`), import d'utilisateurs
 CSV (S3 simulé localement), tags, domaines/resource servers/identity
 providers simulés, limite de débit configurable
 (`COGNITO_LOCAL_RATE_LIMIT`, `TooManyRequestsException`), fuzz du
-protocole et écran IHM « Fidélité étendue ». Guide :
+protocole et écran IHM « Fonctions avancées ». Guide :
 [docs/guide-fidelite-etendue.md](docs/guide-fidelite-etendue.md).
 
 **Phase 2 — Administration complète** (0.3.0) : en plus du MVP drop-in

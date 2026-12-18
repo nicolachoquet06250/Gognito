@@ -38,7 +38,7 @@ contourne le MFA ; avec `ChallengeRequiredOnNewDevice`, le challenge
 ## Import CSV (S3 simulé)
 `GetCSVHeader`, `CreateUserImportJob`, `Start/Stop/Describe/List`.
 Pas de S3 réel : le CSV est fourni par l'extension locale `CsvContent`,
-par l'écran IHM « Fidélité étendue », ou déposé en `PUT` sur l'URL
+par l'écran IHM « Fonctions avancées », ou déposé en `PUT` sur l'URL
 pré-signée simulée `/_local/import-upload/{jobId}`. Traitement
 synchrone, rapport d'erreurs par ligne (`ErreursLocales`, extension
 locale), comptes importés en `FORCE_CHANGE_PASSWORD` avec invitation
