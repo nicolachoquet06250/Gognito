@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 332/334 tâches terminées · 0 en cours · 89/91 fonctionnalités terminées**
+**Global : 333/334 tâches terminées · 0 en cours · 90/91 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -62,13 +62,12 @@ kanban
 
 ## Phase 2 — Administration complète
 
-65/67 tâches terminées · 0 en cours · 17/19 fonctionnalités terminées
+66/67 tâches terminées · 0 en cours · 18/19 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
   doing[En cours]
-    P2-L6-F01[P2-L6-F01 · Critique · Script AWS CLI de provisioning de bout en bout · 3 tâches]
     P2-L5-F04[P2-L5-F04 · Moyenne · IHM : aide contextuelle et anglais · 3 tâches]
   done[Terminé]
     P2-L1-F01[P2-L1-F01 · Critique · CRUD des user pools · 4 tâches]
@@ -76,6 +75,7 @@ kanban
     P2-L2-F02[P2-L2-F02 · Critique · Membres des groupes et claim cognito:groups · 3 tâches]
     P2-L3-F01[P2-L3-F01 · Critique · AdminCreateUser et invitation locale · 4 tâches]
     P2-L4-F01[P2-L4-F01 · Critique · AdminInitiateAuth et NEW_PASSWORD_REQUIRED · 4 tâches]
+    P2-L6-F01[P2-L6-F01 · Critique · Script AWS CLI de provisioning de bout en bout · 3 tâches]
     P2-L1-F03[P2-L1-F03 · Haute · Configuration MFA et politique du pool · 4 tâches]
     P2-L2-F01[P2-L2-F01 · Haute · CRUD des groupes · 3 tâches]
     P2-L3-F02[P2-L3-F02 · Haute · AdminGet/Update/Delete/Disable/Enable/Confirm · 4 tâches]
@@ -346,6 +346,7 @@ _Aucune._
 - [P2-L4-F01-T4](phase-2-administration-complete/lot-4-auth-admin-et-srp/F01-admin-initiate-auth.md) (Critique) — Tests parcours AdminCreateUser → connexion → nouveau mot de passe → jetons
 - [P2-L6-F01-T1](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) (Critique) — Script CLI : create-user-pool, create-user-pool-client, groupes, admin-create-user, list-users
 - [P2-L6-F01-T2](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) (Critique) — Même script sans --endpoint-url = script de production, aux identifiants près
+- [P2-L6-F01-T3](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) (Critique) — Intégration du script en test e2e CI
 - [P2-L1-F03-T1](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) (Haute) — GetUserPoolMfaConfig / SetUserPoolMfaConfig (OFF, OPTIONAL, ON)
 - [P2-L1-F03-T2](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) (Haute) — Mise à jour de la politique de mot de passe via UpdateUserPool
 - [P2-L1-F03-T3](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) (Haute) — Effet immédiat vérifié : challenge MFA, refus de mot de passe faible
