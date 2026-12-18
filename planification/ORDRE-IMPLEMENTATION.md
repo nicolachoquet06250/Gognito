@@ -44,7 +44,7 @@ Généré par `scripts/kanban.py` — ne pas éditer à la main.
 | 37 | [P2-L2-F02 — Membres des groupes et claim cognito:groups](phase-2-administration-complete/lot-2-groupes/F02-membres-groupes.md) | Critique | P2 / L2 | 3/3 | Terminé |
 | 38 | [P2-L3-F01 — AdminCreateUser et invitation locale](phase-2-administration-complete/lot-3-utilisateurs-admin/F01-admin-create-user.md) | Critique | P2 / L3 | 4/4 | Terminé |
 | 39 | [P2-L4-F01 — AdminInitiateAuth et NEW_PASSWORD_REQUIRED](phase-2-administration-complete/lot-4-auth-admin-et-srp/F01-admin-initiate-auth.md) | Critique | P2 / L4 | 4/4 | Terminé |
-| 40 | [P2-L6-F01 — Script AWS CLI de provisioning de bout en bout](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) | Critique | P2 / L6 | 2/3 | En cours |
+| 40 | [P2-L6-F01 — Script AWS CLI de provisioning de bout en bout](phase-2-administration-complete/lot-6-conformite-phase-2/F01-script-aws-cli.md) | Critique | P2 / L6 | 3/3 | Terminé |
 | 41 | [P2-L1-F03 — Configuration MFA et politique du pool](phase-2-administration-complete/lot-1-pools-et-clients-crud/F03-config-mfa-politique-pool.md) | Haute | P2 / L1 | 4/4 | Terminé |
 | 42 | [P2-L2-F01 — CRUD des groupes](phase-2-administration-complete/lot-2-groupes/F01-crud-groupes.md) | Haute | P2 / L2 | 3/3 | Terminé |
 | 43 | [P2-L3-F02 — AdminGet/Update/Delete/Disable/Enable/Confirm](phase-2-administration-complete/lot-3-utilisateurs-admin/F02-admin-gestion-utilisateur.md) | Haute | P2 / L3 | 4/4 | Terminé |
