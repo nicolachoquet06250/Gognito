@@ -4,6 +4,13 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
+## [1.2.0] — 2026-12-18
+
+### Ajouté
+- Logo officiel Gognito (badge magenta au G gopher, inspiré du logo
+  Cognito, stylisé) : version carrée dans la console (sidebar et
+  favicon) et version horizontale « G + ognition » en tête du README.
+
 ## [1.1.2] — 2026-12-18
 
 ### Modifié
