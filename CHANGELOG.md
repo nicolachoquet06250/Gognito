@@ -4,7 +4,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
-## [Non publié]
+## [1.3.0] — 2026-12-18
 
 ### Ajouté
 - Enrôlement TOTP dans le Testeur de connexion de la console :
