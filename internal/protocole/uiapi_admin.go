@@ -162,7 +162,9 @@ func (s *Serveur) uiSupprimerClient(w http.ResponseWriter, r *http.Request) {
 type requeteGroupeUI struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
-	Precedence  int    `json:"precedence"`
+	// Pointeur : absente = préserve la précédence existante (modification
+	// partielle via MCP/WebMCP), présente (même 0) = appliquée.
+	Precedence *int `json:"precedence"`
 }
 
 func (s *Serveur) uiCreerGroupe(w http.ResponseWriter, r *http.Request) {
@@ -170,7 +172,11 @@ func (s *Serveur) uiCreerGroupe(w http.ResponseWriter, r *http.Request) {
 	if !corpsJSON(w, r, &req) {
 		return
 	}
-	g, err := s.Service.CreateGroup(r.PathValue("pool"), req.Name, req.Description, req.Precedence)
+	precedence := 0
+	if req.Precedence != nil {
+		precedence = *req.Precedence
+	}
+	g, err := s.Service.CreateGroup(r.PathValue("pool"), req.Name, req.Description, precedence)
 	if err != nil {
 		erreurUI(w, err)
 		return
@@ -183,7 +189,7 @@ func (s *Serveur) uiModifierGroupe(w http.ResponseWriter, r *http.Request) {
 	if !corpsJSON(w, r, &req) {
 		return
 	}
-	g, err := s.Service.UpdateGroup(r.PathValue("pool"), r.PathValue("groupe"), req.Description, &req.Precedence)
+	g, err := s.Service.UpdateGroup(r.PathValue("pool"), r.PathValue("groupe"), req.Description, req.Precedence)
 	if err != nil {
 		erreurUI(w, err)
 		return
