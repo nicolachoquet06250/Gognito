@@ -36,6 +36,7 @@ func run() error {
 		return err
 	}
 	healthcheck := flag.Bool("healthcheck", false, "vérifie GET /healthz local et sort (HEALTHCHECK Docker)")
+	modeMCP := flag.Bool("mcp", false, "serveur MCP en stdio (clients desktop) au lieu du serveur HTTP")
 	afficherVersion := flag.Bool("version", false, "affiche la version et sort")
 	port := flag.Int("port", cfg.Port, "port d'écoute (ou COGNITO_LOCAL_PORT)")
 	seedChemin := flag.String("seed", cfg.Seed, "fichier seed YAML (ou COGNITO_LOCAL_SEED)")
@@ -43,7 +44,7 @@ func run() error {
 	flag.Usage = func() {
 		fmt.Fprintf(flag.CommandLine.Output(),
 			"Gognito %s — clone local de Cognito (développement uniquement)\n\n"+
-				"Usage : gognito [-port 9229] [-seed fichier.yaml] [-db gognito.db|:memory:]\n"+
+				"Usage : gognito [-port 9229] [-seed fichier.yaml] [-db gognito.db|:memory:] [-mcp]\n"+
 				"Configuration par variables COGNITO_LOCAL_* (voir README).\n\nOptions :\n",
 			protocole.Version)
 		flag.PrintDefaults()
@@ -78,7 +79,11 @@ func run() error {
 	case "error":
 		niveau = slog.LevelError
 	}
-	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: niveau}))
+	sortieLogs := os.Stdout
+	if *modeMCP {
+		sortieLogs = os.Stderr // stdout réservé au JSON-RPC MCP
+	}
+	logger := slog.New(slog.NewJSONHandler(sortieLogs, &slog.HandlerOptions{Level: niveau}))
 	slog.SetDefault(logger)
 	logger.Warn("Gognito : développement local uniquement — ne pas exposer, ne pas utiliser en production",
 		"version", protocole.Version, "endpoint", cfg.Endpoint, "db", cfg.DB)
@@ -143,6 +148,10 @@ func run() error {
 			"groupes_crees", resultat.Groupes, "utilisateurs_crees", resultat.Utilisateurs)
 	}
 
+	if *modeMCP {
+		logger.Info("serveur MCP stdio prêt", "outils", len(protocole.CatalogueOutils()))
+		return serveur.MCPStdio(os.Stdin, os.Stdout)
+	}
 	adresse := net.JoinHostPort(cfg.Host, fmt.Sprint(cfg.Port))
 	httpServeur := &http.Server{Addr: adresse, Handler: serveur.Handler(),
 		ReadHeaderTimeout: 10 * time.Second}
