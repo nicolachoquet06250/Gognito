@@ -23,6 +23,8 @@ func (s *Serveur) apiInterne() http.Handler {
 	mux.HandleFunc("GET /_ui/api/codes", s.uiCodes)
 	mux.HandleFunc("POST /_ui/api/testeur/connexion", s.uiTesteurConnexion)
 	mux.HandleFunc("POST /_ui/api/testeur/challenge", s.uiTesteurChallenge)
+	mux.HandleFunc("POST /_ui/api/testeur/enrolement", s.uiTesteurEnrolement)
+	mux.HandleFunc("POST /_ui/api/testeur/enrolement/valider", s.uiTesteurEnrolementValider)
 	mux.HandleFunc("POST /_ui/api/pools", s.uiCreerPool)
 	mux.HandleFunc("PUT /_ui/api/pools/{pool}", s.uiModifierPool)
 	mux.HandleFunc("DELETE /_ui/api/pools/{pool}", s.uiSupprimerPool)
@@ -275,17 +277,29 @@ type requeteTesteur struct {
 	Session   string `json:"session"`
 	Code      string `json:"code"`
 	Challenge string `json:"challenge"`
+	// AccessToken : enrôlement volontaire (annuaire OPTIONAL) après
+	// une connexion réussie, sans session MFA_SETUP.
+	AccessToken string `json:"accessToken"`
+}
+
+// erreurTesteur écrit l'erreur au format attendu par le front
+// ({erreur, type}) ; renvoie true si err était non nil.
+func erreurTesteur(w http.ResponseWriter, err error) bool {
+	if err == nil {
+		return false
+	}
+	if e, ok := err.(*domaine.Erreur); ok {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(400)
+		json.NewEncoder(w).Encode(map[string]any{"erreur": e.Message, "type": e.Type})
+		return true
+	}
+	http.Error(w, "erreur interne", http.StatusInternalServerError)
+	return true
 }
 
 func (s *Serveur) reponseTesteur(w http.ResponseWriter, res *domaine.ResultatAuth, err error) {
-	if err != nil {
-		if e, ok := err.(*domaine.Erreur); ok {
-			w.Header().Set("Content-Type", "application/json")
-			w.WriteHeader(400)
-			json.NewEncoder(w).Encode(map[string]any{"erreur": e.Message, "type": e.Type})
-			return
-		}
-		http.Error(w, "erreur interne", http.StatusInternalServerError)
+	if erreurTesteur(w, err) {
 		return
 	}
 	if res.Challenge != "" {
@@ -323,5 +337,51 @@ func (s *Serveur) uiTesteurChallenge(w http.ResponseWriter, r *http.Request) {
 	res, err := s.Service.RespondToAuthChallenge(req.ClientID, challenge, req.Session, map[string]string{
 		"USERNAME": req.Email, "SOFTWARE_TOKEN_MFA_CODE": req.Code,
 	})
+	s.reponseTesteur(w, res, err)
+}
+
+// uiTesteurEnrolement démarre l'enrôlement TOTP depuis le testeur :
+// session MFA_SETUP (annuaire MFA obligatoire, utilisateur non
+// enrôlé) ou access token (enrôlement volontaire, annuaire
+// optionnel). Renvoie le secret à scanner/saisir et la session
+// fraîche pour la validation. Le secret n'est montré qu'ici, à la
+// demande explicite, comme les jetons du testeur.
+func (s *Serveur) uiTesteurEnrolement(w http.ResponseWriter, r *http.Request) {
+	var req requeteTesteur
+	if json.NewDecoder(r.Body).Decode(&req) != nil {
+		http.Error(w, "JSON invalide", http.StatusBadRequest)
+		return
+	}
+	secret, session, err := s.Service.AssociateSoftwareToken(req.AccessToken, req.Session)
+	if erreurTesteur(w, err) {
+		return
+	}
+	jsonUI(w, map[string]any{"secret": secret, "session": session})
+}
+
+// uiTesteurEnrolementValider confirme le premier code TOTP. En
+// parcours MFA_SETUP, il termine ensuite le challenge et renvoie
+// les jetons ; en parcours volontaire (access token), il active la
+// préférence TOTP et renvoie {enrole: true}. Un code faux ne
+// consomme ni le secret ni la session : on peut réessayer.
+func (s *Serveur) uiTesteurEnrolementValider(w http.ResponseWriter, r *http.Request) {
+	var req requeteTesteur
+	if json.NewDecoder(r.Body).Decode(&req) != nil {
+		http.Error(w, "JSON invalide", http.StatusBadRequest)
+		return
+	}
+	session, err := s.Service.VerifySoftwareToken(req.AccessToken, req.Session, req.Code)
+	if erreurTesteur(w, err) {
+		return
+	}
+	if req.AccessToken != "" {
+		if erreurTesteur(w, s.Service.SetUserMFAPreference(req.AccessToken, true, true)) {
+			return
+		}
+		jsonUI(w, map[string]any{"enrole": true})
+		return
+	}
+	res, err := s.Service.RespondToAuthChallenge(req.ClientID, "MFA_SETUP", session,
+		map[string]string{"USERNAME": req.Email})
 	s.reponseTesteur(w, res, err)
 }
