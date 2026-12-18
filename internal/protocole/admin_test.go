@@ -705,6 +705,52 @@ func TestUIAdminCRUD(t *testing.T) {
 	}
 }
 
+// Régression 2026-12-18 : un utilisateur créé sans groupe renvoyait
+// "groups": null dans l'API IHM, ce qui plantait le rendu Vue
+// (page blanche, .length sur null). Les tableaux IHM sont [] jamais null.
+func TestUIUtilisateurSansGroupeGroupsTableauVide(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	appelBrut := func(methode, chemin string, corps map[string]any) (int, string) {
+		var lecteur io.Reader
+		if corps != nil {
+			brut, _ := json.Marshal(corps)
+			lecteur = bytes.NewReader(brut)
+		}
+		req, _ := http.NewRequest(methode, env.serveur.URL+chemin, lecteur)
+		reponse, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer reponse.Body.Close()
+		brut, _ := io.ReadAll(reponse.Body)
+		return reponse.StatusCode, string(brut)
+	}
+	statut, corps := appelBrut("POST", "/_ui/api/pools", map[string]any{
+		"name": "sans-groupe", "mfa": "OPTIONAL", "minimumLength": 8,
+		"requireUppercase": true, "requireLowercase": true, "requireNumbers": true})
+	if statut != 200 {
+		t.Fatalf("créer pool %d %s", statut, corps)
+	}
+	var poolRep map[string]any
+	_ = json.Unmarshal([]byte(corps), &poolRep)
+	poolID := poolRep["pool"].(map[string]any)["id"].(string)
+	statut, corps = appelBrut("POST", "/_ui/api/pools/"+poolID+"/utilisateurs", map[string]any{
+		"email": "seul@exemple.fr", "name": "Seul", "password": "MotDePasse1",
+		"temporary": false, "groups": []string{}})
+	if statut != 200 {
+		t.Fatalf("créer utilisateur %d %s", statut, corps)
+	}
+	statut, corps = appelBrut("GET", "/_ui/api/pools/"+poolID+"/utilisateurs", nil)
+	if statut != 200 || !strings.Contains(corps, `"groups":[]`) || strings.Contains(corps, `"groups":null`) {
+		t.Fatalf("groups doit être [] et jamais null : %d %s", statut, corps)
+	}
+	// Même garantie sur l'écran Fonctions avancées (listes et maps vides).
+	statut, corps = appelBrut("GET", "/_ui/api/pools/"+poolID+"/avance", nil)
+	if statut != 200 || strings.Contains(corps, ":null") {
+		t.Fatalf("avance sans null attendu : %d %s", statut, corps)
+	}
+}
+
 // Régressions revue PR #3.
 
 func TestFluxAdminPermissionDistincte(t *testing.T) {

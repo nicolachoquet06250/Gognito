@@ -1,6 +1,6 @@
 # Kanban — clone de Cognito en Go
 
-**Global : 333/334 tâches terminées · 0 en cours · 90/91 fonctionnalités terminées**
+**Global : 334/334 tâches terminées · 0 en cours · 91/91 fonctionnalités terminées**
 
 Généré par `scripts/kanban.py` depuis les fichiers de fonctionnalités — ne pas éditer à la main.
 
@@ -62,13 +62,12 @@ kanban
 
 ## Phase 2 — Administration complète
 
-66/67 tâches terminées · 0 en cours · 18/19 fonctionnalités terminées
+67/67 tâches terminées · 0 en cours · 19/19 fonctionnalités terminées
 
 ```mermaid
 kanban
   todo[À faire]
   doing[En cours]
-    P2-L5-F04[P2-L5-F04 · Moyenne · IHM : aide contextuelle et anglais · 3 tâches]
   done[Terminé]
     P2-L1-F01[P2-L1-F01 · Critique · CRUD des user pools · 4 tâches]
     P2-L1-F02[P2-L1-F02 · Critique · CRUD des clients d'application · 4 tâches]
@@ -87,6 +86,7 @@ kanban
     P2-L6-F02[P2-L6-F02 · Haute · Compatibilité Amplify sur SRP · 2 tâches]
     P2-L4-F03[P2-L4-F03 · Moyenne · AdminUserGlobalSignOut et AdminSetUserMFAPreference · 3 tâches]
     P2-L5-F03[P2-L5-F03 · Moyenne · IHM : seed exportable et réglages locaux · 3 tâches]
+    P2-L5-F04[P2-L5-F04 · Moyenne · IHM : aide contextuelle et anglais · 3 tâches]
     P2-L6-F03[P2-L6-F03 · Moyenne · Matrice SPEC-11 et documentation phase 2 · 2 tâches]
 ```
 
@@ -389,6 +389,7 @@ _Aucune._
 - [P2-L5-F03-T3](phase-2-administration-complete/lot-5-ihm-complete/F03-ihm-seed-reglages.md) (Moyenne) — Export vérifié en le réimportant comme seed sur base vierge
 - [P2-L5-F04-T1](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) (Moyenne) — Aide courte sur SecretHash, challenges, JWKS, précédence des groupes, flux autorisés
 - [P2-L5-F04-T2](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) (Moyenne) — Traduction anglaise complète de l'IHM, bascule FR/EN persistée
+- [P2-L5-F04-T3](phase-2-administration-complete/lot-5-ihm-complete/F04-ihm-aide-i18n.md) (Moyenne) — Relecture des libellés humains avec Nicolas
 - [P2-L6-F03-T1](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) (Moyenne) — Matrice SPEC-11 mise à jour opération par opération avec leurs tests
 - [P2-L6-F03-T2](phase-2-administration-complete/lot-6-conformite-phase-2/F03-matrice-doc-phase-2.md) (Moyenne) — Guide d'administration locale (CLI + IHM) dans la documentation
 - [P3-L1-F01-T1](phase-3-fidelite-etendue/lot-1-attributs-et-alias/F01-update-verify-attributs.md) (Haute) — UpdateUserAttributes, DeleteUserAttributes avec jeton d'accès

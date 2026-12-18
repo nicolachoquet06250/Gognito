@@ -8,20 +8,20 @@ type Lang = 'fr' | 'en'
 const messages: Record<Lang, Record<string, string>> = {
   fr: {
     nav_dashboard: 'Vue d’ensemble', nav_dashboard_sub: 'État du service local',
-    nav_pools: 'Groupes d’utilisateurs', nav_pools_sub: 'User pools',
+    nav_pools: 'Annuaires', nav_pools_sub: 'User pools',
     nav_users: 'Utilisateurs', nav_users_sub: 'Comptes et statuts',
     nav_groups: 'Groupes', nav_groups_sub: 'Rôles dans les jetons',
     nav_codes: 'Codes locaux', nav_codes_sub: 'Confirmation, reset, invitation',
     nav_testeur: 'Testeur de connexion', nav_testeur_sub: 'Login, MFA, jetons décodés',
-    nav_seed: 'Seed', nav_seed_sub: 'État déclaré au démarrage',
+    nav_seed: 'Données de départ', nav_seed_sub: 'État déclaré au démarrage',
     nav_reglages: 'Réglages locaux', nav_reglages_sub: 'Livraison des codes, reset',
     nav_aide: 'Aide', nav_aide_sub: 'Concepts Cognito en simple',
-    nav_avance: 'Fidélité étendue', nav_avance_sub: 'Attributs, import, appareils, tags',
-    title_avance: 'Fidélité étendue', desc_avance: 'Attributs personnalisés, import CSV, appareils de confiance, tags et ressources simulées de l’annuaire actif.',
+    nav_avance: 'Fonctions avancées', nav_avance_sub: 'Attributs, import, appareils, tags',
+    title_avance: 'Fonctions avancées', desc_avance: 'Attributs personnalisés, import CSV, appareils de confiance, tags et ressources simulées de l’annuaire actif.',
     avance_custom: 'Attributs personnalisés (custom:*)', avance_custom_desc: 'Le schéma métier de votre application. Les valeurs apparaissent dans GetUser et les jetons.',
     avance_no_custom: 'Aucun attribut personnalisé dans cet annuaire.',
     avance_add_attr: 'Ajouter un attribut', avance_attr_name: 'Nom (sans custom:)', avance_attr_type: 'Type',
-    avance_mutable: 'Modifiable par l’utilisateur', avance_tags: 'Tags du groupe (TagResource)',
+    avance_mutable: 'Modifiable par l’utilisateur', avance_tags: 'Tags de l’annuaire (TagResource)',
     avance_tags_desc: 'Étiquettes clé=valeur, une par ligne. ARN local :',
     avance_save_tags: 'Enregistrer les tags', avance_import: 'Import d’utilisateurs CSV',
     avance_import_desc: 'Collez un CSV (en-tête GetCSVHeader). Les comptes importés sont en FORCE_CHANGE_PASSWORD, invitation dans « Codes locaux ».',
@@ -34,7 +34,7 @@ const messages: Record<Lang, Record<string, string>> = {
     avance_saved: 'Enregistré', avance_import_done: 'Import terminé : {n} importé(s)',
     nav_extensions: 'Extensions', nav_extensions_sub: 'Hosted UI, OIDC, fédération, passkeys',
     title_extensions: 'Extensions', desc_extensions: 'Pages hébergées, OAuth2/OIDC, fournisseurs simulés, webhooks triggers, identity pools et passkeys — tout en local.',
-    ext_oidc: 'Hosted UI et OIDC', ext_oidc_desc: 'Discovery, authorize, token, userInfo et pages de connexion hébergées du groupe actif.',
+    ext_oidc: 'Hosted UI et OIDC', ext_oidc_desc: 'Discovery, authorize, token, userInfo et pages de connexion hébergées de l’annuaire actif.',
     ext_clients: 'Clients OAuth', ext_idp: 'Fournisseurs d’identité simulés', ext_webhooks: 'Webhooks triggers (LambdaConfig simulée)',
     ext_webhooks_desc: 'Une ligne trigger=URL par webhook (pre-signup, post-confirmation, pre-authentication, post-authentication, custom-message, user-migration, define-auth-challenge, create-auth-challenge, verify-auth-challenge).',
     ext_save_webhooks: 'Enregistrer les webhooks', ext_identity: 'Identity pools simulés',
@@ -43,23 +43,23 @@ const messages: Record<Lang, Record<string, string>> = {
     ext_passkeys: 'Passkeys et identités fédérées', ext_no_passkey: 'Aucune passkey ni identité fédérée pour le moment.',
     ext_simulated_note: 'Simulations locales : SAML sans signature XML, credentials factices, aucun appel externe.',
     title_dashboard: 'Vue d’ensemble', desc_dashboard: 'Votre Cognito local, en un coup d’œil.',
-    title_pools: 'Groupes d’utilisateurs', desc_pools: 'Chaque groupe (user pool) est un annuaire isolé, avec ses applications, ses utilisateurs et ses clés de signature.',
-    title_users: 'Utilisateurs', desc_users: 'Les comptes du groupe sélectionné, leur statut et leurs groupes.',
+    title_pools: 'Annuaires', desc_pools: 'Chaque annuaire (user pool) est isolé, avec ses applications, ses utilisateurs et ses clés de signature.',
+    title_users: 'Utilisateurs', desc_users: 'Les comptes de l’annuaire sélectionné, leur statut et leurs groupes.',
     title_groups: 'Groupes', desc_groups: 'Les groupes deviennent des rôles dans les jetons (claim cognito:groups).',
     title_codes: 'Codes locaux', desc_codes: 'En production, ces codes partiraient par email ou SMS. Ici, ils restent sur votre machine.',
     title_testeur: 'Testeur de connexion', desc_testeur: 'Essayez un vrai parcours : mot de passe, double authentification, puis les jetons décodés.',
-    title_seed: 'Seed', desc_seed: 'L’état déclaré dans votre fichier YAML, appliqué à chaque démarrage.',
+    title_seed: 'Données de départ', desc_seed: 'L’état déclaré dans votre fichier YAML, appliqué à chaque démarrage.',
     title_reglages: 'Réglages locaux', desc_reglages: 'Uniquement des réglages de développement — rien ici n’existe dans le vrai Cognito.',
     title_aide: 'Aide', desc_aide: 'Les concepts Cognito qui reviennent le plus souvent, expliqués simplement.',
     loading: 'Chargement des données locales…',
     search_global: 'Recherche globale', search_global_ph: 'Pool, utilisateur, groupe, écran…',
     search_no_result: 'Aucun résultat pour cette recherche.', search_hint: 'Ctrl+K',
-    kind_pool: 'Groupe d’utilisateurs', kind_user: 'Utilisateur', kind_group: 'Groupe', kind_view: 'Écran',
+    kind_pool: 'Annuaire', kind_user: 'Utilisateur', kind_group: 'Groupe', kind_view: 'Écran',
     all_groups: 'Tous les groupes', pending_codes_user: 'Codes en attente ({n})',
     codes_filtered: 'Codes de {email}', clear_filter: 'Tout afficher',
     no_codes_user: 'Aucun code en attente pour cet utilisateur.',
-    empty_pools: 'Aucun groupe d’utilisateurs. Créez-en un pour commencer.', api_unreachable: 'API interne injoignable : le binaire Go tourne-t-il ?',
-    retry: 'Réessayer', no_pool: 'Aucun groupe d’utilisateurs pour l’instant. Créez-en un pour commencer, ou démarrez avec un seed YAML.',
+    empty_pools: 'Aucun annuaire. Créez-en un pour commencer.', api_unreachable: 'API interne injoignable : le binaire Go tourne-t-il ?',
+    retry: 'Réessayer', no_pool: 'Aucun annuaire pour l’instant. Créez-en un pour commencer, ou démarrez avec un seed YAML.',
     active_directory: 'Annuaire actif (user pool)', local_only: 'Développement local uniquement',
     local_only_desc: 'Ne pas exposer, ne pas utiliser en production.',
     theme: 'Thème', theme_system: 'Système', theme_light: 'Clair', theme_dark: 'Sombre', language: 'Langue',
@@ -67,39 +67,39 @@ const messages: Record<Lang, Record<string, string>> = {
     close: 'Fermer', copy: 'Copier', copied: '{label} copié dans le presse-papiers', confirm: 'Confirmer',
     refresh: 'Actualiser', name: 'Nom', email: 'Email', password: 'Mot de passe', description: 'Description',
     error_generic: 'L’opération a échoué. Vérifiez les valeurs puis réessayez.', saving: 'Enregistrement…',
-    need_pool: 'Créez d’abord un groupe d’utilisateurs (onglet « Groupes d’utilisateurs »), puis revenez ici.',
-    service: 'Service', online: '● En ligne', user_pools_stat: 'Groupes d’utilisateurs',
+    need_pool: 'Créez d’abord un annuaire (onglet « Annuaires »), puis revenez ici.',
+    service: 'Service', online: '● En ligne', user_pools_stat: 'Annuaires',
     users_active: 'Utilisateurs (annuaire actif)', to_confirm_n: '{n} à confirmer',
     pending_codes: 'Codes en attente', see_codes: 'Voir les codes locaux',
     connect_app: 'Brancher votre application',
     connect_app_desc: 'Changez uniquement l’endpoint : votre code Cognito reste le même, en local comme en production.',
     copy_config: 'Copier la configuration', configuration: 'Configuration',
-    no_pool_env: 'Aucun annuaire actif : créez un groupe d’utilisateurs et une application.',
+    no_pool_env: 'Aucun annuaire actif : créez un annuaire et une application.',
     start_title: 'Par où commencer ?',
     step1: 'Créez un utilisateur ou utilisez un compte du seed.',
     step2: 'Récupérez son code dans « Codes locaux », comme un email reçu.',
     step3: 'Testez la connexion et lisez les jetons dans le testeur.',
     open_tester: 'Ouvrir le testeur de connexion', recent_activity: 'Activité récente',
     no_activity: 'Aucune activité pour l’instant', no_activity_sub: 'connectez-vous ou inscrivez un utilisateur',
-    new_pool: 'Nouveau groupe d’utilisateurs', users_label: 'Utilisateurs', applications: 'Applications',
+    new_pool: 'Nouvel annuaire', users_label: 'Utilisateurs', applications: 'Applications',
     groups_label: 'Groupes', mfa: 'Double authentification', mfa_off: 'Désactivée',
     mfa_optional: 'Optionnelle', mfa_on: 'Obligatoire', password_policy: 'Mot de passe',
-    activate: 'Activer', active: 'Annuaire actif', copy_id: 'Copier l’identifiant', pool_id: 'Identifiant du groupe',
-    clients_title: 'Applications du groupe actif', clients_desc: 'Chaque application qui se connecte a son identifiant. Le secret, quand il existe, n’est montré qu’à la création.',
+    activate: 'Activer', active: 'Annuaire actif', copy_id: 'Copier l’identifiant', pool_id: 'Identifiant de l’annuaire',
+    clients_title: 'Applications de l’annuaire actif', clients_desc: 'Chaque application qui se connecte a son identifiant. Le secret, quand il existe, n’est montré qu’à la création.',
     new_client: 'Nouvelle application', client_col: 'Application', id_col: 'Identifiant',
     secret_col: 'Secret', flows_col: 'Connexions autorisées', durations_col: 'Durées',
     secret_yes_once: 'Oui (affiché une fois)', secret_no: 'Non', no_clients: 'Aucune application dans cet annuaire. Créez-en une pour connecter votre code.',
-    pool_create: 'Nouveau groupe d’utilisateurs', pool_edit: 'Modifier le groupe d’utilisateurs',
+    pool_create: 'Nouvel annuaire', pool_edit: 'Modifier l’annuaire',
     pool_form_desc: 'Un annuaire isolé, avec ses propres clés de signature. Équivalent AWS : CreateUserPool.',
     pool_name_ph: 'mon-application', mfa_help: 'Optionnelle : chaque utilisateur peut l’activer. Obligatoire : tout le monde doit l’enrôler.',
     min_length: 'Longueur minimale du mot de passe', require_upper: 'Au moins une majuscule',
     require_lower: 'Au moins une minuscule', require_numbers: 'Au moins un chiffre',
     require_symbols: 'Au moins un symbole', policy_label: 'Politique de mot de passe',
-    delete_pool_title: 'Supprimer ce groupe d’utilisateurs ?',
+    delete_pool_title: 'Supprimer cet annuaire ?',
     delete_pool_warn: 'Suppression en cascade et définitive : applications, utilisateurs, groupes et codes de « {name} » seront effacés.',
-    type_name_confirm: 'Retapez le nom du groupe pour confirmer', delete_forever: 'Supprimer définitivement',
-    pool_created: 'Groupe d’utilisateurs créé', pool_saved: 'Groupe d’utilisateurs enregistré',
-    pool_deleted: 'Groupe d’utilisateurs supprimé', pool_activated: 'Annuaire actif : {name}',
+    type_name_confirm: 'Retapez le nom de l’annuaire pour confirmer', delete_forever: 'Supprimer définitivement',
+    pool_created: 'Annuaire créé', pool_saved: 'Annuaire enregistré',
+    pool_deleted: 'Annuaire supprimé', pool_activated: 'Annuaire actif : {name}',
     client_create: 'Nouvelle application', client_edit: 'Modifier l’application',
     client_form_desc: 'Équivalent AWS : app client. Choisissez comment cette application peut connecter les utilisateurs.',
     client_name_ph: 'web', generate_secret: 'Générer un secret client',
@@ -165,7 +165,7 @@ const messages: Record<Lang, Record<string, string>> = {
     client_label: 'Application (app client)', sign_in: 'Se connecter',
     mfa_challenge_help: 'Le serveur répond un challenge SOFTWARE_TOKEN_MFA : saisissez le code de votre application d’authentification.',
     code_6: 'Code à 6 chiffres', validate: 'Valider', restart: 'Recommencer',
-    tokens_issued: 'Jetons émis : identité, accès et session (refresh). Votre application vérifie la signature avec les clés publiques du groupe.',
+    tokens_issued: 'Jetons émis : identité, accès et session (refresh). Votre application vérifie la signature avec les clés publiques de l’annuaire.',
     redo_test: 'Refaire un test', claims_title: 'Ce que contient le jeton d’identité',
     claims_desc: 'Les « claims » que votre application lit après vérification de la signature RS256.',
     id_token_placeholder: 'Le jeton d’identité réel apparaîtra ici après connexion.',
@@ -205,16 +205,16 @@ const messages: Record<Lang, Record<string, string>> = {
   },
   en: {
     nav_dashboard: 'Overview', nav_dashboard_sub: 'Local service status',
-    nav_pools: 'User pools', nav_pools_sub: 'User pools',
+    nav_pools: 'Directories', nav_pools_sub: 'User pools',
     nav_users: 'Users', nav_users_sub: 'Accounts and statuses',
     nav_groups: 'Groups', nav_groups_sub: 'Roles inside tokens',
     nav_codes: 'Local codes', nav_codes_sub: 'Confirmation, reset, invite',
     nav_testeur: 'Sign-in tester', nav_testeur_sub: 'Login, MFA, decoded tokens',
-    nav_seed: 'Seed', nav_seed_sub: 'State declared at startup',
+    nav_seed: 'Seed data', nav_seed_sub: 'State declared at startup',
     nav_reglages: 'Local settings', nav_reglages_sub: 'Code delivery, reset',
     nav_aide: 'Help', nav_aide_sub: 'Cognito concepts, simply',
-    nav_avance: 'Extended fidelity', nav_avance_sub: 'Attributes, import, devices, tags',
-    title_avance: 'Extended fidelity', desc_avance: 'Custom attributes, CSV import, trusted devices, tags and simulated resources of the active directory.',
+    nav_avance: 'Advanced features', nav_avance_sub: 'Attributes, import, devices, tags',
+    title_avance: 'Advanced features', desc_avance: 'Custom attributes, CSV import, trusted devices, tags and simulated resources of the active directory.',
     avance_custom: 'Custom attributes (custom:*)', avance_custom_desc: 'Your application schema. Values appear in GetUser and tokens.',
     avance_no_custom: 'No custom attribute in this directory.',
     avance_add_attr: 'Add attribute', avance_attr_name: 'Name (without custom:)', avance_attr_type: 'Type',
@@ -240,18 +240,18 @@ const messages: Record<Lang, Record<string, string>> = {
     ext_passkeys: 'Passkeys and federated identities', ext_no_passkey: 'No passkey or federated identity yet.',
     ext_simulated_note: 'Local simulations: unsigned SAML, fake credentials, no external calls.',
     title_dashboard: 'Overview', desc_dashboard: 'Your local Cognito, at a glance.',
-    title_pools: 'User pools', desc_pools: 'Each user pool is an isolated directory, with its own apps, users and signing keys.',
+    title_pools: 'Directories', desc_pools: 'Each directory (user pool) is isolated, with its own apps, users and signing keys.',
     title_users: 'Users', desc_users: 'Accounts in the selected pool, their status and groups.',
     title_groups: 'Groups', desc_groups: 'Groups become roles inside tokens (cognito:groups claim).',
     title_codes: 'Local codes', desc_codes: 'In production these codes would go by email or SMS. Here they stay on your machine.',
     title_testeur: 'Sign-in tester', desc_testeur: 'Try a real flow: password, two-factor, then the decoded tokens.',
-    title_seed: 'Seed', desc_seed: 'The state declared in your YAML file, applied at every startup.',
+    title_seed: 'Seed data', desc_seed: 'The state declared in your YAML file, applied at every startup.',
     title_reglages: 'Local settings', desc_reglages: 'Development-only settings — none of this exists in real Cognito.',
     title_aide: 'Help', desc_aide: 'The Cognito concepts that come up most often, explained simply.',
     loading: 'Loading local data…',
     search_global: 'Global search', search_global_ph: 'Pool, user, group, screen…',
     search_no_result: 'No result for this search.', search_hint: 'Ctrl+K',
-    kind_pool: 'User pool', kind_user: 'User', kind_group: 'Group', kind_view: 'Screen',
+    kind_pool: 'Directory', kind_user: 'User', kind_group: 'Group', kind_view: 'Screen',
     all_groups: 'All groups', pending_codes_user: 'Pending codes ({n})',
     codes_filtered: 'Codes for {email}', clear_filter: 'Show all',
     no_codes_user: 'No pending code for this user.',
@@ -264,8 +264,8 @@ const messages: Record<Lang, Record<string, string>> = {
     close: 'Close', copy: 'Copy', copied: '{label} copied to clipboard', confirm: 'Confirm',
     refresh: 'Refresh', name: 'Name', email: 'Email', password: 'Password', description: 'Description',
     error_generic: 'The operation failed. Check the values and try again.', saving: 'Saving…',
-    need_pool: 'First create a user pool (User pools tab), then come back here.',
-    service: 'Service', online: '● Online', user_pools_stat: 'User pools',
+    need_pool: 'First create a directory (Directories tab), then come back here.',
+    service: 'Service', online: '● Online', user_pools_stat: 'Directories',
     users_active: 'Users (active directory)', to_confirm_n: '{n} to confirm',
     pending_codes: 'Pending codes', see_codes: 'View local codes',
     connect_app: 'Connect your application',
@@ -493,7 +493,10 @@ async function chargerPool() {
     api(`/_ui/api/pools/${id}/utilisateurs`),
     api(`/_ui/api/pools/${id}/groupes`),
   ])
-  clients.value = c.clients; users.value = u.utilisateurs; groups.value = g.groupes
+  // Défense : un tableau null de l'API ne doit jamais blanchir la page.
+  clients.value = (c.clients ?? []).map((cl: any) => ({ ...cl, flows: cl.flows ?? [], rawFlows: cl.rawFlows ?? [] }))
+  users.value = (u.utilisateurs ?? []).map((usr: any) => ({ ...usr, groups: usr.groups ?? [], attributes: usr.attributes ?? {} }))
+  groups.value = g.groupes ?? []
   loadedPoolId = selectedPool.value.id
   if (!clients.value.some((cl) => cl.id === testClientId.value)) {
     testClientId.value = clients.value[0]?.id ?? ''
@@ -506,7 +509,7 @@ async function charger() {
     const [ve, p, co] = await Promise.all([
       api('/_ui/api/vue-ensemble'), api('/_ui/api/pools'), api('/_ui/api/codes'),
     ])
-    vueEnsemble.value = ve; pools.value = p.pools; codes.value = co.codes
+    vueEnsemble.value = ve; pools.value = p.pools ?? []; codes.value = co.codes ?? []
     const keepId = selectedPool.value?.id
     selectedPool.value = pools.value.find((p2: Pool) => p2.id === keepId) ?? pools.value[0] ?? null
     await chargerPool()
@@ -1058,7 +1061,7 @@ async function testMfa() {
   <div class="app" :class="{ dark }">
     <aside class="sidebar">
       <div class="brand">
-        <div class="logo">G</div>
+        <div class="logo" role="img" aria-label="Logo Gognito"></div>
         <div><strong>Gognito</strong><span>Console locale</span></div>
       </div>
       <nav>
@@ -1214,7 +1217,7 @@ async function testMfa() {
                 <tr v-for="user in filteredUsers" :key="user.sub">
                   <td><b>{{ user.name }}</b><br /><span class="muted">{{ user.email }}</span></td>
                   <td><span class="pill" :data-status="user.status">{{ user.status }}</span></td>
-                  <td><span v-for="g in user.groups" :key="g" class="pill soft">{{ g }}</span><span v-if="!user.groups.length" class="muted">—</span></td>
+                  <td><span v-for="g in user.groups" :key="g" class="pill soft">{{ g }}</span><span v-if="!user.groups?.length" class="muted">—</span></td>
                   <td>{{ user.mfa ? t('totp_active') : t('no_mfa') }}</td>
                   <td>{{ user.lastLogin }}</td>
                   <td><button class="secondary small" @click="openUser(user)">{{ t('open') }}</button></td>

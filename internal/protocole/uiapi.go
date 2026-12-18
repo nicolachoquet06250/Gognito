@@ -61,6 +61,23 @@ func (s *Serveur) apiInterne() http.Handler {
 	})
 }
 
+// listeOuVide garantit qu'un tableau de l'API IHM est sérialisé en []
+// et jamais en null (un slice Go nil devient null en JSON, ce qui
+// plantait le rendu Vue sur .length — bug du 2026-12-18).
+func listeOuVide[T any](liste []T) []T {
+	if liste == nil {
+		return []T{}
+	}
+	return liste
+}
+
+func mapOuVide[K comparable, V any](m map[K]V) map[K]V {
+	if m == nil {
+		return map[K]V{}
+	}
+	return m
+}
+
 func jsonUI(w http.ResponseWriter, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(v)
@@ -152,7 +169,7 @@ func (s *Serveur) uiClients(w http.ResponseWriter, r *http.Request) {
 		}
 		sortie = append(sortie, map[string]any{
 			"id": c.ID, "name": c.Name, "hasSecret": c.SecretEnc != "",
-			"flows": flux, "rawFlows": c.Flows, "accessTtlMin": access, "refreshTtlDays": refresh, "tokenValidity": fmt.Sprintf("Jetons %d min · session %d jours", access, refresh),
+			"flows": flux, "rawFlows": listeOuVide(c.Flows), "accessTtlMin": access, "refreshTtlDays": refresh, "tokenValidity": fmt.Sprintf("Jetons %d min · session %d jours", access, refresh),
 		})
 	}
 	jsonUI(w, map[string]any{"clients": sortie})
@@ -215,9 +232,9 @@ func (s *Serveur) uiUtilisateurs(w http.ResponseWriter, r *http.Request) {
 		sortie = append(sortie, map[string]any{
 			"sub": u.Sub, "name": nom, "email": u.Attributes["email"],
 			"username": u.Username, "status": statutHumain(u), "rawStatus": u.Status,
-			"groups": u.Groups, "mfa": u.TOTPEnabled && u.TOTPVerified,
+			"groups": listeOuVide(u.Groups), "mfa": u.TOTPEnabled && u.TOTPVerified,
 			"created": u.CreatedAt.Format("2006-01-02"), "lastLogin": derniere,
-			"attributes": u.Attributes,
+			"attributes": mapOuVide(u.Attributes),
 		})
 	}
 	jsonUI(w, map[string]any{"utilisateurs": sortie})

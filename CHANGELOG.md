@@ -4,6 +4,21 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
+## [1.2.1] — 2026-12-18
+
+### Corrigé
+- Page blanche de la console après création d'un utilisateur sans groupe :
+  l'API IHM renvoyait `"groups": null` (slice Go nil) et le rendu Vue
+  plantait. Toutes les listes/maps de l'API IHM sortent désormais en
+  `[]`/`{}`, jamais `null`, avec défense côté front et tests de
+  régression des deux côtés.
+
+### Modifié
+- Libellés IHM relus avec Nicolas : « Groupes d'utilisateurs » devient
+  « Annuaires », « Seed » devient « Données de départ », « Fidélité
+  étendue » devient « Fonctions avancées » (EN : Directories, Seed data,
+  Advanced features). Dernière tâche du kanban fermée : 334/334.
+
 ## [1.2.0] — 2026-12-18
 
 ### Ajouté
