@@ -51,6 +51,9 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
+      - name: Dépendances front
+        run: cd web && npm ci
+
       - name: Tests
         run: bash scripts/test.sh
 
@@ -63,6 +66,8 @@ jobs:
         run: |
           VERSION="$(cat VERSION)"
           NOTES="docs/release-$VERSION.md"
+          # Idempotent : si la release existe déjà (tag posé via l'UI
+          # GitHub), on y téléverse les artefacts au lieu d'échouer.
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/* --clobber
           elif [ -f "$NOTES" ]; then
