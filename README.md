@@ -132,7 +132,7 @@ COGNITO_CLIENT_SECRET=secret-local-exemple
 ## MCP et WebMCP (agents IA)
 
 Toutes les fonctionnalités de la console sont accessibles à un agent
-IA par deux terminaux partageant le même catalogue de 46 outils typés
+IA par deux terminaux partageant le même catalogue de 48 outils typés
 (+ `operation_cognito` générique) : **serveur MCP** intégré
 (`POST http://localhost:9229/mcp` en Streamable HTTP, ou `gognito -mcp`
 en stdio pour les clients desktop) et **outils WebMCP** enregistrés

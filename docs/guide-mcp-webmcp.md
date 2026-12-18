@@ -68,7 +68,7 @@ curl -s http://localhost:9229/mcp -H 'Content-Type: application/json' -d '{
 
 ## Catalogue d'outils
 
-46 outils typés couvrent : état/aide/réglages/réinitialisation,
+48 outils typés couvrent : état/aide/réglages/réinitialisation,
 annuaires, applications, groupes et membres, utilisateurs (CRUD,
 statut, mot de passe, détail MFA), codes locaux, testeur de connexion
 et challenge, décodage de jeton, seed (état, export), fidélité

@@ -8,19 +8,52 @@ ADR-0009) : n'importe quelles clés factices conviennent.
 
 ## IHM
 
-- **Applications** (pools) : créer (politique de mot de passe et MFA en
+- **Annuaires** (user pools) : créer (politique de mot de passe et MFA en
   langage humain), modifier, supprimer avec le nom à retaper (cascade :
   utilisateurs, clients, groupes, jetons et clé de signature).
-- **Clients** : créer avec ou sans secret (affiché une seule fois),
+- **Applications** (app clients) : créer avec ou sans secret (affiché une seule fois),
   flux autorisés en cases libellées, durées des jetons.
 - **Utilisateurs** : créer en mot de passe temporaire
   (`FORCE_CHANGE_PASSWORD`, invitation dans « Codes locaux ») ou
   permanent, éditer attributs et groupes, confirmer, activer/désactiver,
   réinitialiser, déconnecter partout, supprimer, exporter en CSV.
 - **Groupes** : précédence (plus petit = prioritaire), membres.
-- **Seed** : état appliqué, export YAML réutilisable (aucun secret réel,
+- **Données de départ** (seed) : état appliqué, export YAML réutilisable (aucun secret réel,
   mots de passe remplacés par `AChanger!2026`), réinitialisation complète
   confirmée par la saisie de `RESET`.
+
+## Activer la double authentification (2FA TOTP)
+
+Le TOTP est réel (compatible Google Authenticator, Aegis…) ; seul le
+SMS est simulé en local. Tout se fait depuis la console :
+
+1. **Annuaires** → **Modifier** l'annuaire → champ **« Double
+   authentification »** :
+   - **Obligatoire (ON)** : chaque compte devra s'enrôler à sa
+     prochaine connexion ;
+   - **Optionnelle (OPTIONAL)** : chaque compte choisit ;
+   - **Désactivée (OFF)** : aucun second facteur.
+2. **Enrôlement obligatoire** : dans le **Testeur de connexion**,
+   connectez l'utilisateur (application, email, mot de passe). Comme
+   il n'est pas encore enrôlé, le serveur répond le challenge
+   `MFA_SETUP` et le testeur affiche l'écran d'enrôlement : **QR code
+   à scanner** avec l'application d'authentification (ou secret à
+   saisir à la main, copiable, ainsi que le lien `otpauth://`).
+   Saisissez le code à 6 chiffres affiché par l'application, validez :
+   les jetons sont émis. Un code faux est refusé sans perdre le QR
+   code, on peut réessayer.
+3. **Enrôlement volontaire** (MFA optionnel) : connectez l'utilisateur
+   dans le testeur, puis bouton **« Activer la double
+   authentification (TOTP) pour ce compte »** sous les jetons : même
+   écran QR + code.
+4. Aux connexions suivantes, le testeur (et votre application)
+   demande le code TOTP après le mot de passe
+   (`SOFTWARE_TOKEN_MFA`). La fiche utilisateur affiche « TOTP actif ».
+
+Côté application cliente, c'est le parcours Cognito standard :
+`AssociateSoftwareToken` (secret) → `VerifySoftwareToken` (premier
+code) pendant `MFA_SETUP`, ou avec l'access token en volontaire, puis
+`SetUserMFAPreference` pour activer la préférence.
 
 ## AWS CLI
 
