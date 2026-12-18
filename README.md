@@ -1,6 +1,6 @@
 # Gognito — clone de Cognito en Go
 
-<p align="center"><img src="docs/assets/logo-vertical.svg" alt="Gognito" width="220"></p>
+<p align="center"><img src="docs/assets/logo-horizontal.png" alt="Gognito" width="420"></p>
 
 Clone d'Amazon Cognito codé en **Go**, pour le **développement local
 uniquement**, dockerisable, avec une **IHM web Vue 3 intégrée au binaire

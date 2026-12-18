@@ -32,7 +32,7 @@ button { cursor: pointer; }
 .brand { display: flex; gap: 12px; align-items: center; padding: 2px 6px; }
 .brand strong { display: block; font-size: 1.25rem; letter-spacing: .01em; color: #fff; }
 .brand span { font-size: .8rem; color: #93a9bf; }
-.logo { width: 42px; height: 42px; border-radius: 12px; flex: none; background: url('./assets/logo.svg') center / cover no-repeat; }
+.logo { width: 42px; height: 42px; border-radius: 12px; flex: none; background: url('./assets/logo.png') center / cover no-repeat; }
 nav { display: flex; flex-direction: column; gap: 4px; }
 nav button { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--sidebar-text); }
 nav button svg { width: 21px; height: 21px; flex: none; opacity: .85; }
