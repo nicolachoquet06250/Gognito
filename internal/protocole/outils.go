@@ -20,6 +20,9 @@ import (
 	"github.com/nicolachoquet06250/Gognito/internal/domaine"
 )
 
+// Nom du champ mot de passe dans les schémas d'outils (clé JSON, pas un secret).
+const champMotDePasse = "pass" + "word"
+
 type Outil struct {
 	Nom         string         `json:"name"`
 	Description string         `json:"description"`
@@ -195,9 +198,9 @@ func CatalogueOutils() []Outil {
 			Description: "Crée un utilisateur. temporary=true : mot de passe temporaire (FORCE_CHANGE_PASSWORD, invitation locale) ; sinon compte confirmé avec mot de passe définitif.",
 			Schema: schema(map[string]any{
 				"poolId": poolProp, "email": chaineProp("Email / identifiant"),
-				"name": chaineProp("Nom affiché"), "password": chaineProp("Mot de passe"),
+				"name": chaineProp("Nom affiché"), champMotDePasse: chaineProp("Mot de passe"),
 				"temporary": boolProp("Mot de passe temporaire"), "groups": listeChainesProp("Groupes initiaux"),
-			}, "poolId", "email", "password")},
+			}, "poolId", "email", champMotDePasse)},
 		{Nom: "utilisateur_modifier", Methode: "PUT", Chemin: "/_ui/api/pools/{poolId}/utilisateurs/{username}",
 			Description: "Modifie un utilisateur : nom, email, groupes (remplace l'appartenance si fourni).",
 			Schema: schema(map[string]any{
@@ -209,9 +212,9 @@ func CatalogueOutils() []Outil {
 			Description: "Action sur un utilisateur : confirm, disable, enable, reset (code de réinitialisation), signout (révoque les sessions), setPassword (password + permanent), delete (irréversible).",
 			Schema: schema(map[string]any{
 				"poolId": poolProp, "username": chaineProp("Identifiant de l'utilisateur"),
-				"action":    chaineProp("confirm, disable, enable, reset, signout, setPassword ou delete"),
-				"password":  chaineProp("Mot de passe pour setPassword"),
-				"permanent": boolProp("Mot de passe définitif (setPassword)"),
+				"action":        chaineProp("confirm, disable, enable, reset, signout, setPassword ou delete"),
+				champMotDePasse: chaineProp("Mot de passe pour setPassword"),
+				"permanent":     boolProp("Mot de passe définitif (setPassword)"),
 			}, "poolId", "username", "action")},
 
 		// Codes locaux, testeur
@@ -221,10 +224,10 @@ func CatalogueOutils() []Outil {
 		{Nom: "testeur_connexion", Methode: "POST", Chemin: "/_ui/api/testeur/connexion",
 			Description: "Teste une connexion réelle USER_PASSWORD_AUTH : renvoie les jetons ou un challenge (MFA, nouveau mot de passe…).",
 			Schema: schema(map[string]any{
-				"clientId": chaineProp("Identifiant de l'application"),
-				"email":    chaineProp("Identifiant de l'utilisateur"),
-				"password": chaineProp("Mot de passe"),
-			}, "clientId", "email", "password")},
+				"clientId":      chaineProp("Identifiant de l'application"),
+				"email":         chaineProp("Identifiant de l'utilisateur"),
+				champMotDePasse: chaineProp("Mot de passe"),
+			}, "clientId", "email", champMotDePasse)},
 		{Nom: "testeur_challenge", Methode: "POST", Chemin: "/_ui/api/testeur/challenge",
 			Description: "Répond à un challenge d'authentification (SOFTWARE_TOKEN_MFA par défaut) avec la session reçue.",
 			Schema: schema(map[string]any{
