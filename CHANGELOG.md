@@ -4,7 +4,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
-## [Non publié]
+## [1.1.0] — 2026-12-18
 
 ### Ajouté
 - Serveur MCP intégré au binaire (phase 7, version 1.1.0) :
@@ -13,7 +13,7 @@ Nicolas à la publication.
   tools/call), jeton `COGNITO_LOCAL_UI_TOKEN` honoré,
   `COGNITO_LOCAL_MCP=off` pour couper l'endpoint HTTP.
 - Outils WebMCP dans l'IHM Vue 3 : même catalogue de 46 outils
-  typés (+ `operation_cognito` générique) couvrant toute la console,
+  (45 typés + `operation_cognito` générique) couvrant toute la console,
   enregistré via `document.modelContext`, annotations
   readOnly/consequential honnêtes, rafraîchissement de l'écran après
   exécution, silence total si WebMCP absent du navigateur.
