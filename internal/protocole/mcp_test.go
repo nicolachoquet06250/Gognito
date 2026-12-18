@@ -15,6 +15,7 @@ import (
 	"testing"
 
 	"github.com/nicolachoquet06250/Gognito/internal/config"
+	"github.com/nicolachoquet06250/Gognito/internal/domaine"
 	"github.com/nicolachoquet06250/Gognito/internal/stockage"
 )
 
@@ -219,5 +220,33 @@ func TestMCPStdio(t *testing.T) {
 	structured := call["result"].(map[string]any)["structuredContent"].(map[string]any)
 	if len(structured["pools"].([]any)) != 1 {
 		t.Fatalf("stdio annuaires = %v", structured)
+	}
+}
+
+// Régression revue PR #11 : groupe_modifier sans precedence préserve
+// la précédence existante au lieu de l'écraser à 0.
+func TestGroupeModifierSansPrecedence(t *testing.T) {
+	env := nouvelEnvironnement(t, stockage.NouvelleMemoire())
+	pool, err := env.service.CreateUserPool(domaine.OptionsPool{Name: "mcp-groupes"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := env.service.CreateGroup(pool.ID, "admins", "avant", 7); err != nil {
+		t.Fatal(err)
+	}
+	srv := &Serveur{Service: env.service, Config: &config.Config{UI: true, MCP: true},
+		Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}
+	res, err := srv.ExecuterOutil("groupe_modifier", map[string]any{
+		"poolId": pool.ID, "groupe": "admins", "description": "après"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = res
+	g, err := env.service.GetGroup(pool.ID, "admins")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if g.Precedence != 7 || g.Description != "après" {
+		t.Fatalf("groupe = %+v, précédence 7 et description après attendues", g)
 	}
 }
