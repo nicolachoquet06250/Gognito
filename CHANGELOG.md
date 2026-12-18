@@ -4,6 +4,13 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
+## [1.0.2] — 2026-12-18
+
+### Corrigé
+- IHM : sur écran bas, la sidebar déborde sous son fond sombre sur le
+  fond clair de la page (zone blanche, entrées illisibles). Sidebar
+  défilante et compactée sous 860 px de hauteur.
+
 ## [1.0.1] — 2026-12-17
 
 ### Modifié
