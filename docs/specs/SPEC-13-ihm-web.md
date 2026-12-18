@@ -74,6 +74,13 @@ flowchart TB
 - **EX-13-11** — Aucun secret n'est réaffiché après création (secret
   client, secret TOTP, mots de passe) ; les jetons ne sont montrés que
   dans le testeur, à la demande explicite.
+- **EX-13-13** — Enrôlement TOTP dans le testeur (2026-12-18) :
+  annuaire MFA obligatoire et compte non enrôlé (`MFA_SETUP`) → écran
+  d'enrôlement avec QR code otpauth généré localement, secret copiable
+  (affiché une seule fois, à la demande explicite, exception bornée à
+  EX-13-11 comme les jetons du testeur), validation du premier code
+  puis jetons ; code faux réessayable sans perdre le secret. En MFA
+  optionnel, activation volontaire après connexion (access token).
 - **EX-13-12** — L'IHM consomme une API interne `/_ui/api/*` servie par
   le même binaire, adossée aux mêmes services du domaine que le
   protocole AWS (ADR-0011) : impossible de diverger.

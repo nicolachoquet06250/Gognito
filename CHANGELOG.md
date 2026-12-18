@@ -4,6 +4,16 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
+## [Non publié]
+
+### Ajouté
+- Enrôlement TOTP dans le Testeur de connexion de la console :
+  annuaire en double authentification obligatoire et compte non
+  enrôlé → écran d'enrôlement avec QR code otpauth et secret
+  copiable, validation du premier code, puis jetons. En MFA
+  optionnel, bouton d'activation volontaire après connexion.
+  Deux outils MCP/WebMCP correspondants (catalogue : 48 outils).
+
 ## [1.2.1] — 2026-12-18
 
 ### Corrigé
