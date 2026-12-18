@@ -62,6 +62,12 @@ function installerFetch() {
     if (url.endsWith('/groupes')) return reponseJson({ groupes: [
       { name: 'super-admin', description: 'Admins', precedence: 1, members: 1 },
     ] })
+    if (url === '/_ui/api/testeur/connexion') return reponseJson({ challenge: 'MFA_SETUP', session: 'session-setup' })
+    if (url === '/_ui/api/testeur/enrolement') return reponseJson({ secret: 'JBSWY3DPEHPK3PXP', session: 'session-validation' })
+    if (url === '/_ui/api/testeur/enrolement/valider') {
+      if (body.code !== '123456') return { ok: false, status: 400, json: async () => ({ erreur: 'Invalid code', type: 'CodeMismatchException' }) }
+      return reponseJson({ jetons: { idToken: 'id-token-test', accessToken: 'access-test', refreshToken: 'refresh-test', expiresIn: 3600 } })
+    }
     if (url.endsWith('/action')) return reponseJson({})
     return reponseJson({})
   }))
@@ -173,5 +179,30 @@ describe('console Gognito', () => {
     const wrapper2 = await monter('/dashboard')
     expect(wrapper2.text()).toContain('API interne injoignable')
     expect(wrapper2.text()).toContain('Réessayer')
+  })
+
+  it('enrôlement TOTP dans le testeur : MFA_SETUP → QR + secret → code faux puis jetons', async () => {
+    const wrapper = await monter('/testeur')
+    await bouton(wrapper, 'Se connecter').trigger('click')
+    await flushPromises()
+    // Écran d'enrôlement : QR SVG, secret en clair, aide humaine.
+    expect(wrapper.text()).toContain('Activer la double authentification')
+    expect(wrapper.find('.qr-enrolement svg').exists()).toBe(true)
+    expect(wrapper.text()).toContain('JBSWY3DPEHPK3PXP')
+    const champCode = wrapper.find('input[placeholder="123456"]')
+    // Code faux : erreur affichée, on reste sur l'écran, QR toujours là.
+    await champCode.setValue('000000')
+    await bouton(wrapper, 'Valider et terminer').trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('Code refusé')
+    expect(wrapper.find('.qr-enrolement svg').exists()).toBe(true)
+    // Bon code : jetons affichés, confirmation d'activation.
+    await champCode.setValue('123456')
+    await bouton(wrapper, 'Valider et terminer').trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('Connexion réussie')
+    expect(wrapper.text()).toContain('Double authentification activée')
+    const validation = appels.filter((a) => a.url === '/_ui/api/testeur/enrolement/valider')
+    expect(validation[1].body.session).toBe('session-validation')
   })
 })

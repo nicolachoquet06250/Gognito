@@ -192,3 +192,8 @@ kbd { font: inherit; font-size: .78em; border: 1px solid var(--border); border-b
   nav button { padding: 7px 10px; }
   nav button small { display: none; }
 }
+
+/* Enrôlement TOTP du testeur : QR sur fond blanc, lisible en thème sombre. */
+.qr-enrolement { width: 220px; max-width: 100%; margin: .5rem 0; background: #fff; padding: 8px; border-radius: 12px; }
+.qr-enrolement svg { display: block; width: 100%; height: auto; }
+.secret-enrolement { letter-spacing: .08em; word-break: break-all; }
