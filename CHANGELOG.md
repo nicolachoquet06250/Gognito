@@ -4,6 +4,26 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Versionnement : fichier racine `VERSION`, tags `vX.Y.Z` posés par
 Nicolas à la publication.
 
+## [1.4.0] — 2026-12-22
+
+### Ajouté
+- `COGNITO_LOCAL_FAST_HASH=on` : hachage de mot de passe léger
+  (Argon2id réduit) pour les suites de tests, éteint par défaut,
+  annoncé au démarrage quand il est allumé (PR #20).
+
+### Corrigé
+- CORS comme le vrai Cognito : les en-têtes demandés par le
+  navigateur sont repris, Amplify en navigateur peut appeler
+  Gognito (PR #17).
+- Le paramètre `Username` accepte le `sub` d'un compte local,
+  comme la documentation AWS l'annonce (PR #18).
+- Comptes fédérés vus et déliés comme chez AWS : statut
+  `EXTERNAL_PROVIDER`, username préfixé avec sa casse, attribut
+  `identities` dans l'administration (PR #19).
+- Un code TOTP ne sert qu'une fois : un code rejoué dans sa
+  fenêtre est refusé, et `VerifySoftwareToken` refuse comme AWS
+  (PR #21).
+
 ## [1.3.0] — 2026-12-18
 
 ### Ajouté
