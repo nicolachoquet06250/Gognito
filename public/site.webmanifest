@@ -1,0 +1,13 @@
+{
+  "name": "Gognito — Amazon Cognito en local",
+  "short_name": "Gognito",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "theme_color": "#9205b6",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

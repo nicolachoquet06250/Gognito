@@ -1,0 +1,102 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  type: "website" | "article";
+}
+
+const { title, description, type } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
+const home = new URL(base, Astro.site);
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), home);
+const slug = canonical.pathname.slice(base.length).replace(/\/$/, "");
+const image = new URL(`og/${slug || "accueil"}.png`, home);
+const logo = new URL("logo.png", home);
+const site = {
+  "@type": "WebSite",
+  "@id": home.href + "#site",
+  name: "Gognito",
+  url: home.href,
+  inLanguage: "fr",
+};
+const page = {
+  "@type": type === "website" ? "WebPage" : "TechArticle",
+  name: title,
+  headline: title,
+  description,
+  url: canonical.href,
+  image: image.href,
+  inLanguage: "fr",
+  isPartOf: { "@id": site["@id"] },
+};
+const details =
+  type === "website"
+    ? {
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        name: "Gognito",
+        url: home.href,
+        description,
+        image: image.href,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Linux, macOS, Windows",
+        isAccessibleForFree: true,
+        license: "https://opensource.org/license/mit",
+        codeRepository: "https://github.com/nicolachoquet06250/Gognito",
+      }
+    : {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Accueil",
+            item: home.href,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: title,
+            item: canonical.href,
+          },
+        ],
+      };
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [site, page, details],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#9205b6" />
+<link rel="canonical" href={canonical.href} />
+<link
+  rel="sitemap"
+  type="application/xml"
+  href={new URL("sitemap-index.xml", home).href}
+/>
+<link rel="icon" type="image/png" sizes="512x512" href={base + "logo.png"} />
+<link rel="apple-touch-icon" href={logo.href} />
+<link rel="manifest" href={base + "site.webmanifest"} />
+<meta property="og:type" content={type} />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content="Gognito" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:image" content={image.href} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image.href} />
+<meta name="twitter:image:alt" content={title} />
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(structured).replace(/</g, "\\u003c")}
+/>

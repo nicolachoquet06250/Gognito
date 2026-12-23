@@ -50,3 +50,15 @@ Pour reproduire la compilation et les tests navigateur au chemin du dépôt apr�
 BASE_PATH=/Gognito/ npm run build
 BASE_PATH=/Gognito/ npm run e2e
 ```
+
+## Référencement et partage
+
+Le composant `src/components/Seo.astro` produit les URL canoniques, les balises Open Graph et X ainsi que les données structurées JSON-LD. Pour une nouvelle page, prévoyez un titre, une description et un PNG de 1 200 × 630 pixels dans `public/og/` au chemin de la page, par exemple `og/docker.png`. L’accueil utilise `og/accueil.png`. Complétez aussi le test `tests/e2e/seo.spec.ts`.
+
+Astro génère le [sitemap](https://nicolachoquet06250.github.io/Gognito/sitemap-index.xml) et le [fichier robots.txt du projet](https://nicolachoquet06250.github.io/Gognito/robots.txt) à chaque compilation. La configuration `site` définit le domaine et `BASE_PATH` le sous-répertoire publié.
+
+Les robots consultent `/robots.txt` à la racine du domaine. Cette branche publie uniquement sous `/Gognito/`. Pour annoncer le sitemap à la racine, ajoutez la ligne suivante au fichier du domaine en préservant les règles des autres projets.
+
+```text
+Sitemap: https://nicolachoquet06250.github.io/Gognito/sitemap-index.xml
+```

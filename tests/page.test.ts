@@ -4,7 +4,9 @@ import { expect, it } from "vitest";
 import Page from "../src/pages/index.astro";
 
 it("rend la page Astro avec les logos, les fonctionnalités et la commande sans JavaScript", async () => {
-  const container = await AstroContainer.create();
+  const container = await AstroContainer.create({
+    astroConfig: { site: "https://nicolachoquet06250.github.io" },
+  });
   container.addServerRenderer({ renderer: vue });
   container.addClientRenderer({
     name: "@astrojs/vue",
@@ -20,8 +22,13 @@ it("rend la page Astro avec les logos, les fonctionnalités et la commande sans 
 
 it("construit le sommaire du guide à partir des sections de niveau 2", async () => {
   const { default: Guide } = await import("../src/layouts/Guide.astro");
-  const container = await AstroContainer.create();
+  const container = await AstroContainer.create({
+    astroConfig: { site: "https://nicolachoquet06250.github.io" },
+  });
   const html = await container.renderToString(Guide, {
+    request: new Request(
+      "https://nicolachoquet06250.github.io/guide-integration/",
+    ),
     props: {
       frontmatter: {
         title: "Guide d’intégration",
@@ -38,4 +45,13 @@ it("construit le sommaire du guide à partir des sections de niveau 2", async ()
   expect(html).not.toContain('href="#binaire"');
   expect(html).toContain("Contenu du guide");
   expect(html).not.toContain("github.com");
+});
+
+it("annonce le sitemap public dans robots.txt", async () => {
+  const { GET } = await import("../src/pages/robots.txt");
+  const site = new URL("https://nicolachoquet06250.github.io");
+  const response = GET({ site });
+  expect(await response.text()).toContain(
+    "Sitemap: https://nicolachoquet06250.github.io/sitemap-index.xml",
+  );
 });
