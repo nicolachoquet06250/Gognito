@@ -28,3 +28,12 @@ Publiez le contenu de `dist/` sur un hébergement statique. Pour un hébergement
 [Ordinateur](screenshots/1440.png) · [Mobile](screenshots/390.png)
 
 ![Accueil du site Gognito](screenshots/1440.png)
+
+## Tests
+
+Avec Node.js 24 et Python 3 (serveur statique local), après `npm ci`, installez Chromium via `npx playwright install --with-deps chromium`. Vous pouvez aussi définir `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` pour utiliser un Chromium déjà installé.
+
+- `npm test` lance les tests unitaires, les tests Vue Test Utils et le rendu serveur Astro.
+- `npm run coverage` impose 100 % des lignes, instructions, fonctions et branches par fichier source JS, TS, Vue et Astro dans `src/`. Le rapport V8 se trouve dans `coverage/index.html`. Le CSS et la qualité visuelle ne sont pas mesurés par ces pourcentages.
+- `npm run build && npm run e2e` teste la version statique à la racine du site avec Playwright. Le port 4337 doit être libre. Les tests vérifient la navigation, les commandes, le presse-papiers et le comportement à six largeurs de 320 à 1 440 px. Ils ne lancent pas les commandes copiées.
+- `npm run ci` enchaîne le contrôle TypeScript, la couverture, la compilation et Playwright. GitHub Actions exécute cette commande pour chaque push ou pull request ciblant `website` et conserve les rapports pendant sept jours.

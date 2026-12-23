@@ -6,7 +6,11 @@
     "dev": "astro",
     "build": "astro build",
     "check": "astro check",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "e2e": "playwright test",
+    "ci": "npm run check && npm run coverage && npm run build && npm run e2e"
   },
   "repository": {
     "type": "git",
@@ -29,5 +33,15 @@
     "astro": "^7.5.3",
     "typescript": "^5.9.3",
     "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/coverage-v8": "^4.1.12",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
   }
 }

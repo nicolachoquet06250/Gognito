@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { useClipboard } from "../useClipboard";
+import { ref, computed, onUnmounted } from "vue";
 import { Container, Terminal, CodeXml, Copy, Check } from "@lucide/vue";
 
 const modes = [
@@ -19,18 +20,9 @@ const modes = [
 ];
 const selected = ref(0);
 const command = computed(() => modes[selected.value].command);
-const status = ref("");
-let timeout: ReturnType<typeof setTimeout>;
-async function copy() {
-  clearTimeout(timeout);
-  try {
-    await navigator.clipboard.writeText(command.value);
-    status.value = "Copié !";
-  } catch {
-    status.value = "Copie impossible, sélectionnez la commande.";
-  }
-  timeout = setTimeout(() => (status.value = ""), 3000);
-}
+const { status, copy, reset } = useClipboard();
+const copyIcon = computed(() => (status.value === "Copié !" ? Check : Copy));
+onUnmounted(reset);
 </script>
 
 <template>
@@ -42,7 +34,7 @@ async function copy() {
         :aria-pressed="selected === i"
         @click="
           selected = i;
-          status = '';
+          reset();
         "
       >
         <component :is="mode.icon" :size="17" /> {{ mode.title }}
@@ -55,13 +47,10 @@ async function copy() {
           line
         }}</span></code
       >
-      <button aria-label="Copier la commande" @click="copy">
-        <Check v-if="status === 'Copié !'" :size="18" /><Copy
-          v-else
-          :size="18"
-        />
+      <button aria-label="Copier la commande" @click="copy(command)">
+        <component :is="copyIcon" :size="18" />
       </button>
-      <output v-if="status">{{ status }}</output>
+      <output>{{ status }}</output>
     </div>
   </div>
   <p class="hint">
@@ -148,6 +137,9 @@ code span:before {
   border: 1px solid #514961;
   background: #2c293d;
   border-radius: 9px;
+}
+output:empty {
+  padding: 0;
 }
 output {
   position: absolute;
