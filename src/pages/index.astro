@@ -1,0 +1,179 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
+import {
+  ArrowRight,
+  BookOpen,
+  ArrowUpRight,
+  Users,
+  ShieldCheck,
+  Database,
+  Workflow,
+  KeyRound,
+  MailCheck,
+} from "@lucide/vue";
+import Stack from "../components/Stack.astro";
+import Installer from "../components/Installer.vue";
+import "../style.css";
+
+const repo = "https://github.com/nicolachoquet06250/Gognito";
+const docs = repo + "/tree/main/docs";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const features = [
+  [
+    Users,
+    "Console web",
+    "Créez des pools, ajoutez des utilisateurs et gérez leurs groupes depuis la console intégrée.",
+  ],
+  [
+    ShieldCheck,
+    "Authentification multifacteur",
+    "Testez la connexion par code temporaire, application TOTP ou clé WebAuthn.",
+  ],
+  [
+    MailCheck,
+    "Codes de vérification",
+    "Retrouvez les codes de confirmation et de réinitialisation en local, sans envoyer de SMS ou d’e-mail.",
+  ],
+  [
+    KeyRound,
+    "OAuth 2.0 et OpenID Connect",
+    "Branchez votre client sur les pages de connexion hébergées et vérifiez les jetons avec les clés publiques du pool.",
+  ],
+  [
+    Database,
+    "Données reproductibles",
+    "Décrivez vos comptes de test en YAML. Conservez les données dans SQLite ou repartez à zéro en mémoire.",
+  ],
+  [
+    Workflow,
+    "Déclencheurs locaux",
+    "Simulez les déclencheurs Lambda avec des webhooks locaux, par exemple avant une inscription.",
+  ],
+] as const;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gognito — Amazon Cognito en local</title>
+    <meta
+      name="description"
+      content="Émulez Amazon Cognito en local avec Gognito, un outil open source en Go avec console web intégrée pour tester vos parcours d’authentification."
+    />
+    <link rel="icon" href={base + "/logo.png"} />
+  </head>
+  <body id="haut">
+    <header>
+      <nav class="wrap">
+        <a href="#haut">
+          <img
+            width="145"
+            height="49"
+            src={base + "/logo-horizontal.png"}
+            alt="Gognito"
+          />
+        </a>
+        <a class="navlink" href="#fonctions">
+          Fonctionnalités
+        </a>
+        <a class="navlink" href="#installation">
+          Installation
+        </a>
+        <a class="navlink" href={docs}>
+          Documentation <ArrowUpRight size={15} />
+        </a>
+        <a class="github" href={repo}>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.6.82-2.16-.08-.2-.35-1.02.08-2.13 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.71c.68 0 1.36.09 2 .27 1.52-1.03 2.19-.82 2.19-.82.43 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.16 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.33c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" />
+          </svg>
+          GitHub
+        </a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="wrap split">
+          <div class="pitch">
+            <a class="badge" href={repo + "/blob/main/CHANGELOG.md"}>
+              <span>v1.4.0</span> Open source · MIT <ArrowUpRight size={14} />
+            </a>
+            <h1>
+              Amazon Cognito
+              <br />
+              <em>en local.</em>
+            </h1>
+            <p>
+              Avec Gognito, testez l’inscription, la connexion et
+              l’authentification multifacteur sur votre machine, sans compte
+              AWS.
+            </p>
+            <div class="actions">
+              <a class="primary" href="#installation">
+                Démarrer <ArrowRight size={19} />
+              </a>
+              <a class="secondary" href={docs}>
+                <BookOpen size={19} /> Documentation
+              </a>
+            </div>
+          </div>
+          <Stack />
+        </div>
+      </div>
+      <section id="installation" class="wrap">
+        <h2>Démarrage rapide</h2>
+        <Installer client:load />
+      </section>
+      <section id="fonctions" class="wrap">
+        <h2>De l’inscription à la connexion</h2>
+        <div class="grid">
+          {features.map(([Icon, title, description]) => (
+            <article>
+              <Icon size={28} />
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+        <aside>
+          <div>
+            <h3>Branchez votre application</h3>
+            <p>
+              Configurez votre client avec l’adresse locale de Gognito. Réservez
+              ce serveur au développement et aux tests. Ne l’exposez jamais en
+              production.
+            </p>
+          </div>
+          <a
+            class="secondary"
+            href={
+              docs.replace("/tree/", "/blob/") + "/guide-integration-locale.md"
+            }
+          >
+            Guide d’intégration <ArrowUpRight size={18} />
+          </a>
+        </aside>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#haut">
+        <img
+          width="120"
+          height="41"
+          src={base + "/logo-horizontal.png"}
+          alt="Gognito — retour en haut"
+        />
+      </a>
+      <a href={repo + "/blob/main/LICENSE"}>Licence MIT</a>
+      <a href={repo}>GitHub</a>
+    </footer>
+  </body>
+</html>

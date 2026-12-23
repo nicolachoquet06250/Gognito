@@ -1,0 +1,33 @@
+{
+  "name": "gognito-website",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicolachoquet06250/Gognito.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/nicolachoquet06250/Gognito/issues"
+  },
+  "homepage": "https://github.com/nicolachoquet06250/Gognito#readme",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/vue": "^7.1.7",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@lucide/vue": "^1.96.0",
+    "astro": "^7.5.3",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.48"
+  }
+}

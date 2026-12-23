@@ -1,1 +1,0 @@
-{"dependencies":{"jose":"^6.3.1"},"description":"Conformité externe Gognito : vérification JWT RS256 via jose (JWKS distant)","name":"gognito-conformance-jose","private":true,"scripts":{"test":"node index.mjs"},"type":"module","version":"0.1.0"}

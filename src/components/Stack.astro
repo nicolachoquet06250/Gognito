@@ -1,0 +1,170 @@
+---
+const logo = import.meta.env.BASE_URL.replace(/\/$/, "") + "/logo.png";
+const paths = [
+  "M240 245l-90-50v-38l-80-44",
+  "M290 210l-82-46v-46l-32-18",
+  "M190 280l-75-41H72l-49-27",
+  "M215 330l-100 55H55l-44 24",
+  "M279 340l-130 72v37l-46 26",
+  "M321 390v50l-96 54",
+];
+const nodes = [
+  [70, 113],
+  [176, 100],
+  [23, 212],
+  [11, 409],
+  [103, 475],
+  [225, 494],
+];
+const slab =
+  "M-151 -18 Q-184 0 -151 18 L-33 83 Q0 101 33 83 L151 18 Q184 0 151 -18 L33 -83 Q0 -101 -33 -83Z";
+---
+
+<svg class="stack" viewBox="0 0 640 540" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="glass" x2="1" y2=".6">
+      <stop stop-color="#fff" />
+      <stop offset=".55" stop-color="#e1d7ff" />
+      <stop offset="1" stop-color="#fff" />
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#9772fa" />
+      <stop offset=".04" stop-color="#e5d7ff" />
+      <stop offset=".45" stop-color="#c1a8ff" />
+      <stop offset=".5" stop-color="#f6eeff" />
+      <stop offset=".57" stop-color="#9864f3" />
+      <stop offset=".96" stop-color="#8442df" />
+      <stop offset="1" stop-color="#d392ff" />
+    </linearGradient>
+    <linearGradient id="pink">
+      <stop stop-color="#ff54c1" />
+      <stop offset=".06" stop-color="#ed159d" />
+      <stop offset=".44" stop-color="#b40097" />
+      <stop offset=".5" stop-color="#e845c4" />
+      <stop offset=".59" stop-color="#86008e" />
+      <stop offset=".95" stop-color="#56088a" />
+      <stop offset="1" stop-color="#b627ed" />
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="21" />
+    </filter>
+    <clipPath id="round">
+      <rect x="-128" y="-128" width="256" height="256" rx="54" />
+    </clipPath>
+  </defs>
+  {[0, 1].map((i) => (
+    <g transform={i ? "translate(640 8) scale(-1 1)" : ""}>
+      {paths.map((d) => (
+        <path d={d} stroke="#cdbaf8" stroke-width="1.6" />
+      ))}
+      {nodes.map(([cx, cy], j) => (
+        <g>
+          <ellipse
+            cx={cx}
+            cy={cy}
+            rx="8"
+            ry="5"
+            fill="#faf7ff"
+            stroke="#cfb4ff"
+            stroke-width="2"
+          />
+          <ellipse
+            cx={cx}
+            cy={cy}
+            rx="4"
+            ry="2.7"
+            fill={j % 2 ? "#f541af" : "#9351ff"}
+          />
+        </g>
+      ))}
+    </g>
+  ))}
+  <g transform="translate(320 316)">
+    <path
+      d={slab}
+      transform="translate(0 53)"
+      filter="url(#glow)"
+      fill="#aa74ff"
+      opacity=".58"
+    />
+    {[0, -65, -130].map((y, i) => (
+      <g transform={`translate(0 ${y})`}>
+        <path
+          d="M-167.5 0v21q0 9 16.5 18l118 65Q0 122 33 104L151 39q16.5-9 16.5-18V0Z"
+          fill={i === 2 ? "url(#pink)" : "url(#edge)"}
+          stroke="white"
+        />
+        <path d={slab} fill="url(#glass)" stroke="white" stroke-width="3" />
+        {i === 2 ? (
+          <g
+            transform="matrix(.724 .398 -.724 .398 0 0)"
+            clip-path="url(#round)"
+          >
+            <image href={logo} x="-128" y="-128" width="256" height="256" />
+          </g>
+        ) : (
+          <>
+            <path
+              d={slab}
+              transform="scale(.78)"
+              fill={i ? "#fb36d0" : "#822cff"}
+              filter="url(#glow)"
+              opacity=".8"
+            />
+            <path
+              d={slab}
+              transform="scale(.92)"
+              stroke="white"
+              stroke-width="2"
+            />
+            {[0, 1, 2].map((n) => (
+              <circle cx={105 + n * 10} cy={55 - n * 5.5} r="3" fill="white" />
+            ))}
+          </>
+        )}
+      </g>
+    ))}
+  </g>
+  {(
+    [
+      [94, 287, "M-12 -1h24v19h-24z M-8 -1v-7a8 8 0 0 1 16 0v7 M0 7v4"],
+      [520, 118, "M-5 5a12 12 0 1 1 7 6l-9 9h-10v-8z M10 -5h.2"],
+      [
+        534,
+        351,
+        "M-14 16a14 11 0 0 1 28 0 M-8 -8a8 8 0 1 0 16 0a8 8 0 1 0 -16 0",
+      ],
+    ] as const
+  ).map(([x, y, d]) => (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        x="-34"
+        y="-26"
+        width="68"
+        height="68"
+        rx="20"
+        fill="#aa6df0"
+        filter="url(#glow)"
+        opacity=".55"
+      />
+      <rect x="-34" y="-30" width="68" height="68" rx="20" fill="#dac4ff" />
+      <rect
+        x="-34"
+        y="-34"
+        width="68"
+        height="68"
+        rx="20"
+        fill="#fdfaff"
+        stroke="white"
+        stroke-width="3"
+      />
+      <path
+        d={d}
+        stroke={x === 534 ? "#d82ba6" : "#8544e1"}
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+  ))}
+</svg>

@@ -1,1 +1,0 @@
-{"dependencies":{"openid-client":"^6.9.1"},"description":"Conformité externe Gognito : OIDC authorization code + PKCE via openid-client v6","name":"gognito-conformance-openid-client","private":true,"scripts":{"test":"node index.mjs"},"type":"module","version":"0.1.0"}
