@@ -1,0 +1,61 @@
+---
+import type { MarkdownLayoutProps } from "astro";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
+import "../style.css";
+import "../guide.css";
+
+type Props = MarkdownLayoutProps<{ title: string; description: string }>;
+const { frontmatter, headings } = Astro.props;
+const home = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{frontmatter.title} — Gognito</title>
+    <meta name="description" content={frontmatter.description} />
+    <link rel="icon" href={home + "logo.png"} />
+  </head>
+  <body class="guide" id="haut">
+    <header>
+      <nav class="wrap" aria-label="Documentation">
+        <a href={home}>
+          <img
+            src={home + "logo-horizontal.png"}
+            width="145"
+            height="49"
+            alt="Gognito — Accueil"
+          />
+        </a>
+        <a href={home + "guide-integration/"}>Intégration</a>
+        <a href={home + "docker/"}>Docker</a>
+        <a href={home + "api/"}>API</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <a href={home}>← Accueil</a>
+        <h1>{frontmatter.title}</h1>
+        <p class="lead">{frontmatter.description}</p>
+      </div>
+      <div class="summary">
+        <strong>Sur cette page</strong>
+        <ol>
+          {sections.map(({ slug, text }) => (
+            <li>
+              <a href={"#" + slug}>{text}</a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <article>
+        <slot />
+        <a href="#haut">Retour en haut ↑</a>
+      </article>
+    </main>
+  </body>
+</html>

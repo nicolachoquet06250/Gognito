@@ -89,3 +89,54 @@ test("refus du presse-papiers et navigation au clavier", async ({ page }) => {
     repo + "/releases/latest",
   );
 });
+
+for (const width of [320, 1440]) {
+  test("guide et références internes à " + width + " px", async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("./");
+    const home = page.url();
+    const guide = new URL("guide-integration/", home).href;
+    const links = page.locator("a").filter({ hasText: "Documentation" });
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute("href", new URL(guide).pathname);
+    }
+    await page.getByRole("link", { name: "Guide d’intégration" }).click();
+    await expect(page).toHaveURL(guide);
+    await expect(page.locator("h1")).toHaveText("Guide d’intégration");
+    await expect(page.locator(".summary a")).toHaveCount(5);
+    await page.getByRole("link", { name: /Vérifier les parcours/ }).click();
+    await expect(page.locator("h2:target")).toBeInViewport();
+    await expect(page.locator("article ol > li")).toHaveCount(14);
+    for (const route of ["guide-integration", "docker", "api"]) {
+      if (route !== "guide-integration") {
+        await page.locator('article a[href="../' + route + '/"]').click();
+        await expect(page).toHaveURL(new URL(route + "/", home).href);
+      }
+      await page.evaluate(() => document.fonts.ready);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+      expect(
+        await page.evaluate(() =>
+          Array.from(document.links)
+            .filter(
+              (link) =>
+                link.origin !== location.origin ||
+                (link.hash &&
+                  !document.getElementById(
+                    decodeURIComponent(link.hash.slice(1)),
+                  )),
+            )
+            .map((link) => link.href),
+        ),
+      ).toEqual([]);
+      if (route !== "guide-integration")
+        await page
+          .getByRole("link", { name: "Intégration", exact: true })
+          .click();
+    }
+    await page.getByRole("link", { name: "← Accueil" }).click();
+    await expect(page).toHaveURL(home);
+  });
+}

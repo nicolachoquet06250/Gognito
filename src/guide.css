@@ -1,0 +1,158 @@
+.guide {
+  background: linear-gradient(#fcf8ff, white 580px);
+}
+.guide header {
+  background: white;
+}
+.guide main {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  column-gap: clamp(36px, 6vw, 90px);
+  padding-block: 56px 96px;
+  align-items: start;
+}
+.guide .summary {
+  grid-area: 1 / 1 / 3 / 2;
+  position: sticky;
+  top: 32px;
+  border-left: 2px solid #e8def2;
+  padding-left: 20px;
+  font-size: 15px;
+}
+.guide .summary strong {
+  color: #8810a3;
+}
+.guide .summary ol {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+.guide .summary li {
+  margin-top: 12px;
+}
+.guide article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.guide :is(article, .intro) a {
+  color: #8612ab;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.guide article a:hover {
+  color: #ce087f;
+}
+.guide h1 {
+  font-size: clamp(36px, 4.7vw, 60px);
+  letter-spacing: -0.05em;
+}
+.guide h2 {
+  margin-top: 52px;
+  font-size: clamp(25px, 3vw, 32px);
+  border-top: 1px solid #eee6f4;
+  padding-top: 30px;
+}
+.guide h2:target {
+  color: #9410a6;
+}
+.guide h3 {
+  margin-top: 28px;
+}
+.guide .lead {
+  font-size: 20px;
+  line-height: 1.6;
+}
+.guide p,
+.guide article li {
+  color: #48455d;
+  margin: 0 0 16px;
+}
+.guide strong {
+  color: #211631;
+}
+.guide article li::marker {
+  font-weight: 800;
+  color: #9e119c;
+}
+.guide article :is(ul, ol) {
+  padding-left: 26px;
+}
+.guide blockquote {
+  margin: 28px 0;
+  padding: 20px 24px;
+  border-left: 4px solid #cc118f;
+  background: #fff0fa;
+  border-radius: 0 12px 12px 0;
+}
+.guide blockquote p:last-child {
+  margin: 0;
+}
+.guide code {
+  font:
+    0.89em/1.65 "JetBrains Mono Variable",
+    monospace;
+}
+.guide :not(pre) > code {
+  background: #f4eefb;
+  color: #722398;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.guide pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 20px;
+  border-radius: 14px;
+}
+.guide table {
+  display: block;
+  overflow: auto;
+  border: 1px solid #ebe4f4;
+  border-radius: 12px;
+  border-spacing: 0;
+  font-size: 15px;
+  margin-block: 24px;
+}
+.guide :is(td, th) {
+  vertical-align: top;
+  padding: 12px 16px;
+  text-align: left;
+  min-width: 105px;
+}
+.guide th {
+  background: #f1e9fa;
+  color: #512266;
+}
+.guide tr:nth-child(even) {
+  background: #fbf9fe;
+}
+@media (max-width: 850px) {
+  .guide main {
+    grid-template-columns: 100%;
+    padding-block: 32px 64px;
+    gap: 26px;
+  }
+  .guide .summary {
+    grid-area: auto;
+    position: static;
+  }
+  .guide .lead {
+    font-size: 17px;
+    margin-bottom: 0;
+  }
+  .guide nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .guide nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .guide nav img {
+    width: 86px;
+  }
+}

@@ -17,8 +17,8 @@ import Installer from "../components/Installer.vue";
 import "../style.css";
 
 const repo = "https://github.com/nicolachoquet06250/Gognito";
-const docs = repo + "/tree/main/docs";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const docs = base + "/guide-integration/";
 const features = [
   [
     Users,
@@ -83,7 +83,7 @@ const features = [
           Installation
         </a>
         <a class="navlink" href={docs}>
-          Documentation <ArrowUpRight size={15} />
+          Documentation
         </a>
         <a class="github" href={repo}>
           <svg
@@ -152,13 +152,8 @@ const features = [
               production.
             </p>
           </div>
-          <a
-            class="secondary"
-            href={
-              docs.replace("/tree/", "/blob/") + "/guide-integration-locale.md"
-            }
-          >
-            Guide d’intégration <ArrowUpRight size={18} />
+          <a class="secondary" href={docs}>
+            Guide d’intégration <ArrowRight size={18} />
           </a>
         </aside>
       </section>
