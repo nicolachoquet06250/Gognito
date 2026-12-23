@@ -21,7 +21,7 @@ for (const width of [320, 390, 768, 820, 1024, 1440]) {
         if (response.status() >= 400) errors.push(response.url());
       });
       await page.setViewportSize({ width, height: 844 });
-      await page.goto("/");
+      await page.goto("./");
       await page.evaluate(() => document.fonts.ready);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(
         "Amazon Cognito en local.",
@@ -35,7 +35,7 @@ for (const width of [320, 390, 768, 820, 1024, 1440]) {
       ).toBeGreaterThan(0);
       await expect(page.locator(".stack image")).toHaveAttribute(
         "href",
-        "/logo.png",
+        new URL("logo.png", page.url()).pathname,
       );
       await expect(page.locator("nav a.github")).toHaveAttribute("href", repo);
       await expect(page.locator("article")).toHaveCount(6);
@@ -76,7 +76,7 @@ test("refus du presse-papiers et navigation au clavier", async ({ page }) => {
       },
     });
   });
-  await page.goto("/");
+  await page.goto("./");
   await page.getByRole("link", { name: "Fonctionnalités" }).click();
   await expect(page).toHaveURL(/#fonctions$/);
   await expect(page.locator("astro-island")).not.toHaveAttribute("ssr", "");

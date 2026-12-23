@@ -1,4 +1,4 @@
-name: Tests du site
+name: Tests et publication du site
 on:
   push:
     branches: [website]
@@ -8,19 +8,32 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  tests:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run check
+      - run: npm run coverage
       - run: npx playwright install --with-deps chromium
-      - run: npm run ci
+      - name: Compiler et tester le site au chemin GitHub Pages
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: |
+          npm run build
+          npm run e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -29,3 +42,23 @@ jobs:
             coverage/
             playwright-report/
           retention-days: 7
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push'
+        with:
+          path: dist/
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier le site sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

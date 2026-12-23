@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:4337";
+const base = (process.env.BASE_PATH || "/").replace(/\/$/, "") + "/";
+const baseURL = new URL(base, "http://127.0.0.1:4337").href;
 export default defineConfig({
   testDir: "./tests/e2e",
   forbidOnly: true,
@@ -18,7 +19,9 @@ export default defineConfig({
   },
   webServer: {
     command:
-      "python3 -m http.server 4337 --bind 127.0.0.1 --directory dist",
+      'vite preview --outDir dist --host 127.0.0.1 --port 4337 --strictPort --base "$BASE_PATH"',
+    env: { BASE_PATH: base },
+    gracefulShutdown: { signal: "SIGTERM", timeout: 5000 },
     url: baseURL,
   },
 });
