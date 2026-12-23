@@ -71,6 +71,7 @@ onUnmounted(reset);
 <style scoped>
 .terminal {
   background: #191629;
+  outline: 1px solid light-dark(transparent, #403650);
   border-radius: 20px;
   box-shadow: 0 12px 28px #33206419;
   color: #faf8ff;
@@ -156,7 +157,7 @@ output {
   margin-top: 22px;
 }
 a {
-  color: #8521b2;
+  color: light-dark(#8521b2, #d8acff);
   font-weight: 700;
 }
 @media (max-width: 650px) {

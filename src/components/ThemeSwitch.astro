@@ -1,0 +1,88 @@
+---
+import { Sun, Monitor, Moon } from "@lucide/vue";
+
+const choices = [
+  ["light", "Clair", Sun],
+  ["system", "Système", Monitor],
+  ["dark", "Sombre", Moon],
+] as const;
+---
+
+<div class="theme-switch" role="radiogroup" aria-label="Thème">
+  {choices.map(([value, name, Icon]) => (
+    <label title={name}>
+      <input
+        type="radio"
+        name="theme"
+        value={value}
+        aria-label={name}
+        autocomplete="off"
+        checked={value === "system"}
+      />
+      <Icon size={18} aria-hidden="true" />
+    </label>
+  ))}
+</div>
+<script is:inline>
+  {
+    const group = document.querySelector(".theme-switch");
+    const root = document.documentElement;
+    group.querySelector('input[value="' + root.dataset.theme + '"]').checked =
+      true;
+    group.addEventListener("change", (event) => {
+      const choice = event.target.value;
+      root.dataset.theme = choice;
+      try {
+        localStorage.setItem("gognito.theme", choice);
+      } catch {
+        // Le choix reste actif sur cette page si le stockage est bloqué.
+      }
+    });
+  }
+</script>
+
+<style>
+  .theme-switch {
+    display: flex;
+    flex-shrink: 0;
+    padding: 3px;
+    background: light-dark(#f5f2fa, #262039);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+  }
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 34px;
+    color: var(--muted);
+    border-radius: 20px;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label:hover {
+    color: var(--accent);
+  }
+  label:has(:checked) {
+    background: light-dark(white, #503366);
+    color: light-dark(#a40c9a, #ffb4eb);
+    box-shadow: 0 1px 5px #1c0c3026;
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 380px) {
+    label {
+      width: 32px;
+    }
+  }
+</style>

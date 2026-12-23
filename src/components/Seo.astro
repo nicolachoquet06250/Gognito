@@ -66,6 +66,20 @@ const structured = {
 };
 ---
 
+<meta name="color-scheme" content="light dark" />
+<script is:inline>
+  // Appliquer la préférence avant le premier affichage, y compris sur les guides.
+  {
+    let choice = "system";
+    try {
+      const stored = localStorage.getItem("gognito.theme");
+      if (stored === "dark" || stored === "light") choice = stored;
+    } catch {
+      // Certains navigateurs refusent l’accès au stockage.
+    }
+    document.documentElement.dataset.theme = choice;
+  }
+</script>
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="robots" content="index, follow, max-image-preview:large" />

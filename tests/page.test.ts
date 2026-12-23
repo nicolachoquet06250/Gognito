@@ -25,6 +25,7 @@ it("construit le sommaire du guide à partir des sections de niveau 2", async ()
   const container = await AstroContainer.create({
     astroConfig: { site: "https://nicolachoquet06250.github.io" },
   });
+  container.addServerRenderer({ renderer: vue });
   const html = await container.renderToString(Guide, {
     request: new Request(
       "https://nicolachoquet06250.github.io/guide-integration/",

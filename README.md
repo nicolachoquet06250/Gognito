@@ -25,7 +25,10 @@ Publiez le contenu de `dist/` sur un hébergement statique. Pour un hébergement
 
 ## Captures
 
-[Ordinateur](screenshots/1440.png) · [Mobile](screenshots/390.png)
+Le sélecteur propose les modes Clair, Système et Sombre. Par défaut, le site suit les changements de thème du système. Le choix est enregistré dans `localStorage` sous la clé `gognito.theme`.
+
+- Clair — [Ordinateur](screenshots/1440.png) · [Mobile](screenshots/390.png)
+- Sombre — [Ordinateur](screenshots/1440-dark.png) · [Mobile](screenshots/390-dark.png)
 
 ![Accueil du site Gognito](screenshots/1440.png)
 
